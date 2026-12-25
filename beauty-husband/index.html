@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>남편의 아름다움 퀴즈</title>
+<meta name="claude:search" content="앤 카슨의 『남편의 아름다움』(The Beauty of the Husband)을 작가 소개, 작품 소개, 4지선다 퀴즈 게임으로 풀어낸 한 페이지. 하트와 경험치, 연속 정답, 진행 막대가 있는 외국어 학습 앱 방식의 문학 퀴즈. 흰 테두리를 두른 스티커 캐릭터 삽화와 밝은 파스텔 색으로 꾸몄다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6EEF3,#1C1922);--paper:light-dark(#FFFFFF,#26222E);--ink:light-dark(#2E2430,#F1EAF2);--soft:light-dark(#776A78,#B2A6B5);--line:light-dark(#E9DAE4,#3E3747);--seal:light-dark(#E0464E,#F0757C);--indigo:light-dark(#34508F,#9DB4EA);--ok:light-dark(#3B8A55,#7CC596);--okbg:light-dark(#DCF2E2,#1C3324);--bad:light-dark(#C7362E,#F08078);--badbg:light-dark(#FBE0DC,#3A1F1D);--blob:light-dark(#FBE1E7,#342A3B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Jua",sans-serif;font-weight:400;line-height:1.2;margin:0 0 .5em}
+h2{font-size:clamp(28px,4.4vw,42px)}
+a{color:var(--indigo)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.view{display:none}.view.on{display:block}
+.hero.view.on{display:flex}
+.topbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+.topbar.on{display:block}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.topbar a{font-weight:700;text-decoration:none;color:var(--ink);padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+.topbar a.to{color:var(--seal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="fb">
+<line x1="164" y1="114" x2="90" y2="84" stroke="#F4C9A3" stroke-width="6"/>
+<rect x="113" y="150" width="11" height="40" rx="4" fill="#2B3A67"/><rect x="129" y="150" width="11" height="40" rx="4" fill="#2B3A67"/>
+<ellipse cx="116" cy="192" rx="9" ry="4" fill="#222"/><ellipse cx="140" cy="192" rx="9" ry="4" fill="#222"/>
+<line x1="112" y1="114" x2="88" y2="86" stroke="#34508F" stroke-width="10"/>
+<circle cx="86" cy="82" r="6" fill="#F4C9A3"/>
+<rect x="106" y="102" width="40" height="56" rx="14" fill="#34508F"/>
+<path d="M118 102 L126 120 L134 102Z" fill="#fff"/><path d="M124 106 L128 106 L127 118 L125 118Z" fill="#D8474E"/>
+<line x1="170" y1="190" x2="168" y2="198" stroke="#F4C9A3" stroke-width="5"/><line x1="186" y1="190" x2="190" y2="198" stroke="#F4C9A3" stroke-width="5"/>
+<path d="M164 112 L150 190 L206 190 L186 112Z" fill="#D8474E"/>
+<rect x="161" y="100" width="28" height="30" rx="10" fill="#D8474E"/>
+<line x1="163" y1="114" x2="146" y2="108" stroke="#F4C9A3" stroke-width="6"/>
+</g>
+<g id="hh">
+<circle cx="126" cy="80" r="22" fill="#F4C9A3"/>
+<path d="M104 80 C102 52 150 52 148 80 C140 66 114 66 104 80Z" fill="#3B2A22"/>
+<circle cx="176" cy="80" r="20" fill="#F4C9A3"/>
+<path d="M156 80 C154 54 200 54 198 80 C190 68 166 68 156 80Z" fill="#3B2A22"/><circle cx="195" cy="64" r="9" fill="#3B2A22"/>
+</g>
+<g id="face"><circle cx="135" cy="82" r="2.4" fill="#2A1E18"/><circle cx="141" cy="89" r="4" fill="#F29C8F" opacity=".7"/><circle cx="167" cy="82" r="2.4" fill="#2A1E18"/><circle cx="162" cy="89" r="4" fill="#F29C8F" opacity=".7"/></g>
+<g id="bk"><rect x="-2" y="-28" width="58" height="14" rx="3" fill="#F7C873"/><rect x="4" y="-14" width="52" height="14" rx="3" fill="#E0464E"/><rect x="0" y="0" width="60" height="14" rx="3" fill="#3E5BA9"/></g>
+<g id="urn"><path d="M23 12 C12 10 10 2 16 0 M37 12 C48 10 50 2 44 0" fill="none" stroke="#E07A45" stroke-width="5"/><path d="M22 0 L38 0 L37 10 C52 16 58 30 56 44 C54 62 46 74 38 80 L40 88 L20 88 L22 80 C14 74 6 62 4 44 C2 30 8 16 23 10Z" fill="#E07A45"/><rect x="6" y="36" width="48" height="9" fill="#2E2430"/></g>
+<g id="pen"><path d="M0 0 L10 0 L10 70 L5 82 L0 70Z" fill="#7FB89A"/><rect x="0" y="-8" width="10" height="9" fill="#E0464E"/></g>
+<path id="note" d="M8 0 v26 a6 6 0 1 1 -4 -5 V4 l18 -4 v22 a6 6 0 1 1 -4 -5 V4Z" fill="#34508F"/>
+<path id="heart" d="M12 22 C0 12 2 2 10 4 C11 4.5 12 6 12 7 C12 6 13 4.5 14 4 C22 2 24 12 12 22Z" fill="#E0464E"/>
+<path id="star" d="M10 0 L13 7 L20 8 L15 13 L16 20 L10 16 L4 20 L5 13 L0 8 L7 7Z" fill="#F7C873"/>
+</defs></svg>
+
+<style>
+.hero{background:var(--paper);position:relative;overflow:hidden;min-height:100vh;min-height:100dvh;align-items:center}
+.hero .wrap{width:100%}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;padding-block:40px 32px}
+.hero h1{font-size:clamp(36px,6vw,58px);margin-bottom:.25em}
+.hero .sub{font-family:"Jua",sans-serif;font-size:19px;color:var(--soft);margin:0 0 18px}
+.hero p.lead{max-width:34em;margin:0 0 24px}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px}
+.cta .btn{justify-content:center}
+.cta .b1{background:#E0464E;color:#fff;box-shadow:0 4px 0 #9E2A30}
+.cta .b2{background:#34508F;color:#fff;box-shadow:0 4px 0 #1F3260}
+.cta .b3{background:#F2B93B;color:#3A2A20;box-shadow:0 4px 0 #B07F12}
+.cta .b4{background:#2E8B6E;color:#fff;box-shadow:0 4px 0 #1B5C48}
+.cta .btn:active{box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.btn{border:0;border-radius:14px;padding:14px 24px;min-height:48px;font-weight:700;font-size:17px;background:var(--seal);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--seal) 60%,#000);text-decoration:none;display:inline-flex;align-items:center;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--seal) 60%,#000)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.scene{width:100%;height:auto;display:block}
+.vert{position:absolute;right:22px;top:28px;writing-mode:vertical-rl;font-family:"Jua",sans-serif;font-size:30px;color:var(--soft);letter-spacing:.12em}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:28px}.hero figure{order:-1}.vert{display:none}}
+</style>
+<nav class="topbar view" data-view="author work quiz" aria-label="화면 이동"><div class="wrap"><a href="#" id="home">← 처음으로</a><a class="to" id="swap" href="#author-quiz">작가 퀴즈 →</a></div></nav>
+<header class="hero view" data-view="home">
+    <div class="wrap">
+    <div>
+      <h1>남편의 아름다움</h1>
+      <p class="sub">스물아홉 번의 탱고로 쓴 허구의 에세이 · 앤 카슨</p>
+      <p class="lead">아름답지만 거짓말을 일삼는 남편, 그를 끝내 놓지 못하는 아내. 2026년 노벨문학상 수상자 앤 카슨과 그가 2001년에 내놓은 운문소설을 작가 퀴즈, 작품 퀴즈 각 40문제로 만나 봅니다.</p>
+      <div class="cta"><a class="btn b1" href="#author-quiz">작가 퀴즈</a><a class="btn b2" href="#work-quiz">작품 퀴즈</a><a class="btn b3" href="#author">작가 알기</a><a class="btn b4" href="#work">작품 알기</a></div>
+    </div>
+    <figure style="margin:0">
+      <svg class="scene" viewBox="0 0 300 220" role="img" aria-label="달과 책 더미, 음표 스티커 사이에서 탱고를 추는 부부 캐릭터 스티커">
+<path d="M20 120 C20 50 90 20 150 30 C230 40 290 80 280 150 C272 200 200 214 140 210 C70 206 20 180 20 120Z" fill="var(--blob)"/>
+<g stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><circle cx="248" cy="46" r="22" fill="#F7C873"/></g><g stroke="#3A2A20" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="248" cy="46" r="22" fill="#F7C873"/></g>
+<g transform="translate(24 176)"><use href="#bk" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><use href="#bk" stroke="#3A2A20" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(46 52)"><use href="#note" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><use href="#note" stroke="#3A2A20" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(232 112) scale(.9)"><use href="#star" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><use href="#star" stroke="#3A2A20" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(140 22)"><use href="#heart" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><use href="#heart" stroke="#3A2A20" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<ellipse cx="150" cy="200" rx="70" ry="6" fill="#000" opacity=".1"/>
+<use href="#fb" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><use href="#fb" stroke="#3A2A20" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><use href="#hh" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><use href="#hh" stroke="#3A2A20" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><use href="#face"/>
+</svg>
+    </figure>
+  </div>
+</header>
+
+<style>
+.band{padding-block:56px}
+.alt{background:var(--paper);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.kicker{font-family:"Jua",sans-serif;font-size:28px;color:var(--seal);margin:0}
+.steps{list-style:none;margin:24px 0 0;padding:0;border-inline-start:3px solid var(--line)}
+.steps li{position:relative;padding:0 0 16px 22px}
+.steps li::before{content:"";position:absolute;inset-inline-start:-9px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.steps li.hot::before{background:var(--seal);border-color:var(--seal)}
+.steps b{font-family:"Jua",sans-serif;font-size:19px;margin-inline-end:8px}
+.steps li.hot b{color:var(--seal)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.facts div{border-top:2px solid var(--ink);padding-top:8px}
+.facts strong{display:block;font-family:"Jua",sans-serif;font-size:26px;line-height:1.2}
+.facts span{font-size:14px;color:var(--soft)}
+</style>
+<style>
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:24px}
+.lhead p{margin:0;max-width:40em}
+.prog2{min-width:180px;font-size:14px;color:var(--soft)}
+.prog2 .bar{height:12px;margin-top:6px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{text-align:start;display:flex;gap:14px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:0 4px 0 var(--line);min-height:92px;position:relative;transition:transform .08s}
+.tile:active{transform:translateY(3px)}
+.tile svg{width:54px;height:54px;flex:none}
+.tile b{font-family:"Jua",sans-serif;font-weight:400;font-size:20px;display:block;line-height:1.25}
+.tile small{color:var(--soft);font-size:13.5px;line-height:1.4;display:block}
+.tile i{font-style:normal;color:var(--soft);font-size:13px}
+.tile.read{border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.tile.read::after{content:"읽음 ✓";position:absolute;top:8px;right:12px;font-size:12px;font-weight:700;color:var(--ok)}
+.art{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,36px);max-width:860px;margin:0 auto}
+.art .top2{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.art .top2 svg{width:70px;height:70px;flex:none}
+.art h3{font-size:clamp(26px,4vw,34px);margin:0}
+.art .no{color:var(--seal);font-weight:700;font-size:14px}
+.art p{margin:0 0 14px}
+.art b{color:var(--seal);font-weight:700}
+.tl{list-style:none;margin:0 0 14px;padding:0;border-inline-start:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 12px 20px}
+.tl li::before{content:"";position:absolute;inset-inline-start:-8px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--seal)}
+.tl li>b:first-child{display:inline-block;min-width:4.2em;color:var(--ink);font-family:"Jua",sans-serif;font-weight:400;font-size:18px;margin-inline-end:6px}
+.keys{background:var(--bg);border-radius:16px;padding:14px 16px;margin-top:20px}
+.keys h4{margin:0 0 8px;font-family:"Jua",sans-serif;font-weight:400;font-size:18px}
+.keys ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.keys li{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14.5px}
+.lnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+.lnav .btn{font-size:16px}
+.done{text-align:center;margin-top:28px}
+@media(max-width:600px){.lhead{grid-template-columns:1fr}}
+</style>
+<section class="band view" data-view="author" id="author">
+  <div class="wrap">
+    <div class="lhead"><div><p class="kicker">작가 알기</p><h2>앤 카슨 알아보기</h2><p>궁금한 주제를 눌러 읽어 보세요. 아홉 주제를 모두 읽으면 작가 퀴즈 40문제의 답을 다 찾을 수 있어요.</p></div>
+    <div class="prog2"><span data-rd="author"></span><div class="bar"><i data-rb="author"></i></div></div></div>
+    <div class="learn" data-k="author"></div>
+  </div>
+</section>
+<section class="band view" data-view="work" id="work">
+  <div class="wrap">
+    <div class="lhead"><div><p class="kicker">작품 알기</p><h2>『남편의 아름다움』 알아보기</h2><p>궁금한 주제를 눌러 읽어 보세요. 열 주제를 모두 읽으면 작품 퀴즈 40문제의 답을 다 찾을 수 있어요.</p></div>
+    <div class="prog2"><span data-rd="work"></span><div class="bar"><i data-rb="work"></i></div></div></div>
+    <div class="learn" data-k="work"></div>
+  </div>
+</section>
+<style>
+#game{padding-block:32px 48px;min-height:calc(100vh - 61px)}
+.stage{max-width:760px;margin:0 auto;background:var(--paper);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:620px}
+.top{display:flex;align-items:center;gap:14px;padding:18px 20px}
+.bar{flex:1;height:18px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:9px;transition:width .4s;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12)}
+.stat{display:flex;align-items:center;gap:4px;font-weight:700;font-size:17px;white-space:nowrap}
+.stat.h{color:var(--seal)}.stat.x{color:var(--indigo)}
+.body{flex:1;padding:4px 22px 22px;display:flex;flex-direction:column;gap:16px}
+.label{font-size:14px;color:var(--soft);font-weight:700;margin:0;min-height:1.5em}
+.speak{display:flex;gap:14px;align-items:flex-end}
+.bird{width:112px;flex:none}
+.bubble{position:relative;border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-family:"Jua",sans-serif;font-size:clamp(18px,2.6vw,21px);line-height:1.45;font-weight:700;background:var(--bg)}
+.bubble::before{content:"";position:absolute;inset-inline-start:-11px;bottom:22px;width:18px;height:18px;background:var(--bg);border-inline-start:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.bird{width:84px}}
+.opt{text-align:start;display:flex;gap:12px;align-items:center;padding:14px 16px;min-height:64px;border:2px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 4px 0 var(--line);font-size:16.5px;line-height:1.4;transition:transform .08s}
+.opt:active{transform:translateY(2px)}
+.opt kbd{flex:none;width:28px;height:28px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font:700 13px system-ui;color:var(--soft)}
+.opt.sel{border-color:var(--indigo);background:color-mix(in srgb,var(--indigo) 12%,var(--paper));box-shadow:0 4px 0 var(--indigo)}
+.opt.sel kbd{border-color:var(--indigo);color:var(--indigo)}
+.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}
+.opt:disabled{cursor:default}
+.foot{border-top:2px solid var(--line);padding:16px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;transition:background .2s}
+.foot.ok{background:var(--okbg);border-color:transparent}
+.foot.bad{background:var(--badbg);border-color:transparent}
+.verdict{flex:1 1 280px}
+.verdict h3{font-size:22px;margin:0 0 4px}
+.foot.ok h3{color:var(--ok)}.foot.bad h3{color:var(--bad)}
+.verdict p{margin:0;font-size:15px}
+.go{border:0;border-radius:14px;min-height:50px;padding:0 30px;font-weight:700;font-size:17px;background:var(--ok);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--ok) 55%,#000);flex:none;margin-inline-start:auto}
+.go:disabled{background:var(--line);color:var(--soft);box-shadow:0 4px 0 color-mix(in srgb,var(--line) 70%,#000);cursor:not-allowed}
+.foot.bad .go{background:var(--bad);box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 55%,#000)}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.bird.happy{animation:hop .5s}
+@keyframes hop{40%{transform:translateY(-12px)}}
+.bird.sad{transform:rotate(-8deg);transition:transform .3s}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 22px;gap:14px}
+.end h3{font-size:clamp(28px,5vw,38px);margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:480px}
+.tiles div{border:2px solid var(--line);border-radius:14px;padding:10px 6px}
+.tiles strong{display:block;font-size:26px;font-family:"Jua",sans-serif}
+.tiles span{font-size:13px;color:var(--soft)}
+.menu{display:grid;gap:12px}
+.menu .opt{justify-content:space-between}
+.menu .opt small{color:var(--soft);font-size:14px}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin:12px 0 0}
+</style>
+<section id="game" class="view" data-view="quiz">
+  <div class="wrap">
+    <p class="kicker" style="text-align:center" id="gkick">퀴즈</p>
+    <h2 style="text-align:center" id="gtitle">작가 퀴즈</h2>
+    <p style="text-align:center;margin:0 auto 24px;max-width:36em" id="gsub"></p>
+    <div class="stage" id="stage">
+      <div class="top">
+        <button class="btn ghost" id="quit" style="min-height:44px;padding:0 14px;box-shadow:none;border:0;font-size:22px" aria-label="처음부터 다시">✕</button>
+        <div class="bar" role="progressbar" aria-label="진행도" aria-valuemin="0" aria-valuemax="100"><i id="prog"></i></div>
+        <span class="stat h" id="hearts" aria-label="남은 하트">♥ 5</span>
+        <span class="stat x" id="xp" aria-label="경험치">0 XP</span>
+      </div>
+      <div id="screen" class="body"></div>
+      <div class="foot" id="foot">
+        <div class="verdict" id="verdict"></div>
+        <button class="go" id="go" disabled>확인</button>
+      </div>
+    </div>
+    <p class="hint">키보드: 1–4로 고르고 Enter로 확인</p>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ink);color:var(--bg);padding-block:40px}
+footer h3{font-size:20px}
+footer a{color:var(--bg)}
+footer ul{margin:0;padding-inline-start:1.2em;font-size:14.5px;columns:2 280px;column-gap:32px}
+footer li{break-inside:avoid;margin-bottom:6px}
+</style>
+<footer class="view" data-view="author work">
+  <div class="wrap">
+    <h3>참고한 자료</h3>
+    <ul>
+      <li><a href="https://www.nobelprize.org/prizes/literature/2026/press-release/">노벨문학상 2026 보도자료 (NobelPrize.org)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/The_Beauty_of_the_Husband">The Beauty of the Husband (Wikipedia)</a></li>
+      <li><a href="https://www.penguinrandomhouse.com/books/24647/the-beauty-of-the-husband-by-anne-carson/9780375707575/">Penguin Random House 도서 소개</a></li>
+      <li><a href="https://publishersweekly.com/9780375408045">Publishers Weekly 서평</a></li>
+      <li><a href="https://www.aladin.co.kr/shop/wproduct.aspx?itemid=214094935&ptid=23">알라딘 『남편의 아름다움』 (민승남 옮김, 한겨레출판)</a></li>
+      <li><a href="https://hankookilbo.com/News/Read/201601221687472918">한국일보 2016년 1월 서평</a></li>
+      <li><a href="https://view.asiae.co.kr/article/2026100820540556800">아시아경제 2026년 노벨상 기사</a></li>
+      <li><a href="https://store.kyobobook.co.kr/person/kor/8702/9475">교보문고 작가 소개</a></li>
+      <li><a href="https://www.penguin.co.uk/books/362194/the-beauty-of-the-husband-by-carson-anne/9781448113408">Penguin UK 작가 소개</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+const SETS={
+author:{title:"작가 퀴즈",sub:"앤 카슨의 삶과 작품 세계를 얼마나 알고 있나요?",qs:[
+{q:"앤 카슨이 태어난 해와 도시는?",o:["1950년, 토론토","1950년, 몬트리올","1962년, 밴쿠버","1945년, 오타와"],w:"1950년 캐나다 온타리오주 토론토에서 태어났어요."},
+{q:"앤 카슨의 생일은?",o:["6월 21일","3월 3일","10월 8일","12월 25일"],w:"1950년 6월 21일생이에요. 10월 8일은 2026년 노벨상 발표일이에요."},
+{q:"카슨이 2022년 남편과 함께 새로 얻은 시민권은 어느 나라 것일까요?",o:["아이슬란드","그리스","노르웨이","아일랜드"],w:"2022년 4월 남편 로버트 커리와 함께 아이슬란드 시민권을 받아, 캐나다와 아이슬란드 국적을 함께 지녀요."},
+{q:"카슨의 아버지 로버트의 직업은?",o:["은행원","고전학 교수","목사","신문기자"],w:"아버지는 은행원이었어요. 훗날 알츠하이머병을 앓았고, 이 경험이 카슨의 시에 담겼어요."},
+{q:"아버지의 알츠하이머병이 그려진 카슨의 시는?",o:["「유리 에세이」","『녹스』","『플로트』","『에로스, 달콤씁쓸한』"],w:"「유리 에세이(The Glass Essay)」와 「물의 인류학」이 아버지의 병을 다뤄요."},
+{q:"2010년작 『녹스』는 누구를 기리는 책일까요?",o:["오빠 마이클","아버지 로버트","어머니 마거릿","첫 남편"],w:"『녹스』는 세상을 떠난 오빠 마이클을 위한 비문 같은 책이에요."},
+{q:"오래 연락이 끊겼던 오빠와 2000년에 만나기로 한 도시는?",o:["코펜하겐","아테네","파리","레이캬비크"],w:"두 사람은 코펜하겐에서 만나기로 했지만, 다시 만나기 전에 오빠가 세상을 떠났어요."},
+{q:"카슨이 고등학교 시절 배우며 고전 문학에 빠지게 된 언어는?",o:["고대 그리스어","산스크리트어","히브리어","고대 노르드어"],w:"고등학교 때 고대 그리스어를 배우며 그리스 문학에 매료됐어요."},
+{q:"카슨이 학사·석사·박사 학위를 모두 받은 대학은?",o:["토론토대학교","맥길대학교","프린스턴대학교","옥스퍼드대학교"],w:"토론토대에서 1974년 학사, 1975년 석사, 1981년 고전학 박사학위를 받았어요."},
+{q:"카슨이 고전학 박사학위를 받은 해는?",o:["1981년","1971년","1990년","1966년"],w:"1981년 토론토대학교에서 고전학 박사학위를 받았어요."},
+{q:"대학 시절 카슨에 관한 사실로 맞는 것은?",o:["두 번 학교를 그만뒀다가 돌아왔다","수석으로 조기 졸업했다","의대에서 고전학으로 옮겼다","군 복무를 마치고 입학했다"],w:"1968년 토론토대 세인트마이클스 칼리지에 들어갔지만 두 번 학업을 중단했다가 돌아왔어요."},
+{q:"박사논문을 다듬어 펴낸 카슨의 첫 산문 책은?",o:["『에로스, 달콤씁쓸한』","『짧은 이야기들』","『녹스』","『플레인워터』"],w:"박사논문 「Odi et Amo Ergo Sum」이 『에로스, 달콤씁쓸한』으로 다시 태어났어요."},
+{q:"『에로스, 달콤씁쓸한』이 나온 해는?",o:["1986년","1976년","1996년","2006년"],w:"1986년에 나왔고, 고대 그리스 문학 속 사랑과 욕망을 탐구한 책이에요."},
+{q:"카슨이 1년간 그리스 운율학과 본문 비평을 공부한 스코틀랜드 대학은?",o:["세인트앤드루스대학교","에든버러대학교","글래스고대학교","애버딘대학교"],w:"세인트앤드루스에서 공부했고, 2014년 이 대학에서 명예박사학위도 받았어요."},
+{q:"1980~1987년 카슨이 가르치다 종신 재직권을 받지 못하고 떠난 미국 대학은?",o:["프린스턴대학교","하버드대학교","예일대학교","스탠퍼드대학교"],w:"프린스턴에서 강사·조교수로 일했지만 종신 재직권을 받지 못해 1987년에 떠났어요."},
+{q:"카슨이 오랫동안 고전학 교수로 일한 몬트리올의 대학은?",o:["맥길대학교","콩코르디아대학교","몬트리올대학교","라발대학교"],w:"맥길대에서 고전학을 가르쳤고, 2000년 존 맥노턴 고전학 교수로 임명됐어요."},
+{q:"카슨이 2009년부터 창작을 가르친 뉴욕의 대학은?",o:["뉴욕대학교(NYU)","컬럼비아대학교","시카고대학교","하버드대학교"],w:"2009년부터 NYU 창작 프로그램에서 남편 로버트 커리와 함께 수업했어요."},
+{q:"카슨의 남편이자 책과 공연을 함께 만드는 사람은?",o:["미술가 로버트 커리","시인 테드 휴스","작곡가 필립 글래스","연출가 이보 반 호프"],w:"미술가 로버트 커리와는 앤아버에서 만났고, 『안티고닉』(2012) 등을 함께 만들었어요."},
+{q:"『빨강의 자서전』(1998)의 주인공은?",o:["빨간 날개를 단 괴물 게리온","메두사","미노타우로스","키클롭스"],w:"헤라클레스가 화살로 쏘아 죽인 빨강 괴물 게리온을 현대의 소년으로 다시 그렸어요."},
+{q:"『빨강의 자서전』이 바탕으로 삼은 고대 그리스 시인은?",o:["스테시코로스","호메로스","핀다로스","헤시오도스"],w:"게리온 이야기를 남긴 스테시코로스의 단편들에서 출발해요."},
+{q:"『빨강의 자서전』의 후속작은?",o:["『레드 닥>』","『플로트』","『녹스』","『잘못된 노마』"],w:"2013년작 『레드 닥>』이 게리온의 이야기를 이어 가요."},
+{q:"『무손실의 경제(Economy of the Unlost)』에서 카슨이 나란히 읽은 두 시인은?",o:["시모니데스와 파울 첼란","사포와 에밀리 디킨슨","호메로스와 단테","카툴루스와 존 키츠"],w:"고대 그리스의 시모니데스와 20세기 시인 파울 첼란을 함께 읽었어요. 노벨위원회도 이런 고전·현대의 짝짓기를 높이 평가했어요."},
+{q:"카슨이 고대 그리스 시인 사포의 시를 번역해 2002년에 낸 책은?",o:["If Not, Winter","Glass, Irony and God","Plainwater","Nay Rather"],w:"사포 번역집 『If Not, Winter』예요. 나머지는 카슨의 다른 책 제목이에요."},
+{q:"카슨이 그리스 비극을 번역할 때 가장 많이 옮긴 작가는?",o:["에우리피데스","아이스킬로스","소포클레스","세네카"],w:"번역한 그리스 비극 10편 중 7편이 에우리피데스 작품이에요."},
+{q:"2015년 이보 반 호프 연출, 쥘리에트 비노슈 주연으로 무대에 오른 카슨 번역 비극은?",o:["『안티고네』","『메데이아』","『엘렉트라』","『오이디푸스 왕』"],w:"카슨이 번역한 『안티고네』가 룩셈부르크 초연 뒤 런던·뉴욕·파리를 돌았어요."},
+{q:"카슨의 책 『Decreation』(2005)의 부제는?",o:["시, 에세이, 오페라","시, 소설, 희곡","시, 사진, 노래","시, 번역, 편지"],w:"부제 'Poetry, Essays, Opera'처럼 한 권에 여러 장르를 담았어요."},
+{q:"『Norma Jeane Baker of Troy』 제목 속 '노마 진 베이커'는 누구일까요?",o:["마릴린 먼로의 본명","트로이의 헬레네의 별명","카슨 어머니의 이름","그레타 가르보의 본명"],w:"노마 진 베이커는 마릴린 먼로의 본명이에요. 트로이의 헬레네 이야기와 겹쳐 썼어요."},
+{q:"『Norma Jeane Baker of Troy』가 2020년에 받은 캐나다 상은?",o:["총독 문학상(영어 시 부문)","길러상","커먼웰스상","스티븐 리콕 유머상"],w:"캐나다 총독 문학상 영어 시 부문을 받았어요."},
+{q:"2001년 처음 시상된 그리핀 시 문학상의 첫 수상작은?",o:["『Men in the Off Hours』","『남편의 아름다움』","『녹스』","『플로트』"],w:"카슨은 그리핀상 첫 수상자예요. 『Men in the Off Hours』로 받았어요."},
+{q:"카슨이 두 번째로 그리핀 시 문학상을 받은 작품은?",o:["『레드 닥>』","『플로트』","『녹스』","『안티고닉』"],w:"『레드 닥>』으로 그리핀상을 한 번 더 받았어요."},
+{q:"카슨이 맥아더 펠로십(이른바 '천재상')을 받은 해는?",o:["2000년","1990년","2010년","1985년"],w:"1996년 래넌문학상, 1998년 구겐하임 펠로십에 이어 2000년 맥아더 펠로십을 받았어요."},
+{q:"카슨이 2005년에 받은 국가 훈장은?",o:["캐나다 훈장(Order of Canada)","대영제국 훈장","레지옹 도뇌르 훈장","독일 연방공로훈장"],w:"2005년 캐나다 훈장을 받았어요."},
+{q:"카슨이 2020년에 받은 스페인의 상은?",o:["아스투리아스 공주상 문학 부문","세르반테스상","국제 부커상","노이슈타트 국제문학상"],w:"2020년 아스투리아스 공주상 문학 부문을 받았어요."},
+{q:"스웨덴 한림원이 카슨을 2026년 노벨문학상 수상자로 발표한 날은?",o:["2026년 10월 8일","2026년 12월 10일","2026년 6월 21일","2026년 1월 1일"],w:"10월 8일 목요일 스톡홀름에서 발표됐어요. 12월 10일은 시상식이 열리는 날이에요."},
+{q:"2026년 노벨문학상 선정 이유에 가장 가까운 것은?",o:["고전 전통과의 유희적 대화로 동시대 문학의 새 형식을 만들었다","역사적 트라우마에 맞서 삶의 연약함을 드러낸 시적 산문","말할 수 없는 것에 목소리를 준 혁신적 희곡과 산문","개인 기억의 뿌리를 파헤친 용기와 예리함"],w:"한림원은 그의 작품 세계가 고전 전통과 장난스럽게 대화하며 오늘의 문학에 새 형식을 만들었다고 평했어요. 나머지는 한강(2024), 욘 포세(2023), 아니 에르노(2022)의 선정 이유를 옮긴 것입니다."},
+{q:"노벨문학상 발표 당시 카슨의 나이는?",o:["76세","66세","86세","70세"],w:"1950년생으로, 발표 당시 76세였어요."},
+{q:"국내 언론과 출판사가 카슨에게 붙인 별명은?",o:["실연의 철학자","고독의 건축가","침묵의 시인","빛의 서기"],w:"'실연의 철학자', '캐나다의 천재 시인'으로 소개됐어요."},
+{q:"2016년 카슨이 한국에 처음 소개될 때 함께 번역된 두 권은?",o:["『빨강의 자서전』과 『남편의 아름다움』","『녹스』와 『플로트』","『에로스, 달콤씁쓸한』과 『짧은 이야기들』","『레드 닥>』과 『플레인워터』"],w:"한겨레출판에서 『빨강의 자서전』과 『남편의 아름다움』이 국내 초역으로 함께 나왔어요."},
+{q:"『에로스, 달콤씁쓸한』 국내판(난다)을 옮긴 사람은?",o:["황유원","민승남","윤경희","신해경"],w:"황유원 번역으로 나왔어요. 민승남은 『남편의 아름다움』, 『빨강의 자서전』의 역자예요."},
+{q:"국내에서 『녹스』와 『플로트』를 펴낸 출판사는?",o:["봄날의책","난다","한겨레출판","민음사"],w:"봄날의책이 『녹스』와 『플로트』를, 난다가 『에로스, 달콤씁쓸한』 등 4종을, 한겨레출판이 3종을 냈어요."}
+]},
+work:{title:"작품 퀴즈",sub:"『남편의 아름다움』을 얼마나 꼼꼼히 읽었나요?",qs:[
+{q:"『남편의 아름다움』 원서가 처음 나온 해는?",o:["2001년","1998년","2005년","2010년"],w:"2001년 미국 앨프리드 A. 크노프 출판사에서 나왔어요."},
+{q:"이 작품을 이루는 '탱고'는 모두 몇 개일까요?",o:["29개","19개","39개","12개"],w:"번호와 제목이 붙은 29개의 탱고로 되어 있어요."},
+{q:"카슨이 부제에서 이 작품의 장르를 부른 이름은?",o:["허구의 에세이","운문 소설","사랑의 서사시","이혼 일기"],w:"원제 부제는 'A Fictional Essay in 29 Tangos', 곧 '스물아홉 번의 탱고로 쓴 허구의 에세이'예요."},
+{q:"이 책은 누구에게 바쳐졌을까요?",o:["존 키츠","바이런 경","퍼시 비시 셸리","윌리엄 워즈워스"],w:"영국 낭만주의 시인 존 키츠에게 헌정됐어요."},
+{q:"카슨이 헌정사에 적은, 키츠에게 책을 바치는 이유는?",o:["아름다움에 전반적으로 굴복했기에","사랑의 슬픔을 가장 잘 알았기에","그리스를 가장 사랑했기에","너무 젊어서 세상을 떠났기에"],w:"헌정사는 키츠가 아름다움에 전반적으로 굴복했기 때문이라고 말해요(for his general surrender to beauty)."},
+{q:"작품 전체를 꿰는 '아름다움은 진실, 진실은 아름다움'은 키츠의 어느 시에서 왔을까요?",o:["「그리스 항아리에 부치는 송가」","「나이팅게일에게 부치는 송가」","「가을에게」","『엔디미온』"],w:"「그리스 항아리에 부치는 송가」의 마지막 구절이에요."},
+{q:"각 탱고의 첫머리에 놓인 것은?",o:["키츠의 글에서 가져온 인용문","그리스 비극의 대사","성경 구절","탱고 노래 가사"],w:"탱고마다 키츠의 글에서 가져온 인용문으로 시작해요."},
+{q:"탱고 첫머리의 키츠 인용은 주로 어디서 가져왔을까요?",o:["희곡·여백 메모·편지·서평 같은 덜 알려진 글","유명한 송가 여섯 편","소네트만","친구들이 쓴 키츠 회고록"],w:"키츠의 대표 시보다 희곡, 책 여백 메모, 편지, 서평 같은 덜 알려진 글에서 주로 가져왔어요."},
+{q:"마지막 키츠 인용은 키츠가 어디에 긁어 써 놓은 글일까요?",o:["숙소의 유리창","묘비","책의 여백","연인에게 보낸 편지 봉투"],w:"뉴포트 숙소 유리창에 긁어 남긴 짧은 글이에요. 인용은 갈수록 낯설고 미심쩍어져요."},
+{q:"지면에서 시행을 배치하는 방식의 특징은?",o:["아주 긴 행과 아주 짧은 행이 번갈아 놓인다","모든 장이 14행 소네트다","세 줄짜리 하이쿠로만 되어 있다","행갈이 없는 산문 단락뿐이다"],w:"긴 행과 짧은 행이 번갈아 나오며 탱고를 추는 두 사람의 움직임을 떠올리게 해요."},
+{q:"출판사 책 소개는 탱고를 무엇에 빗댈까요?",o:["결혼처럼, 끝까지 춰야 하는 춤","전쟁처럼, 먼저 물러서는 쪽이 지는 춤","기도처럼, 혼자 드리는 춤","꿈처럼, 깨면 잊히는 춤"],w:"탱고는 결혼처럼 끝까지 춰야 하는 춤이라고 소개돼요."},
+{q:"이야기를 들려주는 화자는 어떻게 불릴까요?",o:["이름 없이 '나' 또는 '아내'","앤","페넬로페","마리아"],w:"화자는 끝까지 이름이 없어요. 때로는 '나', 때로는 '아내'로 불려요."},
+{q:"화자는 남편을 어떻게 부를까요?",o:["이름 없이 '남편'이라고만","레이","존","미겔"],w:"남편도 이름 없이 '남편'이라고만 불려요."},
+{q:"작품이 그리는 남편의 외모로 맞는 것은?",o:["구체적으로 묘사되지 않는다","금발에 푸른 눈이다","얼굴에 흉터가 있다","유난히 키가 크다"],w:"제목은 '남편의 아름다움'이지만, 그의 외모는 구체적으로 묘사되지 않아요."},
+{q:"화자가 훗날 남편이 될 소년에게 빠진 나이는?",o:["열다섯 살","열두 살","스무 살","서른 살"],w:"열다섯 살에 시작된 사랑이 결혼, 별거, 이혼으로 이어져요."},
+{q:"화자가 그 소년을 처음 본 곳은?",o:["라틴어 수업","탱고 강습소","도서관 열람실","여름 캠프"],w:"라틴어 수업에서 한 소년을 보고 사랑에 빠져요."},
+{q:"두 사람의 만남에 대한 화자 어머니의 태도는?",o:["반대했다","적극 응원했다","무관심했다","끝까지 몰랐다"],w:"어머니가 반대했지만 화자는 결국 그 남자와 결혼해요."},
+{q:"딸을 데려가려는 남자를 막는 어머니는 어떤 신화 속 어머니에 빗대어질까요?",o:["데메테르","헤라","아테나","가이아"],w:"딸 페르세포네를 하데스에게 빼앗긴 데메테르에 빗대어져요. 남편은 하데스, 화자는 페르세포네가 되는 셈이에요."},
+{q:"화자가 빗대어지는, 아이네이아스에게 버림받은 카르타고의 여왕은?",o:["디도","클레오파트라","메데이아","아리아드네"],w:"화자는 아이네이아스에게 배신당한 디도에 빗대어지기도 해요."},
+{q:"화자가 10대였을 때 훗날의 남편이 보낸 것은?",o:["연애편지","시집","반지","사진"],w:"남편은 화자의 10대 시절부터 연애편지를 보냈어요. 애원하고 도발하는 이 편지들이 그녀를 그에게 묶어 둬요."},
+{q:"남편의 외도가 시작된 때는?",o:["결혼한 지 1년쯤 뒤","결혼식 바로 전날","결혼 20년째","이혼한 뒤"],w:"결혼한 지 1년쯤 뒤부터 외도와 거짓말이 이어져요."},
+{q:"화자가 꼽은 '남편이 거짓말한 것들' 목록에 들어 있지 않은 것은?",o:["자기 나이","자기 이름의 철자","셔츠를 산 가게","부모님의 출생지"],w:"화자는 남편이 돈, 약속, 정부들, 부모님의 출생지, 셔츠를 산 가게, 심지어 자기 이름의 철자까지 거짓말했다고 말해요."},
+{q:"남편이 화자의 글로 한 일은?",o:["자기 글인 것처럼 발표했다","몰래 불태웠다","출판사에 팔았다","액자에 걸어 두었다"],w:"남편은 아내의 글을 자기 것처럼 발표해요."},
+{q:"남편이 가져다 발표한 화자의 짧은 산문은 어느 도시를 배경으로 할까요?",o:["베네치아","파리","리우데자네이루","아테네"],w:"두 사람 모두 가 본 적 없는 베네치아가 배경이에요. 카슨 자신의 『짧은 이야기들』에도 같은 제목의 글이 있어요."},
+{q:"남편이 정부에게 쓰던 편지에는 화자가 공책에 옮겨 적은 구절이 들어 있었어요. 그 구절은 누구의 글일까요?",o:["호메로스","사포","키츠","셰익스피어"],w:"남편은 화자의 공책을 가져가 썼고, 정부에게 보낸 편지에 화자가 베껴 둔 호메로스의 구절이 들어 있었어요."},
+{q:"반송 주소 없이 연애편지가 날아온 곳은?",o:["리우","리스본","마드리드","아바나"],w:"리우에서 반송 주소 없는 연애편지가 도착해요."},
+{q:"3년 동안 떨어져 지낸 뒤 남편이 화자를 데려간 도시는?",o:["아테네","로마","파리","베네치아"],w:"3년 만에 화자를 아테네로 데려가지만, 그곳에서도 그는 밤마다 다른 여자에게 전화를 걸어요."},
+{q:"부부와 가까운 친구로 등장하는 인물의 이름은?",o:["레이","키츠","마이클","로버트"],w:"남편의 친구 레이는 부부의 동성애자 친구로, 화자의 이야기에 자주 등장해요."},
+{q:"남편이 친구들과 주말 내내 빠져 있던 놀이는?",o:["전쟁 게임","포커","사냥","탱고 강습"],w:"남편은 친구들과 주말 내내 전쟁 게임을 했고, 화자는 이를 못마땅해해요."},
+{q:"남편의 전쟁 게임에 등장하는 고대 전투는?",o:["에피폴라이 전투(기원전 413년)","마라톤 전투","테르모필레 전투","살라미스 해전"],w:"시라쿠사 원정 중 밤에 벌어진 에피폴라이 전투예요. 암호가 새어 나가 어둠 속에서 아군끼리 싸웠는데, 서로 엉키는 탱고와 닮았어요."},
+{q:"작품 속 판화 장면에 등장하는 화가는?",o:["드가","모네","마네","르누아르"],w:"드가의 판화가 등장하는 장면이 있어요."},
+{q:"화자가 이혼 판결을 전해 받은 방법은?",o:["우편으로","법정에서 직접","남편의 전화로","친구 레이를 통해"],w:"어린 소녀 시절부터 늦은 중년까지 이어진 사랑은 우편으로 온 이혼 판결로 끝나요."},
+{q:"화자가 남편에게 '당신을 죽일 수 있다면 똑같은 사람을 하나 더 만들어야 한다'고 말해요. 그 이유는?",o:["그에게 이야기를 들려주려고","벌을 받게 하려고","아이들에게 아버지가 필요해서","그의 아름다움을 보존하려고"],w:"이야기를 들려줄 상대가 필요하기 때문이에요. 화자에게 남편은 이야기의 청자이기도 해요."},
+{q:"아무것에도 충실하지 않은 남편을 왜 사랑했느냐는 물음에 화자가 스스로 내놓는 답은?",o:["아름다움","돈","의무감","외로움"],w:"화자는 큰 비밀은 없다며 그 이유가 아름다움이라고 말해요. 이것이 제목과 키츠의 명제로 이어져요."},
+{q:"화자가 털어놓는, 남편에 대한 지금의 마음은?",o:["그가 다가오면 다시 사랑할 것이다","그를 완전히 잊었다","그를 용서했다","그를 미워할 뿐이다"],w:"그의 아름다움 때문에 사랑했고, 그가 다가온다면 또 그럴 거라고 부끄럼 없이 말해요."},
+{q:"29개의 탱고가 끝난 뒤 마지막 글은 누구의 목소리일까요?",o:["남편","화자의 어머니","친구 레이","존 키츠"],w:"마지막에는 남편이 화자가 되어 자기 이야기를 해요. 이야기를 뒤집는 반전이에요."},
+{q:"책이 나오기 전 탱고 일부(IX, XIII, XIV, XXV)가 먼저 실린 잡지는?",o:["런던 리뷰 오브 북스","뉴요커","파리 리뷰","타임스 문학 부록"],w:"초판 앞쪽에 네 편이 『런던 리뷰 오브 북스』에 먼저 실렸다고 밝혀 두었어요."},
+{q:"T. S. 엘리엇상과 같은 해(2001)에 이 책이 받은 미국 문학상은?",o:["LA 타임스 도서상 시 부문","퓰리처상 시 부문","전미도서상 시 부문","전미비평가협회상"],w:"같은 해 LA 타임스 도서상 시 부문과 퀘벡 작가연맹의 A. M. 클라인 시 문학상도 받았어요."},
+{q:"카슨은 몇 번째 후보에 오른 끝에 T. S. 엘리엇상을 받았을까요?",o:["세 번 연속 후보 끝에","첫 후보에 바로","다섯 번째 후보에","두 번 떨어진 지 10년 뒤에"],w:"『빨강의 자서전』, 『Men in the Off Hours』에 이어 세 번 연속 후보에 오른 끝에 받았고, 여성 최초 수상이었어요."},
+{q:"뉴욕타임스 북리뷰의 대프니 머킨은 이 책만큼 시를 급진적으로 밀고 나간 책은 어느 책 이후 처음이라고 했을까요?",o:["로버트 로웰의 『인생 연구』","T. S. 엘리엇의 『황무지』","실비아 플라스의 『에어리얼』","월트 휘트먼의 『풀잎』"],w:"머킨은 로버트 로웰의 『인생 연구』 이후 이만큼 시를 급진적으로 밀고 나간 책은 없었다고 평했어요."}
+]}};
+
+const $=s=>document.querySelector(s);
+const screen=$("#screen"),foot=$("#foot"),verdict=$("#verdict"),go=$("#go");
+const PRAISE=["정답이에요!","훌륭해요!","탱고 스텝처럼 정확해요!","완벽해요!"];
+let setKey="author",Q=SETS.author.qs,N=0,queue,cur,sel,hearts,maxH,xp,done,tries,combo,best,phase="menu",order,view="home";
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const BODY=`<path d="M30 70 L4 102 L16 104 L40 78Z" fill="#2B2B33"/><ellipse cx="62" cy="62" rx="34" ry="26" fill="#2B2B33"/><path d="M46 58 C60 48 82 52 92 64 C80 80 60 84 46 76Z" fill="#fff"/><circle cx="88" cy="36" r="18" fill="#2B2B33"/><path d="M104 32 L118 38 L104 43Z" fill="#F7C873"/><path d="M58 86 L54 100 M70 86 L72 100" fill="none"/>`;
+const bird=(mood)=>`<svg class="bird ${mood||''}" viewBox="-8 -8 136 124" aria-hidden="true">
+ <g stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">${BODY}</g>
+ <g stroke="#3A2A20" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${BODY}</g>
+ <path d="M58 86 L54 100 M70 86 L72 100" stroke="#F7C873" stroke-width="4" stroke-linecap="round"/>
+ <path d="M42 54 C54 47 68 48 76 55" stroke="#5C7BD0" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <circle cx="98" cy="45" r="4.5" fill="#F29C8F" opacity=".85"/>
+ ${mood==='happy'?'<path d="M86 35 q6 -8 12 0" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>':'<circle cx="92" cy="34" r="5.5" fill="#fff"/><circle cx="93" cy="35" r="2.8" fill="#1E1E1E"/>'}
+ ${mood==='sad'?'<path d="M96 42 q-3 8 0 11 q3 -3 0 -11" fill="#7FB4F0" stroke="#3A2A20" stroke-width="1"/>':''}
+</svg>`;
+
+function hud(){
+ $("#hearts").textContent="♥ "+hearts;$("#xp").textContent=xp+" XP";
+ const p=N?Math.round(done/N*100):0;$("#prog").style.width=p+"%";$(".bar").setAttribute("aria-valuenow",p);
+}
+function menu(){
+ phase="menu";N=0;hearts=5;xp=0;done=0;hud();
+ const total=Q.length;
+ screen.innerHTML=`<p class="label">몇 문제를 풀어 볼까요?</p>
+ <div class="speak">${bird()}<div class="bubble">${SETS[setKey].title} ${total}문제 중에서 무작위로 골라 드려요.</div></div>
+ <div class="menu">${[[10,"가볍게 한 판","하트 5개"],[20,"제대로 한 판","하트 7개"],[total,"전체 도전","하트 10개"]].map(([n,a,b],i)=>`<button class="opt" data-n="${n}"><span style="display:flex;gap:12px;align-items:center"><kbd>${i+1}</kbd><span>${n}문제 · ${a}</span></span><small>${b}</small></button>`).join("")}</div>`;
+ foot.className="foot";verdict.innerHTML="";go.textContent="시작";go.disabled=true;go.style.visibility="hidden";
+}
+function start(n){
+ N=n;maxH=n<=10?5:n<=20?7:10;queue=shuffle(Q.map((_,i)=>i)).slice(0,n);
+ hearts=maxH;xp=0;done=0;tries=0;combo=0;best=0;hud();next();
+}
+function next(){
+ if(!queue.length)return finish(true);
+ cur=queue.shift();sel=-1;phase="pick";
+ const it=Q[cur];order=shuffle([0,1,2,3]);
+ screen.innerHTML=`<p class="label">${combo>=2?`${combo}연속 정답 중!`:`${done+1}번째 문제 · 남은 문제 ${N-done}개`}</p>
+ <div class="speak">${bird()}<div class="bubble">${it.q}</div></div>
+ <div class="opts" role="radiogroup" aria-label="보기">${order.map((k,i)=>`<button class="opt" role="radio" aria-checked="false" data-i="${i}"><kbd>${i+1}</kbd><span>${it.o[k]}</span></button>`).join("")}</div>`;
+ foot.className="foot";verdict.innerHTML="";go.textContent="확인";go.disabled=true;go.style.visibility="";
+}
+function pick(i){
+ if(phase!=="pick")return;sel=i;
+ screen.querySelectorAll(".opt").forEach((b,j)=>{b.classList.toggle("sel",j===i);b.setAttribute("aria-checked",j===i)});
+ go.disabled=false;
+}
+function tone(ok){try{const c=new (window.AudioContext||window.webkitAudioContext)(),t=c.currentTime;(ok?[660,880]:[220,180]).forEach((f,k)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type=ok?"sine":"triangle";g.gain.setValueAtTime(.0001,t+k*.11);g.gain.exponentialRampToValueAtTime(.18,t+k*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,t+k*.11+.22);o.connect(g).connect(c.destination);o.start(t+k*.11);o.stop(t+k*.11+.25)})}catch(e){}}
+function check(){
+ const it=Q[cur],btns=screen.querySelectorAll(".opt"),ok=order[sel]===0;tries++;phase="shown";
+ btns.forEach((b,j)=>{b.disabled=true;b.classList.remove("sel");if(order[j]===0)b.classList.add("right");else if(j===sel)b.classList.add("wrong")});
+ const sp=screen.querySelector(".speak");
+ if(ok){done++;combo++;best=Math.max(best,combo);xp+=10+(combo>=3?5:0);foot.className="foot ok";
+  verdict.innerHTML=`<h3>${PRAISE[Math.floor(Math.random()*PRAISE.length)]}${combo>=3?" +5 보너스":""}</h3><p>${it.w}</p>`;
+  sp.firstElementChild.outerHTML=bird("happy");$("#xp").classList.add("pop");
+ }else{hearts--;combo=0;queue.push(cur);foot.className="foot bad";
+  verdict.innerHTML=`<h3>정답: ${it.o[0]}</h3><p>${it.w}</p>`;
+  sp.firstElementChild.outerHTML=bird("sad");$("#hearts").classList.add("pop");
+ }
+ tone(ok);hud();go.textContent="계속";go.disabled=false;
+ setTimeout(()=>{$("#xp").classList.remove("pop");$("#hearts").classList.remove("pop")},400);
+}
+const WIN=`<svg viewBox="0 0 160 150" width="150" aria-hidden="true"><g stroke="#fff" stroke-width="10"><circle cx="80" cy="78" r="52" fill="#E0464E"/></g><circle cx="80" cy="78" r="52" fill="none" stroke="#3A2A20" stroke-width="2"/><text x="80" y="90" text-anchor="middle" font-family="Jua,sans-serif" font-size="34" fill="#fff">완료!</text><g transform="translate(16 10)" stroke="#fff" stroke-width="8" stroke-linejoin="round"><path d="M10 0 L13 7 L20 8 L15 13 L16 20 L10 16 L4 20 L5 13 L0 8 L7 7Z" fill="#F7C873"/></g><g transform="translate(16 10)"><path d="M10 0 L13 7 L20 8 L15 13 L16 20 L10 16 L4 20 L5 13 L0 8 L7 7Z" fill="#F7C873" stroke="#3A2A20" stroke-width="1.5"/></g><g transform="translate(124 112)" stroke="#fff" stroke-width="8" stroke-linejoin="round"><path d="M10 0 L13 7 L20 8 L15 13 L16 20 L10 16 L4 20 L5 13 L0 8 L7 7Z" fill="#F7C873"/></g><g transform="translate(124 112)"><path d="M10 0 L13 7 L20 8 L15 13 L16 20 L10 16 L4 20 L5 13 L0 8 L7 7Z" fill="#F7C873" stroke="#3A2A20" stroke-width="1.5"/></g></svg>`;
+function finish(win){
+ phase="end";foot.className="foot";verdict.innerHTML="";go.textContent="처음으로";go.disabled=false;
+ const acc=tries?Math.min(100,Math.round(N/tries*100)):0;
+ screen.innerHTML=win?`<div class="end">${WIN}
+  <h3>${SETS[setKey].title} 완료!</h3><p style="margin:0">${N}문제를 모두 맞혔어요. 스물아홉 곡의 탱고를 끝까지 춘 독자에게 드리는 스티커예요.</p>
+  <div class="tiles"><div><strong>${xp}</strong><span>획득 XP</span></div><div><strong>${acc}%</strong><span>정확도</span></div><div><strong>${best}</strong><span>최고 연속 정답</span></div></div></div>`
+ :`<div class="end">${bird("sad")}<h3>하트를 모두 잃었어요</h3><p style="margin:0">${N}문제 중 ${done}문제까지 왔어요. 다시 추면 스텝이 더 정확해질 거예요.</p></div>`;
+}
+go.addEventListener("click",()=>{if(phase==="pick"&&sel>=0)check();else if(phase==="shown"){hearts<=0?finish(false):next()}else if(phase==="end")menu()});
+screen.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;if(phase==="menu"&&b.dataset.n)start(+b.dataset.n);else pick(+b.dataset.i)});
+$("#quit").addEventListener("click",menu);
+const LEARN={
+author:{quiz:"#author-quiz",quizName:"작가 퀴즈",topics:[
+{t:"출생과 가족",s:"토론토, 은행원 아버지, 오빠 마이클",ic:"heart",body:[
+"앤 카슨(Anne Patricia Carson)은 <b>1950년 6월 21일</b> 캐나다 온타리오주 <b>토론토</b>에서 태어났습니다. 아버지 로버트는 <b>은행원</b>이었고, 어머니의 이름은 마거릿입니다.",
+"아버지는 말년에 알츠하이머병을 앓았습니다. 카슨은 이 경험을 <b>「유리 에세이(The Glass Essay)」</b>와 「물의 인류학」 같은 시에 담았습니다. 어머니는 1997년에 세상을 떠났습니다.",
+"오빠 <b>마이클</b>은 1978년 무렵 캐나다를 떠난 뒤 오랫동안 연락이 끊겼습니다. 2000년 두 사람은 <b>코펜하겐</b>에서 만나기로 했지만, 다시 만나기 전에 오빠가 세상을 떠났습니다. 카슨은 오빠를 기리며 2010년 <b>『녹스』</b>를 펴냈습니다.",
+"국적은 캐나다입니다. 2022년에는 남편 로버트 커리와 함께 <b>아이슬란드</b> 시민권도 받았습니다."],
+keys:["1950년 6월 21일, 토론토","아버지: 은행원","「유리 에세이」","『녹스』 = 오빠 마이클","코펜하겐","2022년 아이슬란드 시민권"]},
+{t:"배움의 길",s:"고대 그리스어, 토론토대, 세인트앤드루스",ic:"bk",body:[
+"카슨은 고등학교 시절 <b>고대 그리스어</b>를 배우며 그리스 문학에 빠졌습니다.",
+"1968년 토론토대학교 세인트마이클스 칼리지에 들어갔지만 <b>두 번이나 학업을 중단했다가</b> 돌아왔습니다. 결국 <b>토론토대학교</b>에서 1974년 학사, 1975년 고전학 석사, <b>1981년 고전학 박사</b> 학위를 모두 받았습니다.",
+"그사이 스코틀랜드의 <b>세인트앤드루스대학교</b>에서 1년 동안 그리스 운율학과 본문 비평을 공부했습니다. 2014년에는 이 대학에서 명예박사학위를 받았습니다.",
+"박사논문 「Odi et Amo Ergo Sum」(1981)은 다듬어져 첫 산문 책 <b>『에로스, 달콤씁쓸한』(1986)</b>이 되었습니다. 고대 그리스 문학 속 사랑과 욕망을 탐구한 책입니다."],
+keys:["고등학교: 고대 그리스어","두 번 중퇴 후 복귀","학위 모두 토론토대","1981년 박사","세인트앤드루스(스코틀랜드)","박사논문 → 『에로스, 달콤씁쓸한』(1986)"]},
+{t:"가르친 대학들",s:"프린스턴, 맥길, 미시간, NYU",ic:"pen",body:[
+"1980~1987년 <b>프린스턴대학교</b>에서 강사와 조교수로 가르쳤지만, <b>종신 재직권을 받지 못해</b> 떠났습니다.",
+"이후 몬트리올의 <b>맥길대학교</b>에서 오랫동안 고전학을 가르쳤고, 2000년 '존 맥노턴 고전학 교수'로 임명됐습니다.",
+"2003~2009년에는 미시간대학교에서 가르쳤습니다. <b>2009년부터는 뉴욕대학교(NYU)</b> 창작 프로그램에서 남편 로버트 커리와 함께 수업했습니다. 코넬대(2010~2016)와 바드 칼리지(2014~)에서도 강의했습니다."],
+keys:["프린스턴 1980~87, 종신 재직권 거절","맥길대(몬트리올) 고전학 교수","미시간대 2003~09","NYU 2009~"]},
+{t:"함께 만드는 사람",s:"남편이자 미술가 로버트 커리",ic:"star",body:[
+"카슨의 남편 <b>로버트 커리</b>는 <b>미술가</b>입니다. 두 사람은 미국 미시간주 앤아버에서 만났습니다.",
+"둘은 책 디자인과 공연을 함께 만듭니다. 2012년작 『안티고닉』도 함께 작업했습니다. 카슨은 창작 과정에서 그를 '랜더마이저(무작위 담당)'라고 부르기도 합니다.",
+"NYU에서는 함께 수업을 했고, 2022년에는 함께 아이슬란드 시민권을 받았습니다."],
+keys:["로버트 커리 = 미술가","앤아버에서 만남","『안티고닉』(2012) 공동 작업"]},
+{t:"주요 작품 연대표",s:"『에로스』부터 『Wrong Norma』까지",ic:"bk",body:[
+`<ul class="tl">
+<li><b>1986</b>『에로스, 달콤씁쓸한』: 박사논문에서 출발한 첫 산문 책</li>
+<li><b>1992</b>『짧은 이야기들(Short Talks)』</li>
+<li><b>1995</b>『유리, 아이러니 그리고 신』(「유리 에세이」 수록), 『플레인워터』</li>
+<li><b>1998</b>『빨강의 자서전』: 헤라클레스가 화살로 죽인 <b>빨강 괴물 게리온</b>을 빨간 날개를 단 현대 소년으로 다시 그렸어요. 고대 그리스 시인 <b>스테시코로스</b>의 단편들에서 출발해요.</li>
+<li><b>1999</b>『무손실의 경제』: 고대 그리스의 <b>시모니데스</b>와 20세기 시인 <b>파울 첼란</b>을 나란히 읽은 책</li>
+<li><b>2000</b>『Men in the Off Hours』</li>
+<li><b>2001</b>『남편의 아름다움』</li>
+<li><b>2005</b>『Decreation』: 부제가 <b>'시, 에세이, 오페라'</b></li>
+<li><b>2010</b>『녹스』: 오빠 마이클을 기리는 책</li>
+<li><b>2012</b>『안티고닉』: 로버트 커리와 함께</li>
+<li><b>2013</b>『레드 닥>』: 『빨강의 자서전』의 <b>후속작</b></li>
+<li><b>2016</b>『플로트』</li>
+<li><b>2019</b>『Norma Jeane Baker of Troy』: <b>노마 진 베이커는 마릴린 먼로의 본명</b>이에요. 트로이의 헬레네 이야기와 겹쳐 썼어요.</li>
+<li><b>2024</b>『Wrong Norma』</li></ul>`],
+keys:["게리온 · 스테시코로스","『레드 닥>』 = 후속작","시모니데스 + 파울 첼란","Decreation: 시, 에세이, 오페라","노마 진 베이커 = 마릴린 먼로"]},
+{t:"번역가 카슨",s:"사포와 그리스 비극 10편",ic:"urn",body:[
+"고전학자인 카슨은 번역가로도 이름이 높습니다. 2002년에는 고대 그리스 시인 사포의 시를 옮긴 <b>『If Not, Winter』</b>를 냈습니다.",
+"그리스 비극은 모두 10편을 번역했습니다. 아이스킬로스의 『아가멤논』, 소포클레스의 『안티고네』와 『엘렉트라』, 그리고 <b>에우리피데스의 작품 7편</b>(『알케스티스』, 『헤카베』, 『헤라클레스』, 『히폴리토스』, 『타우리스의 이피게네이아』, 『오레스테스』, 『바코스의 여신도들』)입니다. 그래서 가장 많이 옮긴 작가는 <b>에우리피데스</b>입니다.",
+"카슨이 번역한 <b>『안티고네』</b>는 2015년 <b>이보 반 호프</b> 연출, <b>쥘리에트 비노슈</b> 주연으로 룩셈부르크에서 초연한 뒤 런던, 뉴욕, 파리 무대에 올랐습니다."],
+keys:["사포 번역: 『If Not, Winter』(2002)","그리스 비극 10편 중 에우리피데스 7편","2015년 『안티고네』: 반 호프 연출, 비노슈 주연"]},
+{t:"상과 영예",s:"래넌상부터 아스투리아스상까지",ic:"star",body:[
+`<ul class="tl">
+<li><b>1996</b>래넌문학상</li>
+<li><b>1998</b>구겐하임 펠로십</li>
+<li><b>2000</b><b>맥아더 펠로십</b>(이른바 '천재상')</li>
+<li><b>2001</b>그리핀 시 문학상: 이해 처음 생긴 상의 <b>첫 수상자</b>, 수상작 『Men in the Off Hours』</li>
+<li><b>2001</b>T. S. 엘리엇상: 『남편의 아름다움』, 여성 최초</li>
+<li><b>2005</b><b>캐나다 훈장(Order of Canada)</b></li>
+<li><b>2014</b>그리핀 시 문학상 두 번째 수상: <b>『레드 닥>』</b></li>
+<li><b>2020</b><b>총독 문학상</b> 영어 시 부문: 『Norma Jeane Baker of Troy』</li>
+<li><b>2020</b><b>아스투리아스 공주상</b> 문학 부문(스페인)</li>
+<li><b>2021</b>PEN/나보코프상</li>
+<li><b>2026</b>노벨문학상</li></ul>`],
+keys:["맥아더 2000","그리핀 첫 수상: 『Men in the Off Hours』","그리핀 두 번째: 『레드 닥>』","캐나다 훈장 2005","총독 문학상·아스투리아스상 2020"]},
+{t:"2026 노벨문학상",s:"발표일, 선정 이유, 나이",ic:"note",body:[
+"스웨덴 한림원은 <b>2026년 10월 8일(목)</b> 카슨을 노벨문학상 단독 수상자로 발표했습니다. 시상식은 해마다 12월 10일에 열립니다. 발표 당시 카슨은 <b>76세</b>였습니다.",
+"선정 이유는 <b>“고전 전통과의 유희적 대화 속에서 동시대 문학에 새로운 형식을 만들어 낸 대담하고 창의적인 작품 세계”</b>입니다.",
+"고전 작가와 현대 작가를 나란히 읽는 카슨의 방식도 높이 평가받았습니다. 『무손실의 경제』에서 시모니데스와 파울 첼란을 함께 읽은 것이 대표적입니다.",
+"<b>최근 수상자의 선정 이유와 비교해 보세요.</b> 한강(2024)은 역사적 트라우마에 맞서 삶의 연약함을 드러낸 시적 산문, 욘 포세(2023)는 말할 수 없는 것에 목소리를 준 희곡과 산문, 아니 에르노(2022)는 개인 기억의 뿌리를 파헤친 용기와 예리함이 선정 이유였습니다."],
+keys:["2026년 10월 8일 발표","시상식 12월 10일","76세","고전 전통과의 유희적 대화 → 새로운 형식"]},
+{t:"한국의 앤 카슨",s:"별명, 첫 소개, 번역본과 출판사",ic:"bk",body:[
+"국내에서는 <b>'실연의 철학자'</b>, '캐나다의 천재 시인'으로 소개됐습니다.",
+"<b>2016년 1월</b> 한겨레출판에서 <b>『빨강의 자서전』과 『남편의 아름다움』</b>이 민승남 번역으로 함께 나오며 처음 소개됐습니다.",
+"노벨상 발표 무렵 국내 번역서는 모두 9종이었습니다.",
+`<ul class="tl">
+<li><b>난다</b>『에로스, 달콤씁쓸한』(<b>황유원</b> 옮김), 『짧은 이야기들』, 『유리, 아이러니 그리고 신』, 『플레인워터』</li>
+<li><b>한겨레출판</b>『빨강의 자서전』, 『남편의 아름다움』(민승남 옮김), 『레드 닥>』</li>
+<li><b>봄날의책</b>『녹스』, 『플로트』</li></ul>`],
+keys:["실연의 철학자","2016년 첫 소개: 『빨강의 자서전』+『남편의 아름다움』","『에로스』 = 황유원 옮김","『녹스』·『플로트』 = 봄날의책"]}
+]},
+work:{quiz:"#work-quiz",quizName:"작품 퀴즈",topics:[
+{t:"책의 기본 정보",s:"출간, 구성, 국내판",ic:"bk",body:[
+"원제는 『The Beauty of the Husband: A Fictional Essay in 29 Tangos』입니다. <b>2001년</b> 미국 앨프리드 A. 크노프 출판사에서 나왔습니다.",
+"부제에서 보듯 카슨은 이 책을 <b>'허구의 에세이'</b>라고 부릅니다. 한국에서는 '운문소설'로 소개됐습니다.",
+"번호와 제목이 붙은 <b>29개의 탱고</b>로 되어 있습니다. 책이 나오기 전 탱고 IX, XIII, XIV, XXV가 <b>『런던 리뷰 오브 북스』</b>에 먼저 실렸다고 초판에 밝혀 두었습니다.",
+"국내판은 민승남이 옮겨 한겨레출판에서 2016년 1월 처음 나왔고(204쪽), 2024년에 새 판이 나왔습니다."],
+keys:["2001년, 크노프","부제: 허구의 에세이","탱고 29개","일부 먼저 실린 곳: 런던 리뷰 오브 북스"]},
+{t:"키츠와 아름다움",s:"헌정사, 항아리, 첫머리 인용",ic:"urn",body:[
+"이 책은 영국 낭만주의 시인 <b>존 키츠</b>에게 바쳐졌습니다. 헌정사가 밝힌 이유는 키츠가 <b>“아름다움에 전반적으로 굴복했기 때문”</b>(for his general surrender to beauty)입니다.",
+"작품 전체의 틀은 키츠의 <b>「그리스 항아리에 부치는 송가」</b> 마지막 구절, “아름다움은 진실, 진실은 아름다움”입니다.",
+"<b>탱고마다 첫머리에 키츠의 글에서 가져온 인용문</b>이 놓입니다. 유명한 시보다 <b>희곡, 책 여백 메모, 편지, 서평 같은 덜 알려진 글</b>에서 주로 가져왔습니다.",
+"인용은 갈수록 낯설고 미심쩍어집니다. 마지막 인용은 키츠가 뉴포트의 <b>숙소 유리창</b>에 긁어 남긴 짧은 글입니다."],
+keys:["헌정: 존 키츠","이유: 아름다움에 굴복했기에","「그리스 항아리에 부치는 송가」","탱고 첫머리 = 키츠 인용","덜 알려진 글에서 인용","마지막 인용: 숙소 유리창"]},
+{t:"탱고라는 형식",s:"긴 행과 짧은 행, 끝까지 추는 춤",ic:"note",body:[
+"지면에서는 <b>아주 긴 행과 아주 짧은 행이 번갈아</b> 놓입니다. 두 사람이 밀고 당기는 탱고 스텝을 떠올리게 하는 배치입니다.",
+"출판사 책 소개는 탱고를 <b>결혼처럼 끝까지 춰야 하는 춤</b>이라고 말합니다. 한 결혼의 처음부터 끝까지를 29곡의 탱고로 춘 셈입니다.",
+"한 권 안에 대화, 설명, 고대풍 2행시, 문학 인용, 편지 같은 여러 형식이 섞여 있습니다."],
+keys:["긴 행 ↔ 짧은 행","탱고 = 결혼처럼 끝까지 춰야 하는 춤"]},
+{t:"등장인물",s:"이름 없는 아내와 남편, 친구 레이",ic:"heart",body:[
+`<ul class="tl">
+<li><b>화자</b>끝까지 이름이 없습니다. 때로는 <b>'나'</b>, 때로는 <b>'아내'</b>로 불립니다.</li>
+<li><b>남편</b>이름 없이 <b>'남편'</b>이라고만 불립니다. 제목은 '남편의 아름다움'이지만 그의 <b>외모는 구체적으로 묘사되지 않습니다</b>. 매력적이지만 믿을 수 없는 거짓말쟁이입니다.</li>
+<li><b>어머니</b>화자의 어머니로, 두 사람의 관계를 반대합니다.</li>
+<li><b>레이</b>부부와 가까운 친구로, 동성애자입니다.</li>
+<li><b>남편의 친구들</b>남편과 주말 내내 전쟁 게임을 합니다.</li>
+<li><b>존 키츠</b>탱고마다 인용으로 등장하는 또 하나의 목소리입니다.</li></ul>`],
+keys:["화자: 이름 없는 '나'/'아내'","남편: 이름 없음, 외모 묘사 없음","친구: 레이"]},
+{t:"만남과 결혼",s:"열다섯 살, 라틴어 수업, 신화 속 어머니",ic:"heart",body:[
+"화자는 <b>열다섯 살</b>에 <b>라틴어 수업</b>에서 한 소년을 보고 사랑에 빠집니다.",
+"화자의 <b>어머니는 반대</b>합니다. 작품은 이 어머니를 딸 페르세포네를 하데스에게 빼앗긴 <b>데메테르</b>에 빗댑니다. 남편은 하데스, 화자는 페르세포네가 되는 셈입니다.",
+"훗날의 남편은 화자의 <b>10대 시절부터 연애편지</b>를 보냅니다. 애원하고 도발하는 이 편지들이 그녀를 그에게 묶어 둡니다.",
+"화자는 어머니의 반대를 무릅쓰고 결혼합니다. <b>결혼한 지 1년쯤 뒤</b>부터 남편의 외도와 거짓말이 시작됩니다."],
+keys:["열다섯 살","라틴어 수업","어머니 = 데메테르","10대 때 연애편지","결혼 1년쯤 뒤 외도"]},
+{t:"거짓말과 배신",s:"거짓말 목록, 빼앗긴 글, 편지",ic:"pen",body:[
+"화자는 남편이 모든 것에 거짓말했다고 말합니다. <b>돈, 약속, 정부들, 부모님의 출생지, 셔츠를 산 가게, 심지어 자기 이름의 철자</b>까지요.",
+"남편은 화자의 공책을 가져가 썼고, 화자의 <b>글을 자기 것처럼 발표</b>했습니다. 그렇게 가져간 짧은 산문은 두 사람 모두 가 본 적 없는 <b>베네치아</b>가 배경입니다. 카슨 자신의 『짧은 이야기들』에도 같은 제목의 글이 있습니다.",
+"남편이 정부에게 쓰던 편지에는 화자가 공책에 베껴 둔 <b>호메로스</b>의 구절이 들어 있었습니다.",
+"<b>리우</b>에서는 반송 주소 없는 연애편지가 날아옵니다. 3년 동안 떨어져 지낸 뒤 남편은 화자를 <b>아테네</b>로 데려가지만, 그곳에서도 밤마다 뉴욕의 다른 여자에게 전화를 겁니다.",
+"버림받은 화자는 아이네이아스에게 배신당한 카르타고의 여왕 <b>디도</b>에 빗대어지기도 합니다."],
+keys:["거짓말: 돈·약속·정부·부모 출생지·셔츠 가게·이름 철자","아내의 글을 자기 것처럼 발표","배경 도시: 베네치아","편지 속 구절: 호메로스","리우에서 온 편지","3년 뒤 아테네","화자 = 디도"]},
+{t:"전쟁 게임과 그림",s:"에피폴라이 전투, 드가의 판화",ic:"star",body:[
+"남편은 친구들과 <b>주말 내내 전쟁 게임</b>을 하고, 화자는 이를 못마땅해합니다.",
+"게임에는 <b>에피폴라이 전투(기원전 413년)</b>가 나옵니다. 아테네의 시라쿠사 원정 중 밤에 벌어진 전투로, 암호가 새어 나가 어둠 속에서 아군끼리 싸웠습니다. 고대 역사가 투키디데스가 기록한 이 장면은 서로 엉키는 탱고, 그리고 부부의 싸움과 닮았습니다.",
+"화가 <b>드가</b>의 판화가 등장하는 장면도 있습니다."],
+keys:["주말 전쟁 게임","에피폴라이 전투(기원전 413)","어둠 속 아군끼리 싸움","드가의 판화"]},
+{t:"아름다움이라는 이유",s:"왜 그를 사랑했을까",ic:"heart",body:[
+"남편은 아무것에도 충실하지 않았습니다. 그런데 왜 그를 사랑했을까요? 화자는 큰 비밀은 없다며 스스로 답합니다. <b>아름다움</b>입니다.",
+"화자는 그의 아름다움 때문에 그를 사랑했고, <b>그가 다가온다면 또 그럴 것</b>이라고 부끄럼 없이 털어놓습니다.",
+"화자는 남편에게 이렇게 말합니다. 당신을 죽일 수 있다면 똑같은 사람을 하나 더 만들어야 할 거라고요. 왜냐고 묻는 남편에게 화자는 <b>그에게 이야기를 들려주기 위해서</b>라고 답합니다.",
+"이렇게 작품은 키츠의 명제를 시험합니다. 거짓말쟁이의 아름다움도 진실일 수 있을까요?"],
+keys:["사랑한 이유: 아름다움","다가오면 다시 사랑할 것","똑같은 사람을 만드는 이유: 이야기를 들려주려고"]},
+{t:"이혼과 마지막 목소리",s:"우편으로 온 판결, 남편의 고백",ic:"note",body:[
+"별거와 재회를 되풀이한 끝에, 어린 소녀 시절부터 늦은 중년까지 이어진 사랑은 <b>우편으로 온 이혼 판결</b>로 끝납니다.",
+"29개의 탱고가 끝난 뒤 <b>마지막 글은 남편의 목소리</b>입니다. 내내 아내의 이야기를 듣던 독자는 마지막에 남편의 고백을 듣게 되는데, 이것이 이야기를 뒤집는 반전입니다."],
+keys:["이혼 판결: 우편","마지막 글: 남편의 목소리"]},
+{t:"수상과 평가",s:"엘리엇상, LA 타임스 도서상, 머킨의 서평",ic:"star",body:[
+`<ul class="tl">
+<li><b>2001</b>T. S. 엘리엇상: 『빨강의 자서전』, 『Men in the Off Hours』에 이어 <b>세 번 연속 후보</b>에 오른 끝에 받았고, <b>여성 최초</b> 수상이었습니다.</li>
+<li><b>2001</b><b>LA 타임스 도서상</b> 시 부문</li>
+<li><b>2001</b>퀘벡 작가연맹 A. M. 클라인 시 문학상</li>
+<li><b>2002</b>르노어 마셜 시 문학상 최종 후보</li></ul>`,
+"뉴욕타임스 북리뷰의 대프니 머킨은 카슨을 뛰어난 '혼성 모방의 대가'라 부르며, <b>로버트 로웰의 『인생 연구』</b> 이후 이만큼 시를 급진적으로 밀고 나간 책은 없었다고 평했습니다.",
+"영국 『가디언』이 꼽은 '21세기 최고의 책 100권'에도 들었습니다."],
+keys:["엘리엇상: 세 번 연속 후보, 여성 최초","LA 타임스 도서상 시 부문","머킨: 로웰 『인생 연구』 이후"]}
+]}};
+
+const ICV={urn:"-8 -8 76 104",bk:"-10 -36 80 58",pen:"-16 -16 42 106",heart:"-6 -6 36 34",star:"-6 -6 32 32",note:"-8 -8 40 48"};
+const icon=k=>`<svg viewBox="${ICV[k]}" aria-hidden="true"><use href="#${k}" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><use href="#${k}" stroke="#3A2A20" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+const READ={author:new Set(),work:new Set()};
+try{for(const k in READ){const v=JSON.parse(localStorage.getItem("bh-read-"+k)||"[]");v.forEach(x=>READ[k].add(x))}}catch(e){}
+const saveRead=k=>{try{localStorage.setItem("bh-read-"+k,JSON.stringify([...READ[k]]))}catch(e){}};
+function lprog(k){const n=LEARN[k].topics.length,r=READ[k].size;document.querySelector(`[data-rd="${k}"]`).textContent=`읽은 주제 ${r} / ${n}`;document.querySelector(`[data-rb="${k}"]`).style.width=Math.round(r/n*100)+"%"}
+function lgrid(k){
+ const L=LEARN[k],box=document.querySelector(`.learn[data-k="${k}"]`),all=READ[k].size===L.topics.length;
+ box.innerHTML=`<div class="lgrid">${L.topics.map((t,i)=>`<button class="tile${READ[k].has(i)?" read":""}" data-t="${i}">${icon(t.ic)}<span><i>${i+1}</i><b>${t.t}</b><small>${t.s}</small></span></button>`).join("")}</div>
+ <div class="done">${all?`<p style="margin:0 0 12px">모든 주제를 다 읽었어요! 이제 실력을 확인해 볼까요?</p>`:""}<a class="btn${all?"":" ghost"}" href="${L.quiz}">${L.quizName} 풀러 가기</a></div>`;
+ lprog(k);
+}
+function ltopic(k,i){
+ const L=LEARN[k],t=L.topics[i],box=document.querySelector(`.learn[data-k="${k}"]`),last=i===L.topics.length-1;
+ READ[k].add(i);saveRead(k);lprog(k);
+ box.innerHTML=`<article class="art"><div class="top2">${icon(t.ic)}<div><span class="no">주제 ${i+1} / ${L.topics.length}</span><h3>${t.t}</h3></div></div>
+ ${t.body.map(x=>x.startsWith("<")?x:`<p>${x}</p>`).join("")}
+ <div class="keys"><h4>핵심 정리</h4><ul>${t.keys.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="lnav"><button class="btn ghost" data-back="1">← 주제 목록</button>${last?`<a class="btn" href="${L.quiz}">${L.quizName} 풀러 가기 →</a>`:`<button class="btn" data-t="${i+1}">다음: ${L.topics[i+1].t} →</button>`}</div></article>`;
+ document.getElementById(k).scrollIntoView({block:"start"});
+}
+document.querySelectorAll(".learn").forEach(box=>box.addEventListener("click",e=>{
+ const k=box.dataset.k,t=e.target.closest("[data-t]"),bk=e.target.closest("[data-back]");
+ if(t)ltopic(k,+t.dataset.t);else if(bk){lgrid(k);document.getElementById(k).scrollIntoView({block:"start"})}
+}));
+const SWAP={home:["#author-quiz","작가 퀴즈 →"],author:["#author-quiz","작가 퀴즈 →"],work:["#work-quiz","작품 퀴즈 →"],"author-quiz":["#author","작가 알기 →"],"work-quiz":["#work","작품 알기 →"]};
+let lastQuiz="";
+function route(){
+ const h=location.hash.slice(1);view=SWAP[h]?h:"home";
+ const vv=view.endsWith("-quiz")?"quiz":view;
+ document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.dataset.view.split(" ").includes(vv)));
+ const sw=$("#swap");sw.href=SWAP[view][0];sw.textContent=SWAP[view][1];
+ if(vv==="author"||vv==="work")lgrid(vv);
+ if(vv==="quiz"){
+  const k=view.split("-")[0];
+  if(k!==lastQuiz||phase==="end"){setKey=k;Q=SETS[k].qs;lastQuiz=k;
+   $("#gkick").textContent=k==="author"?"앤 카슨":"『남편의 아름다움』";$("#gtitle").textContent=SETS[k].title;$("#gsub").textContent=SETS[k].sub+" 틀린 문제는 끝에 다시 나와요.";menu()}
+ }
+ scrollTo(0,0);
+}
+$("#home").addEventListener("click",e=>{e.preventDefault();if(location.hash&&location.hash!=="#")location.hash="";else route()});
+addEventListener("hashchange",route);
+document.addEventListener("keydown",e=>{
+ if(!view.endsWith("-quiz"))return;
+ if(phase==="menu"&&/^[1-3]$/.test(e.key)){const b=screen.querySelectorAll(".menu .opt")[+e.key-1];if(b)b.click();return}
+ if(/^[1-4]$/.test(e.key)&&phase==="pick")pick(+e.key-1);
+ else if(e.key==="Enter"&&!go.disabled&&document.activeElement.tagName!=="A"){e.preventDefault();go.click()}
+});
+route();
+}
+</script>
+</body>
+</html>
