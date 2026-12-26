@@ -62,7 +62,7 @@ function show(){const n=+(location.hash.match(/^#work-(\d+)$/)||[])[1],i=WORKS.f
  $('txt').innerHTML=`<h1 tabindex="-1">${w.t}</h1><p class="en" lang="en">${w.en}</p><p class="who">${w.a} <small>${w.ae}, ${w.life}</small></p><p class="cap">${[w.y,w.m,w.s].filter(Boolean).join(', ')}<br>쿤스트하우스 취리히</p>
  <h2>그림 속으로</h2><p>${w.look}</p><h2>알고 보면</h2><p>${w.know}</p><h2>눈여겨볼 곳</h2><p>${w.see}</p>
  <nav class="go" aria-label="다른 작품">${link(WORKS[i-1],'이전 작품')}${link(WORKS[i+1],'다음 작품')}</nav>
- <p class="from">${w.src?`참고 자료: <a href="${w.src}">쿤스트하우스 취리히 소장품 설명</a>. `:''}${w.img?`이미지: <a href="${w.img}">위키미디어 공용</a>`:w.noimg?'이미지: 준비 중':'이미지 출처: 확인 중'}</p>`;
+ <p class="from">${w.src?`참고 자료: <a href="${w.src}">쿤스트하우스 취리히 소장품 설명</a>. `:w.ref?`참고 자료: ${w.ref}. `:''}${w.img?`이미지: <a href="${w.img}">위키미디어 공용</a>`:w.imgt?'이미지: '+w.imgt:w.noimg?'이미지: 준비 중':'이미지 출처: 확인 중'}</p>`;
  scrollTo(0,0);$('txt').querySelector('h1').focus({preventScroll:true})}
 function big(b){document.documentElement.classList.toggle('big',b);$('big').setAttribute('aria-pressed',b);$('big').textContent=b?'글자 보통':'글자 크게';try{localStorage.setItem('big',b?1:'')}catch{}}
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){who=b.dataset.a;chips();rows()}};
