@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;backgr
 <section class="band"><div class="in"><h2>시 찾기</h2>
 <input id="q" type="search" placeholder="제목, 시인, 구절" aria-label="제목, 시인, 구절로 찾기" autocomplete="off">
 <div class="sl ph"><select id="se" aria-label="시대"></select><select id="sh" aria-label="주제"></select></div><div class="fl pc" id="fe"></div><div class="fl pc" id="ft2"></div><div class="fl"><b>모음</b><button id="fo" aria-pressed="false">♥ 담아 둔 시</button><button id="rnd">아무 시나 펼치기</button></div>
-<p id="cnt" aria-live="polite"></p><div id="grid"></div><p style="margin:28px 0 0;font-size:13px;color:var(--soft)">12월 27일 12번째 수정판</p></div></section>
+<p id="cnt" aria-live="polite"></p><div id="grid"></div><p style="margin:28px 0 0;font-size:13px;color:var(--soft)">12월 27일 13번째 수정판</p></div></section>
 </main>
 <div id="view" data-tab="stage" hidden>
 <div id="fa" class="ph"><button id="fp" aria-label="이전 화면"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="fn" aria-label="다음 화면"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -140,7 +140,7 @@ footer{padding:28px max(5vw,18px) 40px;font-size:15px;color:var(--soft)}footer p
 /* 폰 전용 화면 (폭 599px 이하). PC 화면에는 영향을 주지 않는다. */
 .ph{display:none!important}:root.big{--fs:22px}
 @media (max-width:599px),(max-height:499px) and (pointer:coarse){
-:root{--fs:calc(15px*var(--r,1))}:root.big{--fs:calc(17.5px*var(--r,1))}
+:root{--fs:calc(17.5px*var(--r,1))}:root.big{--fs:calc(20px*var(--r,1))}
 .ph{display:block!important}.pc,#bk,#bk2,nav #big{display:none!important}
 body{line-height:1.75;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 h2{font-size:20px;margin-bottom:12px}h3{font-size:16px}p{margin-bottom:.9em}
@@ -205,7 +205,7 @@ nav button[aria-current=true]{color:var(--ink);font-weight:700;box-shadow:inset 
 /* 읽을거리 */
 .vl{border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px;margin-bottom:14px}
 .vl h3{font-size:20px;letter-spacing:.04em}.vl h3+p{font-size:15px;line-height:1.6;margin-bottom:8px}
-.vl dl{margin-bottom:10px}#words{--ws:calc(15px*var(--r,1))}:root.big #words{--ws:calc(17px*var(--r,1))}
+.vl dl{margin-bottom:10px}#words{--ws:calc(17.5px*var(--r,1))}:root.big #words{--ws:calc(20px*var(--r,1))}
 .vl dl{display:grid;grid-template-columns:max-content minmax(0,1fr)}.vl dl div{display:contents}.vl dt,.vl dd{border-bottom:1px solid var(--line);padding:8px 0;font-size:var(--ws);line-height:1.45}.vl dt{white-space:nowrap;padding-right:16px}
 .vl dt span{display:block;margin:0;font-size:.88em}
 .vl h3+p{font-size:var(--ws);line-height:1.65}.vl>div:last-child>p,#all p,#pts p{font-size:calc(var(--ws)*.9);line-height:1.65}#pts h3{font-size:calc(var(--ws) + 1px)}
@@ -221,7 +221,7 @@ nav button[aria-current=true]{color:var(--ink);font-weight:700;box-shadow:inset 
 #qk{font-size:16.5px}#slot,#pool{gap:5px;margin:12px 0}#slot span,#pool button{font-size:clamp(20px,6vw,26px)}#msg{min-height:3.5em}.bt button{font-size:15px;padding:2px 14px}
 #pn{padding:10px 14px}footer{padding:16px 18px 22px;font-size:14px}
 }
-/* 폰의 글자 확대 설정이 클 때: 메뉴와 단추(--u)는 1.25배, 제목과 시구(--v)는 1.5배까지만 커진다. 읽는 글은 설정 그대로 */
+/* 폰의 글자 확대 설정이 클 때: 메뉴와 단추(--u)는 1.25배, 제목과 시구(--v)는 1.22배, 읽는 글(--r)은 1.17배까지만 커진다 */
 @media (max-width:599px),(max-height:499px) and (pointer:coarse){
 #top button{font-size:calc(15px*var(--u,1))}
 #top span{font-size:calc(16px*var(--u,1))}
@@ -232,36 +232,36 @@ nav button{font-size:calc(13px*var(--u,1))}
 .gd .pt3{font-size:calc(14px*var(--u,1))}
 .gd button{font-size:calc(15px*var(--u,1))}
 .cv .go,#today .go{font-size:calc(15px*var(--u,1))}
-.tx .ko{font-size:calc(16.5px*var(--v,1))}
-.rd .tx .ko{font-size:calc(18px*var(--v,1))}
+.tx .ko{font-size:calc(18.2px*var(--v,1))}
+.rd .tx .ko{font-size:calc(19.8px*var(--v,1))}
 .hj button{font-size:calc(clamp(22px,6.7vw,29px)*var(--u,1))}
 .hj button span{font-size:calc(13px*var(--u,1))}
-.tx small{font-size:calc(14px*var(--v,1))}
+.tx small{font-size:calc(15.4px*var(--v,1))}
 .cv h1{font-size:calc(32px*var(--u,1))}
 .im .cv h1{font-size:calc(26px*var(--u,1))}
 .cv p{font-size:calc(14px*var(--u,1))}
 .gl{font-size:calc(15px*var(--u,1))}
 #today h1{font-size:calc(23px*var(--u,1))}
-#today .k{font-size:calc(16px*var(--v,1))}
+#today .k{font-size:calc(17.6px*var(--v,1))}
 #today p:not(.k){font-size:calc(14px*var(--u,1))}
 .sl select{font-size:calc(16px*var(--u,1))}
 .fl button{font-size:calc(15px*var(--u,1))}
 #cnt{font-size:calc(14px*var(--u,1))}
-.cd h3{font-size:calc(16px*var(--v,1))}
-.cd p{font-size:calc(14px*var(--v,1))}
-h2{font-size:calc(20px*var(--v,1))}
+.cd h3{font-size:calc(17.6px*var(--v,1))}
+.cd p{font-size:calc(15.4px*var(--v,1))}
+h2{font-size:calc(22.0px*var(--v,1))}
 .vl h3{font-size:calc(20px*var(--u,1))}
-#eb p.q::before{font-size:calc(17px*var(--v,1))}
+#eb p.q::before{font-size:calc(18.7px*var(--v,1))}
 .nx{font-size:calc(16px*var(--u,1))}
 #lh h2{font-size:calc(23px*var(--u,1))}
 #lh p{font-size:calc(15px*var(--u,1))}
-#qk{font-size:calc(16.5px*var(--v,1))}
-#play .in>p:not(#qk){font-size:calc(15px*var(--v,1))}
+#qk{font-size:calc(18.2px*var(--v,1))}
+#play .in>p:not(#qk){font-size:calc(16.5px*var(--v,1))}
 #slot span,#pool button{font-size:calc(clamp(20px,6vw,26px)*var(--u,1))}
 .bt button{font-size:calc(15px*var(--u,1))}
 #pn button{font-size:calc(15px*var(--u,1))}
 footer{font-size:calc(14px*var(--u,1))}
-h3{font-size:calc(16px*var(--v,1))}.vl h3{font-size:calc(20px*var(--u,1))}.cd h3{font-size:calc(16px*var(--v,1))}#pts h3{font-size:calc(16px*var(--v,1))}.lf small{font-size:calc(14px*var(--v,1))}#q{font-size:calc(16px*var(--v,1))}.pic span{font-size:calc(13px*var(--u,1))}.vl h3{white-space:nowrap}.fv{font-size:calc(25px*var(--u,1))}#lh p,.cv p{overflow-wrap:normal}
+h3{font-size:calc(17.6px*var(--v,1))}.vl h3{font-size:calc(20px*var(--u,1))}.cd h3{font-size:calc(17.6px*var(--v,1))}#pts h3{font-size:calc(17.6px*var(--v,1))}.lf small{font-size:calc(15.4px*var(--v,1))}#q{font-size:calc(17.6px*var(--v,1))}.pic span{font-size:calc(13px*var(--u,1))}.vl h3{white-space:nowrap}.fv{font-size:calc(25px*var(--u,1))}#lh p,.cv p{overflow-wrap:normal}
 }
 /* 폰을 가로로 돌렸을 때: 왼쪽 그림, 오른쪽 글 */
 @media (max-height:499px) and (min-aspect-ratio:1/1) and (pointer:coarse){
@@ -295,7 +295,7 @@ const even=()=>{const cw=e=>{const t=e.firstChild,i=t&&t.data?t.data.search(/[�
  ps=document.querySelectorAll('.vl>div:last-child>p,#all p,#pts p'),d=document.querySelector('.vl dd');ps.forEach(p=>p.style.fontSize='');if(!mq.matches||!d||!d.clientWidth)return;const base=cw(d)*.9;if(!base)return;
  ps.forEach(p=>{let m=.9;for(let n=0;n<3;n++){const q=cw(p)/base;if(!q||Math.abs(q-1)<.03)break;m/=q;p.style.fontSize=`calc(var(--ws)*${m.toFixed(3)})`}})};
 let K=1;
-const zoom=()=>{try{const e=document.createElement('span');e.textContent='가나다라';e.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-family:serif;font-weight:400;letter-spacing:0';e.style.fontSize='100px';document.body.append(e);const x=document.createElement('canvas').getContext('2d');x.font='100px serif';const k=Math.min(3,Math.max(1,e.offsetWidth/x.measureText(e.textContent).width,parseFloat(getComputedStyle(e).fontSize)/100));e.remove();const s=document.documentElement.style;K=k;s.setProperty('--u',Math.min(k,1.2)/k);s.setProperty('--v',Math.min(k,1.35)/k);s.setProperty('--r',Math.min(k,1.35)/k)}catch{}};
+const zoom=()=>{try{const e=document.createElement('span');e.textContent='가나다라';e.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-family:serif;font-weight:400;letter-spacing:0';e.style.fontSize='100px';document.body.append(e);const x=document.createElement('canvas').getContext('2d');x.font='100px serif';const k=Math.min(3,Math.max(1,e.offsetWidth/x.measureText(e.textContent).width,parseFloat(getComputedStyle(e).fontSize)/100));e.remove();const s=document.documentElement.style;K=k;s.setProperty('--u',Math.min(k,1.2)/k);s.setProperty('--v',Math.min(k,1.22)/k);s.setProperty('--r',Math.min(k,1.17)/k)}catch{}};
 if(mq.matches)zoom();
 // 폰: 시구 한 줄이 다음 줄로 넘어가면 들어갈 만큼만 글씨를 줄인다.
 const fit=()=>{even();document.querySelectorAll('.tx .ko,#qk,#today .k,.vl h3,.vl h3+p').forEach(e=>{e.style.fontSize=e.style.whiteSpace='';if(!mq.matches||!e.clientWidth)return;e.style.whiteSpace='nowrap';const c=()=>parseFloat(getComputedStyle(e).fontSize),s0=c();if(e.scrollWidth>e.clientWidth){e.style.fontSize='100px';const k=c()/100;let s=s0/k;e.style.fontSize=s+'px';for(let i=0;i<4&&e.scrollWidth>e.clientWidth;i++){s=s*e.clientWidth/e.scrollWidth-.1;e.style.fontSize=s+'px'}};if(parseFloat(getComputedStyle(e).fontSize)*K<11.5){e.style.fontSize=14/K+'px';e.style.whiteSpace=''}});};
