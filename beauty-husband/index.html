@@ -86,6 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta .b2{background:#34508F;color:#fff;box-shadow:0 4px 0 #1F3260}
 .cta .b3{background:#F2B93B;color:#3A2A20;box-shadow:0 4px 0 #B07F12}
 .cta .b4{background:#2E8B6E;color:#fff;box-shadow:0 4px 0 #1B5C48}
+.cta .b5{grid-column:1/-1;background:#6B4FA3;color:#fff;box-shadow:0 4px 0 #43306B}
 .cta .btn:active{box-shadow:0 1px 0 rgba(0,0,0,.35)}
 .btn{border:0;border-radius:14px;padding:14px 24px;min-height:48px;font-weight:700;font-size:17px;background:var(--seal);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--seal) 60%,#000);text-decoration:none;display:inline-flex;align-items:center;transition:transform .08s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--seal) 60%,#000)}
@@ -94,7 +95,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .vert{position:absolute;right:22px;top:28px;writing-mode:vertical-rl;font-family:"Jua",sans-serif;font-size:30px;color:var(--soft);letter-spacing:.12em}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:28px}.hero figure{order:-1}.vert{display:none}}
 </style>
-<nav class="topbar view" data-view="author work quiz" aria-label="화면 이동"><div class="wrap"><a href="#" id="home">← 처음으로</a><a class="to" id="swap" href="#author-quiz">작가 퀴즈 →</a></div></nav>
+<nav class="topbar view" data-view="author work quiz talk" aria-label="화면 이동"><div class="wrap"><a href="#" id="home">← 처음으로</a><a class="to" id="swap" href="#author-quiz">작가 퀴즈 →</a></div></nav>
 <header class="hero view" data-view="home">
     <div class="wrap">
     <div>
@@ -102,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <h1>남편의 아름다움</h1>
       <p class="sub">스물아홉 번의 탱고로 쓴 허구의 에세이 · 앤 카슨</p>
       <p class="lead">아름답지만 거짓말을 일삼는 남편, 그를 끝내 놓지 못하는 아내. 2026년 노벨문학상 수상자 앤 카슨과 그가 2001년에 내놓은 운문소설을 작가 퀴즈, 작품 퀴즈 각 40문제로 만나 봅니다.</p>
-      <div class="cta"><a class="btn b1" href="#author-quiz">작가 퀴즈</a><a class="btn b2" href="#work-quiz">작품 퀴즈</a><a class="btn b3" href="#author">작가 알기</a><a class="btn b4" href="#work">작품 알기</a></div>
+      <div class="cta"><a class="btn b1" href="#author-quiz">작가 퀴즈</a><a class="btn b2" href="#work-quiz">작품 퀴즈</a><a class="btn b3" href="#author">작가 알기</a><a class="btn b4" href="#work">작품 알기</a><a class="btn b5" href="#talk">토론 질문</a></div>
     </div>
     <figure style="margin:0">
       <svg class="scene" viewBox="0 0 300 220" role="img" aria-label="달과 책 더미, 음표 스티커 사이에서 탱고를 추는 부부 캐릭터 스티커">
@@ -182,6 +183,35 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="lhead"><div><p class="kicker">작품 알기</p><h2>『남편의 아름다움』 알아보기</h2><p>궁금한 주제를 눌러 읽어 보세요. 열 주제를 모두 읽으면 작품 퀴즈 40문제의 답을 다 찾을 수 있어요.</p></div>
     <div class="prog2"><span data-rd="work"></span><div class="bar"><i data-rb="work"></i></div></div></div>
     <div class="learn" data-k="work"></div>
+  </div>
+</section>
+<style>
+.tq{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tq li{background:var(--paper);border:2px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line);padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+.tq li.dn{border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.tq .n{font-family:"Jua",sans-serif;font-size:22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#6B4FA3;color:#fff}
+.tq li.dn .n{background:var(--ok)}
+.qt p{margin:0 0 8px}
+.qt blockquote{margin:8px 0 12px;padding:10px 16px;border-inline-start:4px solid #6B4FA3;background:var(--bg);border-radius:0 12px 12px 0;line-height:1.8}
+.qt .ask{font-weight:700}
+.qa{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;min-height:40px;font-size:14.5px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.chip.on{border-color:var(--ok);color:var(--ok);font-weight:700}
+.ttools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.ttools .btn{font-size:16px}
+.big{background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,48px);max-width:980px;margin:0 auto}
+.big .no{color:#6B4FA3;font-family:"Jua",sans-serif;font-size:22px;margin-bottom:12px}
+.big .qt{font-size:clamp(21px,3.2vw,32px);line-height:1.55}
+.big .qt blockquote{font-size:.85em}
+.bnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:28px}
+.bnav .btn{font-size:16px}
+.bnav .grp{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section class="band view" data-view="talk" id="talk">
+  <div class="wrap">
+    <div class="lhead"><div><p class="kicker">토론 질문</p><h2>『남편의 아름다움』 토론 질문</h2><p>만권당2701 발제 질문 열 개예요. 정답이 없는 열린 질문이니 자유롭게 이야기 나눠 보세요.</p></div>
+    <div class="prog2"><span id="tcnt"></span><div class="bar"><i id="tbar"></i></div></div></div>
+    <div id="tbox"></div>
   </div>
 </section>
 <style>
@@ -608,14 +638,57 @@ document.querySelectorAll(".learn").forEach(box=>box.addEventListener("click",e=
  const k=box.dataset.k,t=e.target.closest("[data-t]"),bk=e.target.closest("[data-back]");
  if(t)ltopic(k,+t.dataset.t);else if(bk){lgrid(k);document.getElementById(k).scrollIntoView({block:"start"})}
 }));
-const SWAP={home:["#author-quiz","작가 퀴즈 →"],author:["#author-quiz","작가 퀴즈 →"],work:["#work-quiz","작품 퀴즈 →"],"author-quiz":["#author","작가 알기 →"],"work-quiz":["#work","작품 알기 →"]};
+const TALK=[
+{pre:"앤 카슨은 “삶에서 가장 두려운 것이 지루함이고, 지루함을 피하는 것이 인생의 과업”이라 말한 바 있다.",post:"여러분은 지루함을 피하려고 어떤 일을 하는가?"},
+{quote:["“내 남편은 모든 것에 대해 거짓말을 했다.","돈, 만남, 정부들,","부모님의 출생지,","셔츠를 산 가게, 자기 이름의 철자,","그는 꼭 거짓말을 해야 할 필요가 없을 때도 거짓말을 했다.","그는 거짓말을 하는 게 편리하지 않을 때조차도 거짓말을 했다.","자기가 거짓말하고 있음을 사람들이 안다는 걸 알 때도 거짓말을 했다.”"],post:"여러분은 이처럼 거짓말을 입에 달고 사는 사람을 본 적이 있는가?",ref:["work",5,"작품 알기 › 거짓말과 배신"]},
+{post:"“욕망이 두 배면 사랑이고 사랑이 두 배면 광기이고 광기가 두 배면 결혼”이라는 말에 대해 어떻게 생각하는가?"},
+{post:"작품에는 관자놀이 표현이 자주 등장한다. 어떤 의미일까?"},
+{pre:"앤 카슨은 왜 영국의 낭만주의 시인 존 키츠(John Keats, 1795~1821)의 시를 계속 인용할까?",post:"“아름다움은 진리이며 진리는 아름다움”이라는 명제에 대해 여러분은 어떻게 생각하는가?",ref:["work",1,"작품 알기 › 키츠와 아름다움"]},
+{post:"탱고와 결혼은 어떤 유사성이 있을까?",ref:["work",2,"작품 알기 › 탱고라는 형식"]},
+{post:"소설 속 여자는 이혼한 남편에 대해 아직도 미련을 가지고 있나?",ref:["work",7,"작품 알기 › 아름다움이라는 이유"]},
+{pre:"작품의 첫 부분에서 이런 글이 나온다. 작가는 무엇을 비유하기 위해서인가?",quote:["“상처는 스스로 빛을 낸다고","외과의사들은 말한다.","집에 불이 다 꺼져 있어도","상처에서 나오는 빛으로","붕대를 감을 수 있다.”"]},
+{post:"노벨문학상 선정위원회는 앤 카슨의 어떤 차별적인 점에 주목해 상을 수여했을까?",ref:["author",7,"작가 알기 › 2026 노벨문학상"]},
+{post:"만약 나중에 여러분의 아내가 당신에 대해 책을 쓴다면 어떤 제목을 달까?"}
+];
+
+const TD=new Set();try{JSON.parse(localStorage.getItem("bh-talk")||"[]").forEach(x=>TD.add(x))}catch(e){}
+const tsave=()=>{try{localStorage.setItem("bh-talk",JSON.stringify([...TD]))}catch(e){}};
+let tcur=-1;
+const qhtml=t=>`<div class="qt">${t.pre?`<p>${t.pre}</p>`:""}${t.quote?`<blockquote>${t.quote.join("<br>")}</blockquote>`:""}${t.post?`<p class="ask">${t.post}</p>`:""}</div>`;
+function tprog(){document.getElementById("tcnt").textContent=`이야기 나눈 질문 ${TD.size} / ${TALK.length}`;document.getElementById("tbar").style.width=Math.round(TD.size/TALK.length*100)+"%"}
+function tlist(){
+ tcur=-1;
+ document.getElementById("tbox").innerHTML=`<div class="ttools"><button class="btn" data-big="0">크게 보기로 진행하기</button><button class="btn ghost" data-rand="1">무작위로 한 문제 뽑기</button></div>
+ <ol class="tq">${TALK.map((t,i)=>`<li class="${TD.has(i)?"dn":""}"><span class="n">${i+1}</span><div>${qhtml(t)}<div class="qa"><button class="chip${TD.has(i)?" on":""}" data-dn="${i}">${TD.has(i)?"이야기 나눔 ✓":"이야기 나눔 표시"}</button><button class="chip" data-big="${i}">크게 보기</button>${t.ref?`<button class="chip" data-ref="${i}">참고: ${t.ref[2]}</button>`:""}</div></div></li>`).join("")}</ol>`;
+ tprog();
+}
+function tbig(i){
+ tcur=i;const t=TALK[i];
+ document.getElementById("tbox").innerHTML=`<div class="big"><div class="no">질문 ${i+1} / ${TALK.length}</div>${qhtml(t)}
+ <div class="qa"><button class="chip${TD.has(i)?" on":""}" data-dn="${i}">${TD.has(i)?"이야기 나눔 ✓":"이야기 나눔 표시"}</button>${t.ref?`<button class="chip" data-ref="${i}">참고: ${t.ref[2]}</button>`:""}</div>
+ <div class="bnav"><button class="btn ghost" data-list="1">목록</button><div class="grp"><button class="btn ghost" data-big="${(i+TALK.length-1)%TALK.length}">← 이전</button><button class="btn ghost" data-rand="1">무작위</button><button class="btn" data-big="${(i+1)%TALK.length}">다음 →</button></div></div></div>`;
+ tprog();document.getElementById("talk").scrollIntoView({block:"start"});
+}
+function trand(){const left=TALK.map((_,i)=>i).filter(i=>!TD.has(i)&&i!==tcur),pool=left.length?left:TALK.map((_,i)=>i).filter(i=>i!==tcur);tbig(pool[Math.floor(Math.random()*pool.length)])}
+let pendingTopic=null;
+document.getElementById("tbox").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.dn!==undefined){const i=+b.dataset.dn;TD.has(i)?TD.delete(i):TD.add(i);tsave();tcur>=0?tbig(tcur):tlist()}
+ else if(b.dataset.big!==undefined)tbig(+b.dataset.big);
+ else if(b.dataset.rand)trand();
+ else if(b.dataset.list)tlist();
+ else if(b.dataset.ref!==undefined){const r=TALK[+b.dataset.ref].ref;pendingTopic=[r[0],r[1]];location.hash=r[0]}
+});
+document.addEventListener("keydown",e=>{if(view!=="talk"||tcur<0)return;if(e.key==="ArrowRight")tbig((tcur+1)%TALK.length);else if(e.key==="ArrowLeft")tbig((tcur+TALK.length-1)%TALK.length)});
+const SWAP={home:["#author-quiz","작가 퀴즈 →"],author:["#author-quiz","작가 퀴즈 →"],work:["#work-quiz","작품 퀴즈 →"],"author-quiz":["#author","작가 알기 →"],"work-quiz":["#work","작품 알기 →"],talk:["#work","작품 알기 →"]};
 let lastQuiz="";
 function route(){
  const h=location.hash.slice(1);view=SWAP[h]?h:"home";
  const vv=view.endsWith("-quiz")?"quiz":view;
  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.dataset.view.split(" ").includes(vv)));
  const sw=$("#swap");sw.href=SWAP[view][0];sw.textContent=SWAP[view][1];
- if(vv==="author"||vv==="work")lgrid(vv);
+ if(vv==="author"||vv==="work"){lgrid(vv);if(pendingTopic&&pendingTopic[0]===vv){const t=pendingTopic[1];pendingTopic=null;scrollTo(0,0);ltopic(vv,t);return}}
+ if(vv==="talk")tlist();
  if(vv==="quiz"){
   const k=view.split("-")[0];
   if(k!==lastQuiz||phase==="end"){setKey=k;Q=SETS[k].qs;lastQuiz=k;
