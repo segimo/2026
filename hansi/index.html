@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>세기모 한시 감상</title>
-<meta name="description" content="길재, 송익필, 황진이, 정약용의 한시를 그림과 함께 감상하고, 풀이와 에세이를 읽고, 시구를 맞춰 본다.">
+<meta name="description" content="정약용, 이영서, 정총, 김종직, 성삼문, 황진이, 박인량, 길재 등의 한시를 그림과 함께 감상하고, 풀이와 에세이를 읽고, 시구를 맞춰 본다.">
 <meta property="og:type" content="website"><meta property="og:title" content="세기모 한시 감상">
 <meta property="og:description" content="시냇가 초가집에서 홀로 한가로이 살아가니. 우리 한시를 그림과 함께 감상한다.">
 <meta property="og:url" content="https://segimo.github.io/2026/hansi/"><meta property="og:image" content="https://segimo.github.io/2026/hansi/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;backgr
 <section class="band"><div class="in"><h2>시 찾기</h2>
 <input id="q" type="search" placeholder="제목, 시인, 구절" aria-label="제목, 시인, 구절로 찾기" autocomplete="off">
 <div class="sl ph"><select id="se" aria-label="시대"></select><select id="sh" aria-label="주제"></select></div><div class="fl pc" id="fe"></div><div class="fl pc" id="ft2"></div><div class="fl"><b>모음</b><button id="fo" aria-pressed="false">♥ 담아 둔 시</button><button id="rnd">아무 시나 펼치기</button></div>
-<p id="cnt" aria-live="polite"></p><div id="grid"></div><p style="margin:28px 0 0;font-size:13px;color:var(--soft)">12월 27일 20번째 수정판</p></div></section>
+<p id="cnt" aria-live="polite"></p><div id="grid"></div><p style="margin:28px 0 0;font-size:13px;color:var(--soft)">12월 28일 23번째 수정판</p></div></section>
 </main>
 <div id="view" data-tab="stage" hidden>
 <div id="fa" class="ph"><button id="fp" aria-label="이전 화면"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="fn" aria-label="다음 화면"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -106,9 +106,10 @@ dt{font-weight:700}dt span{display:block;font-weight:400;color:var(--soft);font-
 
 <style>
 #essay{background:light-dark(#e6eddc,#1b2a18)}#essay .in{max-width:40em}
+#st{margin-top:44px;border-top:2px solid var(--ink);padding-top:30px}#st h2{font-size:clamp(24px,4vw,32px)}#st>small{display:block;color:var(--red);font-weight:700;font-size:16px;margin-bottom:4px}#st .vs{margin:0 0 .7em;padding-left:14px;border-left:3px solid var(--red)}#st .vs b{display:block}#st .lf{padding:14px 0 26px}#st .lf:last-child{padding-bottom:0}
 #essay mark{background:none;color:inherit;font-weight:700;border-bottom:2px solid var(--red)}
 </style>
-<section id="essay" class="band"><div class="in"><h2 id="et"></h2><div id="eb"></div><button class="nx ph" data-go="life">다음: 시인 ›</button></div></section>
+<section id="essay" class="band"><div class="in"><h2 id="et"></h2><div id="eb"></div><div id="st" hidden></div><button class="nx ph" data-go="life">다음: 시인 ›</button></div></section>
 
 <style>
 #lh{background:var(--deep);color:#f7f8f1;display:grid}#lh img{width:100%;height:78vw;max-height:560px;object-fit:cover;object-position:50% 12%}
@@ -213,7 +214,7 @@ nav button[aria-current=true]{color:var(--ink);font-weight:700;box-shadow:inset 
 .vl>div>p:last-child{margin:0}
 #ov{margin-top:32px;border-top:2px solid var(--ink);padding-top:22px}#pts{margin-top:0;gap:0}#pts>div{border-top:1px solid var(--line);padding:14px 0 0}
 .pt{margin-top:32px;border-top:2px solid var(--ink);padding-top:22px}
-#eb p{margin-bottom:1.2em}#eb p.q{border-top:1px solid light-dark(#b9c7ab,#3f533a);padding-top:16px;margin-top:20px}
+#st{margin-top:28px;padding-top:20px}#st h2{font-size:calc(22px*var(--v,1))}#st>small{font-size:calc(15px*var(--u,1))}#st .lf p{margin:0}#eb p{margin-bottom:1.2em}#eb p.q{border-top:1px solid light-dark(#b9c7ab,#3f533a);padding-top:16px;margin-top:20px}
 #eb p.q::before{content:attr(data-h);white-space:pre-line;line-height:1.5;display:block;font-size:17px;font-weight:700;letter-spacing:.06em;margin-bottom:6px}
 #lh{grid-template-columns:132px minmax(0,1fr)}#lh img{height:170px}#lh div{padding:14px 16px;align-self:center}#lh h2{font-size:23px}#lh p{font-size:15px}
 .lf{gap:12px;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--line)}.lf:last-child{margin:0;border:0}.lf img{aspect-ratio:1;object-position:50% 62%;border-radius:6px}.lf small{font-size:14px}
@@ -323,10 +324,11 @@ reel.onclick=(e=>{const b=e.target.closest('.hj button');if(!b){if(!mq.matches||
 
 $('voc').innerHTML=d.lines.map(l=>`<div class="vl"><div><h3>${esc(l.han)}</h3><p>${esc(l.read)}<br>${esc(l.ko)}</p></div><div><dl>${l.terms.map(t=>`<div><dt>${esc(t[0])}<span>${esc(t[1])}</span></dt><dd>${esc(t[2])}</dd></div>`).join('')}</dl>${l.note?`<p>${esc(l.note)}</p>`:''}</div></div>`).join('');
 $('all').innerHTML=P(d.overall);
-$('pts').innerHTML=d.points.map(p=>`<div><h3>${esc(p.t)}</h3><p>${esc(p.b)}</p></div>`).join('');
+$('pts').innerHTML=d.points.map(p=>`<div><h3>${esc(p.t)}</h3>${p.b?`<p>${esc(p.b)}</p>`:''}</div>`).join('');
 $('et').textContent=d.essayTitle;
 $('eb').innerHTML=d.lines.reduce((h,l)=>[l.ko,l.alt].filter(Boolean).reduce((h,k)=>h.replace(esc(k),m=>`<mark>${m}</mark>`),h),P(d.essay));
 $('eb').querySelectorAll('mark').forEach(m=>{const l=d.lines.find(l=>l.ko===m.textContent||l.alt===m.textContent),p=m.closest('p');p.className='q';p.dataset.h=(p.dataset.h?p.dataset.h+'\n':'')+l.han});
+const s=d.story;$('st').hidden=!s;$('st').innerHTML=s?`<small>돋보기</small><h2>${esc(s.title)}</h2>`+s.body.map(x=>{const m=/^([\u3400-\u9fff\uf900-\ufaff]+ ?\([가-힣]+\))\s*(.+)/.exec(x);return m?`<p class="vs"><b>${esc(m[1])}</b>${esc(m[2])}</p>`:`<p>${esc(x)}</p>`}).join('')+s.pics.map(b=>`<div class="lf"><img loading="lazy" src="${esc(b.img)}" alt=""${b.pos?` style="object-position:50% ${esc(b.pos)}"`:''}><div><h3>${esc(b.title)}</h3><p>${esc(b.body)}</p></div></div>`).join(''):'';
 $('tt').textContent=`${d.title}, ${d.poet}`;tab('stage');
 $('lh').innerHTML=`<img loading="lazy" src="${esc(d.lifeCover)}" alt="${esc(d.poet)}"${d.lifePos?` style="object-position:50% ${esc(d.lifePos)}"`:''}><div><h2>${esc(d.ho)} ${esc(d.poet)}</h2><p>${esc([d.hoHan+' '+d.poetHan,d.years].filter(Boolean).join(', '))}</p></div>`;
 $('lb').innerHTML=(d.bio?`<div class="bio">${P(d.bio)}</div>`:'')+d.life.map(b=>`<div class="lf"><img loading="lazy" src="${esc(b.img)}" alt=""${b.pos?` style="object-position:50% ${esc(b.pos)}"`:''}><div><h3>${esc(b.title)}</h3><p>${esc(b.body)}</p>${b.cap?`<small>${esc(b.cap)}</small>`:''}</div></div>`).join('');
