@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>우리 한시 감상</title>
+<title>세기모 한시 감상</title>
 <meta name="description" content="길재, 황진이, 정약용의 한시를 그림과 함께 감상하고, 풀이와 에세이를 읽고, 시구를 맞춰 본다.">
-<meta property="og:type" content="website"><meta property="og:title" content="우리 한시 감상">
+<meta property="og:type" content="website"><meta property="og:title" content="세기모 한시 감상">
 <meta property="og:description" content="시냇가 초가집에서 홀로 한가로이 살아가니. 우리 한시를 그림과 함께 감상한다.">
 <meta property="og:url" content="https://segimo.github.io/2026/hansi/"><meta property="og:image" content="https://segimo.github.io/2026/hansi/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="claude:search" content="우리 한시를 그림과 함께 감상하는 시화집 프로그램. 첫 화면에서 시대, 주제, 시인 이름으로 시를 찾아 들어가고, 네 구절을 장면마다 넘겨 보며 한자를 눌러 뜻과 음을 확인한다. 풀이, 에세이, 시인의 생애를 읽고 시구 맞추기를 한다. 산수화풍 그림이 화면을 채우는 한시 목록이자 감상 도구.">
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;backgr
 <section class="band"><div class="in"><h2>시 찾기</h2>
 <input id="q" type="search" placeholder="제목, 시인, 구절" aria-label="제목, 시인, 구절로 찾기" autocomplete="off">
 <div class="sl ph"><select id="se" aria-label="시대"></select><select id="sh" aria-label="주제"></select></div><div class="fl pc" id="fe"></div><div class="fl pc" id="ft2"></div><div class="fl"><b>모음</b><button id="fo" aria-pressed="false">♥ 담아 둔 시</button><button id="rnd">아무 시나 펼치기</button></div>
-<p id="cnt" aria-live="polite"></p><div id="grid"></div><p style="margin:28px 0 0;font-size:13px;color:var(--soft)">12월 27일 17번째 수정판</p></div></section>
+<p id="cnt" aria-live="polite"></p><div id="grid"></div><p style="margin:28px 0 0;font-size:13px;color:var(--soft)">12월 27일 18번째 수정판</p></div></section>
 </main>
 <div id="view" data-tab="stage" hidden>
 <div id="fa" class="ph"><button id="fp" aria-label="이전 화면"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="fn" aria-label="다음 화면"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -371,7 +371,7 @@ const boot=async s=>{
  if(s?.st)st=s.st;$('q').value=st.q;
  try{list=await(await fetch('poems/list.json')).json()}catch{$('cnt').textContent='목록을 불러오지 못했습니다. 화면을 새로 고쳐 주세요.';return}
  const n=new Date(),a=ready(),p=a[Math.floor((n.getTime()-n.getTimezoneOffset()*6e4)/864e5)%a.length];
- $('today').innerHTML=`<img src="${esc(p.cover)}" alt="${esc(p.title)}의 한 장면"${p.coverPos?` style="object-position:50% ${esc(p.coverPos)}"`:''}><div class="t"><h1>우리 한시 감상</h1><p>오늘의 시</p><p class="k">${esc(p.pick||p.line)}</p><p>${esc(p.poet)}, 〈${esc(p.title)}〉</p><button class="go" data-o="${esc(p.no)}">감상하기</button></div>`;
+ $('today').innerHTML=`<img src="${esc(p.cover)}" alt="${esc(p.title)}의 한 장면"${p.coverPos?` style="object-position:50% ${esc(p.coverPos)}"`:''}><div class="t"><h1>세기모 한시 감상</h1><p>오늘의 시</p><p class="k">${esc(p.pick||p.line)}</p><p>${esc(p.poet)}, 〈${esc(p.title)}〉</p><button class="go" data-o="${esc(p.no)}">감상하기</button></div>`;
  route();fit()};
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset;
