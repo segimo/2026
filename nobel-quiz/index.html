@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노벨문학상 퀴즈</title>
+<meta name="claude:search" content="1901년부터 2026년까지의 노벨문학상을 주제로 한 한국어 문학 퀴즈 게임. 기본 20문제, OX, 4지선다, 작가와 작품 짝짓기, 초성, 단계별 힌트, 순서 맞히기 일곱 가지를 폰에서 눌러 풀고 해설과 점수를 본다. 메달과 책 스티커 그림, 큰 글씨, 파란색과 금색으로 꾸몄다.">
+<meta name="description" content="1901년부터 2026년까지의 노벨문학상을 기본 20문제, OX, 4지선다, 짝짓기, 초성, 힌트, 순서 맞히기로 풀어 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="segimo">
+<meta property="og:title" content="노벨문학상 퀴즈">
+<meta property="og:description" content="1901년부터 2026년까지의 노벨문학상을 기본 20문제, OX, 4지선다, 짝짓기, 초성, 힌트, 순서 맞히기로 풀어 보세요.">
+<meta property="og:url" content="https://segimo.github.io/2026/nobel-quiz/">
+<meta property="og:image" content="https://segimo.github.io/2026/nobel-quiz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="책 더미 위의 금메달과 깃펜 그림, 노벨문학상 퀴즈 제목">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171d2e);--card:light-dark(#fff,#222a40);--ink:light-dark(#1f2540,#eef0fa);--soft:light-dark(#5a6180,#b3bad6);--line:light-dark(#d5daec,#3d4767);--blue:light-dark(#2c4a9a,#9db4f2);--ok:light-dark(#23764a,#7fd0a0);--okbg:light-dark(#dcf3e4,#1b3a2a);--bad:light-dark(#bf2f36,#f49298);--badbg:light-dark(#fce3e2,#44232a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,.j{font-family:"Jua",system-ui,sans-serif;font-weight:400;line-height:1.25;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #f2b93b;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+<style>
+.hero{background:#2c4a9a;color:#fff}
+.hero>div{max-width:1080px;margin:auto;padding:20px 20px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.hero svg{width:100%;max-height:46vh;display:block}
+.hero h1{font-size:clamp(38px,7vw,52px);line-height:1.1}
+.hero p{margin:12px 0 20px;max-width:30em}
+.start{border:0;border-radius:16px;background:#f2b93b;color:#2b2110;font-size:21px;padding:14px 28px;min-height:56px;box-shadow:0 5px 0 #b07f12}
+@media(max-width:640px){.hero>div{grid-template-columns:1fr;gap:8px;padding-top:12px}.hero svg{order:-1;max-height:34vh}.start{width:100%}}
+</style>
+<header class="hero"><div>
+<div><h1>노벨문학상 퀴즈</h1><p>1901년 쉴리 프뤼돔부터 2026년 앤 카슨까지, 수상자 123명의 이야기를 일곱 가지 방식으로 풀어 보세요.</p><button class="start j" data-go="basic">기본 20문제 시작</button></div>
+<svg viewBox="0 0 400 270" role="img" aria-label="책 더미 위에 놓인 금메달과 깃펜, 잉크병 그림">
+<ellipse cx="200" cy="140" rx="185" ry="118" fill="#3d5fb8"/>
+<ellipse cx="200" cy="250" rx="160" ry="9" fill="#1d3474"/>
+<g stroke="#fff" stroke-width="12" stroke-linejoin="round"><path d="M80 176h226v74H80z"/><circle cx="188" cy="102" r="66"/><path d="M322 206h48v44h-48z"/></g>
+<g stroke="#1f2540" stroke-width="2.5" stroke-linejoin="round">
+<rect x="74" y="224" width="226" height="26" rx="5" fill="#d8474e"/><path d="M288 229h12v16h-12z" fill="#fff6dc"/>
+<rect x="88" y="200" width="206" height="24" rx="5" fill="#2e8b6e"/><path d="M88 205h12v14H88z" fill="#fff6dc"/>
+<rect x="80" y="176" width="226" height="24" rx="5" fill="#f7efe0"/><path d="M110 176v24M276 176v24" stroke="#d8474e" stroke-width="5"/>
+<path d="M152 18 176 62h30L228 18h-26l-12 22-12-22z" fill="#d8474e"/>
+<circle cx="188" cy="110" r="62" fill="#f2b93b"/></g>
+<path d="M230 65a62 62 0 0 1-84 90 62 62 0 0 0 84-90z" fill="#d3962a"/>
+<circle cx="188" cy="110" r="49" fill="none" stroke="#9a6a12" stroke-width="2.5"/>
+<g stroke="#7a520a" stroke-width="2.5" stroke-linejoin="round"><path d="M188 92c-10-8-24-9-34-6v42c10-3 24-2 34 6z" fill="#fff3cf"/><path d="M188 92c10-8 24-9 34-6v42c-10-3-24-2-34 6z" fill="#ffe7a3"/><path d="M162 98c6-1 13 0 18 3M162 109c6-1 13 0 18 3M214 98c-6-1-13 0-18 3M214 109c-6-1-13 0-18 3" fill="none"/></g>
+<path d="M140 82a56 56 0 0 1 26-22" fill="none" stroke="#fff3cf" stroke-width="6" stroke-linecap="round"/>
+<path d="M346 208C330 150 340 80 384 34c8 60-2 120-30 174z" fill="#fff" stroke="#1f2540" stroke-width="2.5"/>
+<path d="M350 212C350 150 360 90 382 40M352 160l-13-12M355 130l-14-12M361 100l-10-11M352 160l17-11M356 130l19-14" fill="none" stroke="#6d7bb0" stroke-width="2.5"/>
+<rect x="334" y="202" width="26" height="12" rx="3" fill="#f2b93b" stroke="#1f2540" stroke-width="2.5"/>
+<path d="M326 214h42q6 0 6 8v20q0 8-8 8h-38q-8 0-8-8v-20q0-8 6-8z" fill="#24315f" stroke="#1f2540" stroke-width="2.5"/><path d="M328 224v14" stroke="#8fa3e0" stroke-width="5" stroke-linecap="round"/>
+<path d="m66 60 5 14 15 1-12 9 4 15-12-9-13 9 5-15-12-9 15-1zM290 40l3 9 10 1-8 6 3 10-8-6-9 6 4-10-8-6 10-1z" fill="#f2b93b"/>
+</svg>
+</div></header>
+<style>
+.pick{max-width:1080px;margin:auto;padding:32px 20px 24px}
+.pick h2{font-size:28px;margin-bottom:16px}
+#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+#menu button{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line);padding:14px;min-height:92px}
+#menu i{font-style:normal;height:60px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:25px}
+#menu b{display:block;font-size:21px}#menu span{display:block;font-size:16px;line-height:1.4;color:var(--soft)}
+#menu .best{color:var(--ok);font-weight:700}
+.src{max-width:1080px;margin:auto;padding:0 20px 40px;color:var(--soft);font-size:15px}
+</style>
+<section class="pick"><h2>어떤 퀴즈를 풀까요?</h2><div id="menu"></div></section>
+<p class="src">2026년 12월 기준입니다. 프랑스 수상자 수는 이중 국적자를 세는 방식에 따라 자료마다 조금 다릅니다.</p>
+</main>
+
+<main id="game" hidden>
+<style>
+.top{position:sticky;top:0;z-index:2;background:#2c4a9a;color:#fff}
+.top>div{max-width:760px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.top button{border:0;background:none;color:#fff;min-height:44px;padding:0 6px;white-space:nowrap}
+.bar{flex:1;height:14px;border-radius:7px;background:#1d3474;overflow:hidden}.bar i{display:block;height:100%;background:#f2b93b;border-radius:7px;transition:width .3s}
+#pts{white-space:nowrap;font-size:19px}
+#q{max-width:760px;margin:auto;padding:22px 18px 40px}
+.no{color:var(--soft);margin:0 0 6px}
+#q h2{font-size:clamp(23px,4vw,28px);line-height:1.45;margin-bottom:20px}
+.opts{display:grid;gap:12px}
+.o{display:flex;align-items:center;gap:12px;text-align:start;width:100%;min-height:62px;padding:12px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--line);font-size:19px;line-height:1.4;color:var(--ink)}
+.o:disabled{cursor:default;opacity:1}
+.o em{font-style:normal;color:var(--soft);flex:none}
+.o.sel{border-color:var(--blue);box-shadow:0 4px 0 var(--blue)}
+.o.r{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}
+.o.w{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}
+.o small{margin-inline-start:auto;font-size:16px;font-weight:700;white-space:nowrap}
+.ox{grid-template-columns:1fr 1fr}.ox .o{justify-content:center;flex-direction:column;gap:2px;font-size:76px;line-height:1.1;min-height:150px}.ox small{margin:0}
+.pair{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;align-items:start}.pair .o{padding:10px 12px;font-size:18px;min-height:72px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.slots span{width:58px;height:64px;border:2px dashed var(--soft);border-radius:12px;display:grid;place-items:center;font-size:32px;color:var(--soft)}
+.slots span.f{border-style:solid;border-color:var(--blue);color:var(--ink)}.slots b{width:14px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px}.tiles button{width:60px;height:60px;font-size:27px;border:2px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 4px 0 var(--line)}.tiles button:disabled{opacity:.3}
+.sub{border:2px solid var(--line);background:none;border-radius:14px;min-height:50px;padding:6px 20px;margin-top:18px}
+.hints{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:10px}.hints li{background:light-dark(#e6ecfb,#2b3860);border-radius:14px;padding:12px 16px}
+.hints b{display:block;font-size:16px;color:var(--blue)}
+#v{margin-top:22px;border-radius:18px;padding:18px}
+#v.good{background:var(--okbg)}#v.no2{background:var(--badbg)}
+#v h3{font-size:24px}#v.good h3{color:var(--ok)}#v.no2 h3{color:var(--bad)}#v p{margin:6px 0 16px}
+.next{border:0;border-radius:16px;background:#2c4a9a;color:#fff;font-size:20px;min-height:56px;width:100%;box-shadow:0 4px 0 #1d3474}
+.end{text-align:center}.end .big{font-size:72px;color:var(--blue);line-height:1.1;margin:8px 0}
+.end .next,.end .sub{width:100%;margin:12px 0 0}
+.miss{text-align:start;list-style:none;padding:0;margin:26px 0 0}.miss li{border-top:1px solid var(--line);padding:12px 0}.miss b{color:var(--ok);display:block}
+</style>
+<div class="top"><div><button id="back">← 처음으로</button><div class="bar"><i id="bar"></i></div><span id="pts" class="j"></span></div></div>
+<div id="q"></div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// 단답형 20문제: [문제, 정답, 오답 셋, 해설]
+const basic=[
+['1901년부터 2026년까지 노벨문학상 수상자 123명 중 여성은 몇 명인가요?','19명',['12명','27명','35명'],'2020년까지 16명이었고 아니 에르노, 한강, 앤 카슨이 더해져 19명입니다.'],
+['노벨문학상 수상자를 가장 많이 배출한 나라는 어디인가요?','프랑스',['미국','영국','스웨덴'],'프랑스는 16명으로 꼽힙니다. 집계 기준에 따라 조금 다릅니다.'],
+['역대 최연소 수상자(당시 41세)로, 『정글북』을 쓴 영국 작가는 누구일까요?','러디어드 키플링',['존 골즈워디','윌리엄 골딩','찰스 디킨스'],'키플링은 1907년에 상을 받았습니다.'],
+['1901년 제1회 노벨문학상을 받은 프랑스 시인은 누구일까요?','쉴리 프뤼돔',['로맹 롤랑','앙드레 지드','아나톨 프랑스'],'나머지 세 사람도 훗날 상을 받은 프랑스 작가입니다.'],
+['1964년 수상자로 선정되었으나, 작가는 스스로 제도가 되기를 거부해야 한다는 뜻을 밝히며 거절한 프랑스의 실존주의 철학자 겸 작가는 누구일까요?','장 폴 사르트르',['알베르 카뮈','앙드레 지드','사뮈엘 베케트'],'스스로의 뜻으로 노벨문학상을 거절한 유일한 인물입니다.'],
+['2016년 ‘위대한 미국 노래 전통 안에서 새로운 시적 표현을 창조한 공로’로 싱어송라이터 최초로 수상한 인물은 누구일까요?','밥 딜런',['레너드 코언','폴 사이먼','존 바에즈'],'「바람만이 아는 대답」으로 널리 알려진 가수입니다.'],
+['노벨문학상이 사후에 수여된 것은 단 한 번입니다. 1931년에 그 상을 받은 스웨덴 시인은 누구일까요?','에리크 악셀 카를펠트',['토마스 트란스트뢰메르','페르 라게르크비스트','하리 마르틴손'],'1974년부터는 발표 뒤에 세상을 떠난 경우가 아니면 사후에 줄 수 없게 했습니다.'],
+['2024년 한국인 최초이자 아시아 여성 최초로 노벨문학상을 받은 작가는 누구일까요?','한강',['신경숙','박경리','김혜순'],'『채식주의자』, 『소년이 온다』, 『작별하지 않는다』를 썼습니다.'],
+['2026년 수상자로, 고전 전통과 유희적으로 대화하며 새로운 문학 형식을 만들었다는 평을 받은 캐나다 시인은 누구일까요?','앤 카슨',['마거릿 애트우드','앨리스 먼로','루이즈 글릭'],'『남편의 아름다움』과 『빨강의 자서전』을 썼습니다.'],
+['1909년 여성 최초로 수상한, 『닐스의 신기한 여행』을 쓴 스웨덴 작가는 누구일까요?','셀마 라겔뢰프',['시그리드 운세트','그라치아 델레다','펄 벅'],'1914년에는 스웨덴 한림원 회원이 되었습니다.'],
+['1913년 아시아인 최초로 수상한, 시집 『기탄잘리』를 쓴 인도 시인은 누구일까요?','라빈드라나트 타고르',['무함마드 이크발','살만 루슈디','칼릴 지브란'],'벵골어로 쓴 시를 직접 영어로 옮겨 서양에 알렸습니다.'],
+['역대 최고령 수상자로, 2007년 88세에 상을 받은 『황금 노트북』의 영국 작가는 누구일까요?','도리스 레싱',['버지니아 울프','아이리스 머독','나딘 고디머'],'나이는 시상식 무렵을 기준으로 한 것입니다.'],
+['1953년 역사·전기 저술과 뛰어난 연설로 노벨문학상을 받은 영국 총리는 누구일까요?','윈스턴 처칠',['클레멘트 애틀리','벤저민 디즈레일리','데이비드 로이드 조지'],'『제2차 세계 대전』 같은 방대한 역사서를 남겼습니다.'],
+['『닥터 지바고』의 작가로, 1958년 수상자로 선정되었지만 소련 당국의 압력으로 상을 거절해야 했던 인물은 누구일까요?','보리스 파스테르나크',['미하일 숄로호프','알렉산드르 솔제니친','이반 부닌'],'처음에는 상을 받겠다고 했지만 압력 때문에 뜻을 바꾸어야 했습니다.'],
+['1968년 일본인 최초로 노벨문학상을 받은 『설국』의 작가는 누구일까요?','가와바타 야스나리',['오에 겐자부로','미시마 유키오','무라카미 하루키'],'두 번째 일본인 수상자는 1994년의 오에 겐자부로입니다.'],
+['1954년 수상자로, 선정 이유에 『노인과 바다』가 언급된 미국 작가는 누구일까요?','어니스트 헤밍웨이',['윌리엄 포크너','존 스타인벡','싱클레어 루이스'],'나머지 세 사람도 모두 노벨문학상을 받은 미국 작가입니다.'],
+['1957년 44세로, 키플링에 이어 두 번째로 젊은 수상자가 된 『이방인』의 작가는 누구일까요?','알베르 카뮈',['장 폴 사르트르','프랑수아 모리아크','앙드레 지드'],'수상 후 3년도 지나지 않은 1960년 1월, 자동차 사고로 세상을 떠났습니다.'],
+['1993년 흑인 여성 최초로 수상한, 『빌러비드』를 쓴 미국 작가는 누구일까요?','토니 모리슨',['앨리스 워커','마야 안젤루','펄 벅'],'『빌러비드』는 노예제의 상처를 다룬 소설입니다.'],
+['1901년부터 2026년까지 노벨문학상이 수여되지 않은 해는 모두 몇 번일까요?','7번',['3번','5번','10번'],'1914년, 1918년, 1935년, 1940~1943년입니다.'],
+['1982년 수상자로, 마을 ‘마콘도’를 무대로 한 『백년의 고독』을 쓴 콜롬비아 작가는 누구일까요?','가브리엘 가르시아 마르케스',['파블로 네루다','마리오 바르가스 요사','미겔 앙헬 아스투리아스'],'나머지 세 사람도 모두 노벨문학상을 받은 중남미 작가입니다.']
+].map(a=>({t:'mc',q:a[0],a:a[1],w:a[2],e:a[3]}));
+const ox=[
+['『전쟁과 평화』의 톨스토이는 노벨문학상을 받았다.','X','여러 번 후보에 올랐지만 받지 못하고 1910년에 세상을 떠났습니다.'],
+['노벨문학상 수상자는 노르웨이 노벨위원회가 정한다.','X','스웨덴 한림원이 정합니다. 노르웨이는 평화상을 맡습니다.'],
+['노벨문학상을 두 사람이 함께 받은 적이 있다.','O','1904년, 1917년, 1966년, 1974년 네 차례입니다.'],
+['2018년 노벨문학상 수상자는 2019년에 발표되었다.','O','한림원 관련 추문으로 미뤄져, 올가 토카르추크가 이듬해에 발표되었습니다.'],
+['노벨문학상을 두 번 받은 작가가 있다.','X','지금까지 두 번 받은 작가는 없습니다.'],
+['버나드 쇼는 노벨문학상과 아카데미상을 모두 받았다.','O','1925년 노벨문학상을, 영화 《피그말리온》으로 아카데미 각색상을 받았습니다.'],
+['노벨문학상 후보자 명단은 매년 발표 직후 공개된다.','X','후보자 명단은 50년 동안 공개하지 않습니다.'],
+['『율리시스』의 제임스 조이스는 노벨문학상을 받지 못했다.','O','20세기 문학에 큰 영향을 주었지만 상은 받지 못했습니다.']
+].map(a=>({t:'ox',q:a[0],a:a[1],e:a[2]}));
+const four=[
+['다음 중 노벨문학상을 받지 못한 작가는 누구일까요?','호르헤 루이스 보르헤스',['파블로 네루다','옥타비오 파스','마리오 바르가스 요사'],'네루다는 1971년, 파스는 1990년, 요사는 2010년에 받았습니다.'],
+['작가와 작품이 잘못 짝지어진 것은 무엇일까요?','오에 겐자부로 – 『설국』',['오르한 파묵 – 『내 이름은 빨강』','주제 사라마구 – 『눈먼 자들의 도시』','귄터 그라스 – 『양철북』'],'『설국』은 가와바타 야스나리의 작품입니다.'],
+['한강의 작품이 아닌 것은 무엇일까요?','『엄마를 부탁해』',['『채식주의자』','『소년이 온다』','『작별하지 않는다』'],'『엄마를 부탁해』는 신경숙의 작품입니다.'],
+['『전쟁은 여자의 얼굴을 하지 않았다』로 알려진 2015년 수상자는 누구일까요?','스베틀라나 알렉시예비치',['헤르타 뮐러','엘프리데 옐리네크','루이즈 글릭'],'수많은 사람의 증언을 모아 글을 쓰는 벨라루스 작가입니다.'],
+['2025년 수상자 크러스너호르커이 라슬로의 나라와 대표작은 무엇일까요?','헝가리 – 『사탄탱고』',['체코 – 『농담』','폴란드 – 『방랑자들』','루마니아 – 『숨그네』'],'『농담』은 밀란 쿤데라, 『방랑자들』은 올가 토카르추크, 『숨그네』는 헤르타 뮐러의 작품입니다.'],
+['앤 카슨의 『빨강의 자서전』은 그리스 신화의 어떤 인물을 현대에 되살린 작품일까요?','게리온',['오르페우스','이카로스','나르키소스'],'게리온은 헤라클레스에게 죽임을 당한 붉은 괴물입니다.']
+].map(a=>({t:'mc',q:a[0],a:a[1],w:a[2],e:a[3]}));
+const match=[{t:'match',q:'작가를 누른 다음, 그 작가의 작품을 눌러 보세요.',p:[['헤르만 헤세','『유리알 유희』'],['T. S. 엘리엇','『황무지』'],['존 스타인벡','『분노의 포도』'],['사뮈엘 베케트','『고도를 기다리며』'],['펄 벅','『대지』'],['윌리엄 골딩','『파리대왕』']]}];
+const cho=[
+['모옌','2012년에 받은 중국 작가, 『붉은 수수밭』','한루쉰','‘모옌’은 말을 하지 않는다는 뜻의 필명입니다.'],
+['토마스 만','1929년에 받은 독일 작가, 『마의 산』','헤라인르','『부덴브로크가의 사람들』로도 유명합니다.'],
+['윌리엄 포크너','1949년도 상을 받은 미국 작가, 『소리와 분노』','헤밍존','미국 남부의 가상 지역을 무대로 여러 작품을 썼습니다.'],
+['아니 에르노','2022년에 받은 프랑스 작가, 『단순한 열정』','뒤라스','프랑스 여성 최초의 노벨문학상 수상자입니다.'],
+['앨리스 먼로','2013년에 받은 캐나다 작가, 단편소설의 거장','마거릿','단편소설로만 세계적인 명성을 얻은 작가입니다.']
+].map(a=>({t:'cho',a:a[0],q:a[1],x:a[2],e:a[3]}));
+const who=[
+['가즈오 이시구로',['일본 나가사키에서 태어나 다섯 살 때 영국으로 건너갔습니다.','복제 인간을 다룬 『나를 보내지 마』를 썼습니다.','『남아 있는 나날』로 부커상을, 2017년에 노벨문학상을 받았습니다.'],['V. S. 나이폴','압둘라자크 구르나','오에 겐자부로'],'나이폴과 구르나도 다른 나라에서 태어나 영국에서 활동한 수상자입니다.'],
+['윌리엄 버틀러 예이츠',['극장 설립에 참여했고 상원의원도 지냈습니다.','1923년 아일랜드인 최초로 노벨문학상을 받았습니다.','시 「이니스프리의 호수 섬」을 썼습니다.'],['조지 버나드 쇼','셰이머스 히니','사뮈엘 베케트'],'나머지 세 사람도 아일랜드 출신 수상자입니다.'],
+['비스와바 쉼보르스카',['평생 발표한 시가 수백 편에 그칠 만큼 시를 적게 썼습니다.','폴란드의 여성 시인입니다.','1996년에 상을 받았고, 한국에는 시선집 『끝과 시작』으로 널리 알려졌습니다.'],['올가 토카르추크','체스와프 미워시','가브리엘라 미스트랄'],'토카르추크는 폴란드 소설가, 미워시는 폴란드 남성 시인입니다.']
+].map(a=>({t:'who',q:'나는 누구일까요?',a:a[0],h:a[1],w:a[2],e:a[3]}));
+const ord=[
+['아시아 출신 작가를 상을 먼저 받은 순서대로 눌러 보세요.',[['타고르',1913],['가와바타 야스나리',1968],['오에 겐자부로',1994],['모옌',2012],['한강',2024]]],
+['상을 먼저 받은(선정된) 순서대로 눌러 보세요.',[['헤세',1946],['헤밍웨이',1954],['카뮈',1957],['사르트르',1964]]]
+].map(a=>({t:'ord',q:a[0],l:a[1]}));
+const M={basic:['기본 20문제','수상자와 기록을 묻는 문제',basic,'20','#2c4a9a'],ox:['OX 퀴즈','맞으면 O, 틀리면 X',ox,'OX','#c63d45'],four:['4지선다','조금 더 어려운 여섯 문제',four,'①','#2e7d63'],match:['짝짓기','작가와 작품 여섯 쌍',match,'↔','#6b4fa3'],cho:['초성 퀴즈','글자를 골라 이름 완성하기',cho,'ㄱㄴ','#a65a12'],who:['나는 누구일까요?','힌트를 적게 볼수록 높은 점수',who,'?','#24315f'],ord:['순서 맞히기','먼저 받은 순서대로 누르기',ord,'1·2','#a83a76']};
+const sh=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const worth=q=>q.t=='match'?q.p.length:q.t=='who'?3:1;
+const ini=c=>'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor((c.charCodeAt(0)-44032)/588)];
+let S=null,best={};
+try{best=JSON.parse(localStorage.getItem('nobel-quiz-best'))||{}}catch(e){}
+
+const menu=()=>{$('menu').innerHTML=Object.entries(M).map(([k,m])=>`<button data-go="${k}"><i class="j" style="background:${m[4]}">${m[3]}</i><div><b class="j">${m[0]}</b><span>${m[1]}</span>${k in best?`<span class="best">최고 ${best[k]}점 / ${m[2].reduce((s,q)=>s+worth(q),0)}점</span>`:''}</div></button>`).join('')};
+const begin=(m,ids)=>{
+  const src=M[m][2];
+  S={m,part:!!ids,i:0,pts:0,miss:[],ids:ids||src.map((_,i)=>i)};
+  S.max=S.ids.reduce((s,i)=>s+worth(src[i]),0);fresh();
+};
+const cur=()=>M[S.m][2][S.ids[S.i]];
+// 문제마다 새로 섞은 보기와 진행 상태
+const fresh=()=>{
+  const q=cur();if(!q){S.st=null;return}
+  const st=S.st={done:0,ok:0,pick:[],hint:1};
+  if(q.t=='mc'||q.t=='who')st.o=sh([q.a,...q.w]);
+  if(q.t=='cho')st.o=sh([...(q.a.replace(/ /g,'')+q.x)]);
+  if(q.t=='ord'){do st.o=sh(q.l.map((_,i)=>i));while(st.o.every((v,i)=>v==i))}
+  if(q.t=='match'){st.l=sh(q.p.map((_,i)=>i));st.o=sh(q.p.map((_,i)=>i));st.sel=-1;st.bad=[];st.no=-1}
+};
+const grade=(ok,p)=>{const st=S.st;st.done=1;st.ok=ok;st.p=ok?p:0;S.pts+=st.p;if(!ok)S.miss.push(S.ids[S.i])};
+const act={
+  o(n){const q=cur(),st=S.st,v=q.t=='ox'?'OX'[n]:st.o[n];st.pick=[v];grade(v==q.a,q.t=='who'?4-st.hint:1)},
+  h(){S.st.hint++},
+  c(n){const q=cur(),st=S.st;st.pick.push(n);const a=q.a.replace(/ /g,'');if(st.pick.length==a.length)grade(st.pick.map(i=>st.o[i]).join('')==a,1)},
+  d(n){const q=cur(),st=S.st;st.pick.push(n);if(st.pick.length==q.l.length)grade(st.pick.every((v,i)=>v==i),1)},
+  u(){S.st.pick.pop()},
+  l(n){S.st.sel=n;S.st.no=-1},
+  r(n){const q=cur(),st=S.st;if(st.sel<0)return;
+    if(st.sel==n){st.pick.push(n);st.sel=-1;st.no=-1;
+      if(st.pick.length==q.p.length){const p=q.p.length-st.bad.length;st.done=1;st.ok=!st.bad.length;st.p=p;S.pts+=p;if(!st.ok)S.miss.push(S.ids[S.i])}}
+    else{st.no=n;if(!st.bad.includes(st.sel))st.bad.push(st.sel)}},
+  n(){S.i++;fresh();if(!cur()&&!S.part&&!(best[S.m]>=S.pts)){best[S.m]=S.pts;try{localStorage.setItem('nobel-quiz-best',JSON.stringify(best))}catch(e){}}},
+  again(){begin(S.m)},
+  retry(){begin(S.m,[...S.miss])}
+};
+const B=(a,n,c,txt,dis)=>`<button class="${c}" data-a="${a}" data-n="${n}"${dis?' disabled':''}>${txt}</button>`;
+const ansOf=q=>q.t=='ord'?q.l.map(x=>`${x[0]}(${x[1]})`).join(' → '):q.t=='match'?q.p.map(x=>x.join(' – ')).join(', '):q.a;
+const choices=q=>{const st=S.st;return st.o.map((v,i)=>{const r=st.done&&v==q.a,w=st.done&&!r&&st.pick[0]==v;return B('o',i,'o'+(r?' r':w?' w':''),`<em>${'①②③④'[i]}</em><span>${v}</span>${r?'<small>정답</small>':w?'<small>내 답</small>':''}`,st.done)}).join('')};
+const view={
+  mc:q=>`<div class="opts">${choices(q)}</div>`,
+  ox:q=>`<div class="opts ox">${['O','X'].map((v,i)=>{const st=S.st,r=st.done&&v==q.a,w=st.done&&!r&&st.pick[0]==v;return B('o',i,'o j'+(r?' r':w?' w':''),v+(r?'<small>정답</small>':w?'<small>내 답</small>':''),st.done)}).join('')}</div>`,
+  who:q=>{const st=S.st;return `<ul class="hints">${q.h.slice(0,st.done?3:st.hint).map((h,i)=>`<li><b>힌트 ${i+1}</b>${h}</li>`).join('')}</ul><div class="opts">${choices(q)}</div>${!st.done&&st.hint<3?B('h',0,'sub',`힌트 더 보기 (지금 맞히면 ${4-st.hint}점)`):''}`},
+  cho:q=>{const st=S.st;let k=0;return `<div class="slots j">${[...q.a].map(c=>{if(c==' ')return '<b></b>';const p=st.pick[k++];return p==null?`<span>${ini(c)}</span>`:`<span class="f">${st.o[p]}</span>`}).join('')}</div><div class="tiles j">${st.o.map((c,i)=>B('c',i,'',c,st.done||st.pick.includes(i))).join('')}</div>${!st.done&&st.pick.length?B('u',0,'sub','한 글자 지우기'):''}`},
+  ord:q=>{const st=S.st;return `<div class="opts">${st.o.map(v=>{const k=st.pick.indexOf(v),c=st.done?(k==v?' r':' w'):k>=0?' sel':'';return B('d',v,'o'+c,`<em class="j">${k<0?'○':k+1}</em><span>${q.l[v][0]}</span>${st.done?`<small>${q.l[v][1]}년</small>`:''}`,k>=0||st.done)}).join('')}</div>${!st.done&&st.pick.length?B('u',0,'sub','하나 되돌리기'):''}`},
+  match:q=>{const st=S.st,f=(a,k,s)=>st[k].map(i=>{const d=st.pick.includes(i),j=st.pick.indexOf(i)+1;return B(a,i,'o'+(d?' r':s==i?(a=='l'?' sel':' w'):''),`${d?`<em class="j">${j}</em>`:''}<span>${q.p[i][a=='l'?0:1]}</span>`,d)}).join('');return `<div class="pair"><div class="opts">${f('l','l',st.sel)}</div><div class="opts">${f('r','o',st.no)}</div></div><p role="status">${st.done?'':st.no>=0?'짝이 아니에요. 다른 작품을 눌러 보세요.':st.sel>=0?`${q.p[st.sel][0]}의 작품은 무엇일까요?`:'왼쪽에서 작가를 골라 주세요.'}</p>`}
+};
+const draw=()=>{
+  const src=M[S.m][2],n=S.ids.length,q=cur();
+  $('bar').style.width=(S.i+(S.st&&S.st.done?1:0))/n*100+'%';$('pts').textContent=S.pts+'점';
+  if(!q){
+    const r=S.pts/S.max;
+    $('q').innerHTML=`<div class="end"><h2>${r==1?'모두 맞혔어요!':r>=.7?'참 잘하셨어요!':r>=.4?'좋아요, 조금만 더!':'해설을 읽고 다시 도전해 보세요!'}</h2><p class="no">${M[S.m][0]}</p><div class="big j">${S.pts}점</div><p class="no">${S.max}점 만점</p>${S.miss.length?B('retry',0,'next j',`틀린 문제만 다시 풀기 (${S.miss.length})`):''}${B('again',0,S.miss.length?'sub':'next j','처음부터 다시 풀기')}<button class="sub" data-home>다른 퀴즈 고르기</button>${S.miss.length?`<ul class="miss">${S.miss.map(i=>`<li>${src[i].t=='who'?src[i].h[2]:src[i].q}<b>${ansOf(src[i])}</b></li>`).join('')}</ul>`:''}</div>`;return}
+  const st=S.st,m=q.t=='match';
+  $('q').innerHTML=`<p class="no">${M[S.m][0]} · ${n}문제 중 ${S.i+1}번째</p><h2>${q.q}</h2>${view[q.t](q)}${st.done?`<div id="v" role="status" class="${st.ok||m?'good':'no2'}"><h3>${m?`여섯 쌍 완성! ${st.p}점`:st.ok?`정답입니다!${q.t=='who'?` ${st.p}점`:''}`:'아쉬워요!'}</h3><p>${m?(st.ok?'한 번도 틀리지 않았어요.':'한 번에 맞힌 짝마다 1점입니다.'):`${st.ok&&q.t!='ord'?'':`정답은 <b>${ansOf(q)}</b>입니다. `}${q.e||''}`}</p>${B('n',0,'next j',S.i+1<n?'다음 문제':'결과 보기')}</div>`:''}`;
+};
+const go=()=>{
+  const h=location.hash.slice(1),on=h in M;
+  if(on&&(!S||S.m!=h||!cur()))begin(h);
+  $('home').hidden=on;$('game').hidden=!on;
+  if(on)draw();else{S=null;menu()}
+  scrollTo(0,0);
+};
+const home=()=>{location.hash=''};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){location.hash=b.dataset.go;return}
+  if(b.id=='back'||'home' in b.dataset){home();return}
+  const a=b.dataset.a;if(!a||!S)return;
+  const n=+b.dataset.n;act[a](n);draw();
+  if(['n','again','retry'].includes(a))scrollTo(0,0);
+  else{
+    const nx=document.querySelector('#v .next')||document.querySelector(`#q [data-a="${a}"][data-n="${n}"]:not(:disabled)`);
+    if(nx)nx.focus({preventScroll:true});
+    const v=$('v');if(v)v.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  }
+});
+addEventListener('hashchange',go);
+const hot=window.claude?.hot,boot=d=>{if(d&&d.S&&d.S.m in M)S=d.S;go()};
+hot?.snapshot?.(()=>({S}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
