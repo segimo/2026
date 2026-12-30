@@ -2,11 +2,11 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>세기모 한시 감상</title>
-<meta name="description" content="정약용, 윤선도, 박지원, 김정희, 유성룡, 사명대사, 성삼문, 황진이, 길재 등 스물여섯 시인의 한시를 그림과 함께 감상하고, 풀이와 에세이를 읽고, 시구를 맞춰 본다.">
+<meta name="description" content="정약용, 윤선도, 박지원, 김정희, 유성룡, 사명대사, 성삼문, 황진이, 길재 등 스물여섯 시인의 한시를 그림과 함께 감상하고, 에세이와 풀이를 읽고, 시구를 맞춰 본다.">
 <meta property="og:type" content="website"><meta property="og:title" content="세기모 한시 감상">
 <meta property="og:description" content="시냇가 초가집에서 홀로 한가로이 살아가니. 우리 한시를 그림과 함께 감상한다.">
 <meta property="og:url" content="https://segimo.github.io/2026/hansi/"><meta property="og:image" content="https://segimo.github.io/2026/hansi/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="claude:search" content="우리 한시를 그림과 함께 감상하는 시화집 프로그램. 첫 화면에서 시대, 주제, 시인 이름으로 시를 찾아 들어가고, 네 구절을 장면마다 넘겨 보며 한자를 눌러 뜻과 음을 확인한다. 풀이, 에세이, 시인의 생애를 읽고 시구 맞추기를 한다. 산수화풍 그림이 화면을 채우는 한시 목록이자 감상 도구.">
+<meta name="claude:search" content="우리 한시를 그림과 함께 감상하는 시화집 프로그램. 첫 화면에서 시대, 주제, 시인 이름으로 시를 찾아 들어가고, 네 구절을 장면마다 넘겨 보며 한자를 눌러 뜻과 음을 확인한다. 에세이, 풀이, 시인의 생애를 읽고 시구 맞추기를 한다. 산수화풍 그림이 화면을 채우는 한시 목록이자 감상 도구.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbfcf8,#10190f);--ink:light-dark(#1b2419,#e9eee2);--soft:light-dark(#526050,#aab8a4);--line:light-dark(#d3dbcc,#2f3d2d);--deep:#182d12;--red:light-dark(#b3261e,#ff8a78);--fs:18px}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;backgr
 <section class="band"><div class="in"><h2>시 찾기</h2>
 <input id="q" type="search" placeholder="제목, 시인, 구절" aria-label="제목, 시인, 구절로 찾기" autocomplete="off">
 <div class="sl ph"><select id="se" aria-label="시대"></select><select id="sh" aria-label="주제"></select></div><div class="fl pc" id="fe"></div><div class="fl pc" id="ft2"></div><div class="fl"><b>모음</b><button id="fo" aria-pressed="false">♥ 담아 둔 시</button><button id="rnd">아무 시나 펼치기</button></div>
-<p id="cnt" aria-live="polite"></p><div id="grid"></div><p style="margin:28px 0 0;font-size:13px;color:var(--soft)">12월 30일 37번째 수정판</p></div></section>
+<p id="cnt" aria-live="polite"></p><div id="grid"></div><p style="margin:28px 0 0;font-size:13px;color:var(--soft)">12월 30일 38번째 수정판</p></div></section>
 </main>
 <div id="view" data-tab="stage" hidden>
 <div id="fa" class="ph"><button id="fp" aria-label="이전 화면"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="fn" aria-label="다음 화면"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;backgr
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw - 10px,6px)}
 nav button{flex:none;padding:0 9px;font-size:16px;line-height:52px;color:inherit;text-decoration:none}#big{margin-left:auto;font-weight:700}
 </style>
-<nav aria-label="차례"><button id="bk2">‹ 목록</button><button data-go="stage"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-9 4 5 2-3 6 7z"/><circle cx="17" cy="6" r="2.2"/></svg>시</button><button data-go="words"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5"/></svg>풀이</button><button data-go="essay"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 10h7M9 14h7M9 18h4"/></svg>에세이</button><button data-go="life"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>시인</button><button data-go="play"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path d="M14 17l2 2 4-5"/></svg>맞추기</button><button id="big" aria-label="글자 크기 바꾸기">가＋</button></nav>
+<nav aria-label="차례"><button id="bk2">‹ 목록</button><button data-go="stage"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-9 4 5 2-3 6 7z"/><circle cx="17" cy="6" r="2.2"/></svg>시</button><button data-go="essay"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 10h7M9 14h7M9 18h4"/></svg>에세이</button><button data-go="words"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5"/></svg>풀이</button><button data-go="life"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>시인</button><button data-go="play"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path d="M14 17l2 2 4-5"/></svg>맞추기</button><button id="big" aria-label="글자 크기 바꾸기">가＋</button></nav>
 
 <style>
 .vl{border-top:2px solid var(--ink);padding:22px 0 26px}
@@ -101,15 +101,15 @@ dt{font-weight:700}dt span{display:block;font-weight:400;color:var(--soft);font-
 #ov{margin-top:52px}
 @media(min-width:760px){.vl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:40px}.vl>div:last-child{grid-column:2}#pts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<section id="essay" class="band"><div class="in"><h2 id="et"></h2><div id="eb"></div><div id="st" hidden></div><button class="nx ph" data-go="words">다음: 풀이 ›</button></div></section>
 <section id="words" class="band"><div class="in"><h2>구절 풀이</h2><div id="voc"></div>
-<div id="ov"><h2>종합 해설</h2><div id="all" style="max-width:40em"></div><h2 class="ph pt">감상 포인트</h2><div id="pts"></div></div><button class="nx ph" data-go="essay">다음: 에세이 ›</button></div></section>
+<div id="ov"><h2>종합 해설</h2><div id="all" style="max-width:40em"></div><h2 class="ph pt">감상 포인트</h2><div id="pts"></div></div><button class="nx ph" data-go="life">다음: 시인 ›</button></div></section>
 
 <style>
 #essay{background:light-dark(#e6eddc,#1b2a18)}#essay .in{max-width:40em}
 #st{margin-top:44px;border-top:2px solid var(--ink);padding-top:30px}#st h2{font-size:clamp(24px,4vw,32px)}#st>small{display:block;color:var(--red);font-weight:700;font-size:16px;margin-bottom:4px}#st .vs{margin:0 0 .7em;padding-left:14px;border-left:3px solid var(--red)}#st .vs b{display:block}#st .lf{padding:14px 0 26px}#st .lf:last-child{padding-bottom:0}
 #essay mark{background:none;color:inherit;font-weight:700;border-bottom:2px solid var(--red)}
 </style>
-<section id="essay" class="band"><div class="in"><h2 id="et"></h2><div id="eb"></div><div id="st" hidden></div><button class="nx ph" data-go="life">다음: 시인 ›</button></div></section>
 
 <style>
 #lh{background:var(--deep);color:#f7f8f1;display:grid}#lh img{width:100%;height:78vw;max-height:560px;object-fit:cover;object-position:50% 12%}
@@ -282,7 +282,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const mq=matchMedia('(max-width:599px),(max-height:499px) and (pointer:coarse)');
 const go=k=>{if(!mq.matches){$(k).scrollIntoView();return}tab(k);scrollTo({top:0,behavior:'instant'})};
 // 폰 전체 화면: 'im' 그림만, 'rd' 위아래 띠 없는 본문, '' 평소. 기기가 허락하면 주소창까지 감춘다.
-const TABS=['stage','words','essay','life','play'];let back='';
+const TABS=['stage','essay','words','life','play'];let back='';
 const mode=()=>{const c=$('view').classList;return c.contains('im')?'im':c.contains('rd')?'rd':''};
 const full=m=>{const c=$('view').classList,D=document;c.toggle('im',m==='im');c.toggle('rd',m==='rd');if(!m)back='';try{if(m&&!D.fullscreenElement)D.documentElement.requestFullscreen?.()?.catch(()=>{});else if(!m&&D.fullscreenElement)D.exitFullscreen()?.catch(()=>{})}catch{}fit()};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){$('view').classList.remove('im','rd');back='';fit()}});
@@ -311,11 +311,11 @@ $('reel').innerHTML=`<article class="sc cv on${d.coverFit?' ft':''}" style="--t:
 d.lines.map((l,i)=>`<article class="sc${l.fit?' ft':''}" style="--t:${l.tone};--y:${esc(l.pos||"30%")}"><img src="${esc(l.img)}" alt="${esc(l.desc||l.ko)}"><div class="tx"><div class="hj" style="--n:${l.han.length}">${[...l.han].map((c,k)=>`<button data-l="${i}" data-k="${k}" aria-pressed="false">${esc(c)}<span>${esc(l.read[k])}</span></button>`).join('')}</div><p class="gl hint" aria-live="polite">한자를 누르면 뜻이 보입니다</p><p class="ko">${esc(l.ko)}</p>${l.desc?`<small>${l.title?esc(l.title)+'. ':''}${esc(l.desc)}</small>`:''}</div></article>`).join('');
 const reel=$('reel'),S=[...reel.children];let cur=0;reel.scrollLeft=0;
 const to=i=>reel.scrollTo({left:S[Math.max(0,Math.min(S.length-1,i))].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const mark=()=>{if(!reel.clientWidth)return;const i=Math.round(reel.scrollLeft/reel.clientWidth);if(i!==cur){S[cur].classList.remove('on');cur=i;S[i].classList.add('on')}$('prev').disabled=!cur;const end=cur===S.length-1;if(!timer)$('auto').textContent=mq.matches?'자동':'자동 감상';$('next').disabled=end&&!mq.matches;$('next').textContent=end&&mq.matches?'풀이 ›':'다음 ›';$('dots').innerHTML=S.map((_,k)=>`<i class="${k===cur?'on':''}"></i>`).join('');$('stage').style.setProperty('--now',S[cur].style.getPropertyValue('--t'))};
+const mark=()=>{if(!reel.clientWidth)return;const i=Math.round(reel.scrollLeft/reel.clientWidth);if(i!==cur){S[cur].classList.remove('on');cur=i;S[i].classList.add('on')}$('prev').disabled=!cur;const end=cur===S.length-1;if(!timer)$('auto').textContent=mq.matches?'자동':'자동 감상';$('next').disabled=end&&!mq.matches;$('next').textContent=end&&mq.matches?'에세이 ›':'다음 ›';$('dots').innerHTML=S.map((_,k)=>`<i class="${k===cur?'on':''}"></i>`).join('');$('stage').style.setProperty('--now',S[cur].style.getPropertyValue('--t'))};
 reel.onscroll=(mark);mark();
 const stop=()=>{clearInterval(timer);timer=0;$('stage').classList.remove('play');$('auto').textContent=mq.matches?'자동':'자동 감상';$('auto').setAttribute('aria-pressed','false')};
 $('auto').onclick=()=>{if(timer)return stop();$('stage').classList.add('play');$('auto').textContent='멈춤';$('auto').setAttribute('aria-pressed','true');const nx=()=>to(cur+(S[cur+1].matches('.gd')?2:1));cur===S.length-1?to(0):nx();timer=setInterval(()=>cur===S.length-1?stop():nx(),10000)};
-$('prev').onclick=()=>{stop();to(cur-1)};$('next').onclick=()=>{stop();cur===S.length-1?go('words'):to(cur+1)};$('go').onclick=()=>to(1);
+$('prev').onclick=()=>{stop();to(cur-1)};$('next').onclick=()=>{stop();cur===S.length-1?go('essay'):to(cur+1)};$('go').onclick=()=>to(1);
 reel.onpointerdown=()=>{if(!mq.matches)stop()};reel.onpointercancel=()=>stop();
 reel.onkeydown=(e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s){e.preventDefault();stop();to(cur+s)}});
 reel.onclick=(e=>{const b=e.target.closest('.hj button');if(!b){if(!mq.matches||e.target.closest('button'))return;const m=mode();if(m==='im')full(back);else if(e.target.closest('.gd'))return;else if(e.target.closest('img')){back=m;full('im')}else full(m?'':'rd');return}if(mq.matches&&b.getAttribute('aria-pressed')==='true'){b.setAttribute('aria-pressed',false);b.closest('.tx').querySelector('.gl').classList.add('hint');return}const w=b.closest('.tx'),l=d.lines[b.dataset.l];w.querySelectorAll('.hj button').forEach(x=>x.setAttribute('aria-pressed',x===b));
