@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>곰이네 보드 교실</title>
+<meta name="claude:search" content="체스, 오목, 바둑을 짧은 레슨으로 배우는 한국어 학습 게임. 줄무늬 옷에 빨간 하트를 단 곰이 설명하고, 판을 눌러 문제를 푼 뒤 세 단계 세기의 곰과 시합하거나 한 기기에서 둘이 둘 수 있다. Learn chess, omok (gomoku, five in a row) and baduk (Go) with bite-sized lessons, like a language-learning app, then play against a cute bear.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#1d1a22);--ink:light-dark(#3a3029,#f6eee2);--soft:light-dark(#6d6056,#c9bcae);--card:light-dark(#fff,#2a2631);--line:light-dark(#eadfce,#45404e);--c:#e0354b;--d:#a81f33;--on:#fff;--tint:light-dark(#ffe9e6,#3b2530);--ok:light-dark(#dff5d8,#22402a);--okd:light-dark(#2d7a2a,#9be08f);--no:light-dark(#ffe6d2,#4a3022);--nod:light-dark(#a8480c,#ffb683)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-g=omok]{--c:#2374c6;--d:#154f8c;--tint:light-dark(#e2f1fd,#1f3145)}
+body[data-g=baduk]{--c:#f5b02e;--d:#b9780a;--on:#3a2605;--tint:light-dark(#fff2d3,#3b3120)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Noto Sans KR',sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,button,.j{font-family:Jua,'Noto Sans KR',sans-serif;font-weight:400}
+h1,h2,h3,p{margin:0}button{font-size:18px;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid #2374c6;outline-offset:3px}
+.big{min-height:56px;padding:10px 24px;border-radius:18px;background:var(--c);color:var(--on);box-shadow:0 5px 0 var(--d);font-size:20px}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d)}
+.big.alt{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
+.big:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body data-g="chess">
+<style>
+#app{min-height:100%;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:1080px;margin-inline:auto;padding-inline:16px}
+.top{display:flex;align-items:center;gap:14px;padding-block:10px}.top h1{font-size:22px;flex:1}
+.stat{display:flex;align-items:center;gap:4px;font:18px Jua,sans-serif}.stat svg{width:24px;height:24px}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:14px}.ic svg{width:26px;height:26px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tabs button{min-height:54px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:18px 18px 0 0;background:var(--line);font-size:20px}
+.tabs svg{width:32px;height:32px}.tabs [aria-selected=true]{background:var(--c);color:var(--on)}
+.hero{background:var(--c);color:var(--on);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:8px}
+.hero .txt{padding-block:24px 28px;align-self:center}.hero h2{font-size:clamp(28px,5vw,46px);line-height:1.15}.hero p{margin:8px 0 18px}
+.hero .big{width:100%;max-width:300px;display:block;background:#fff;color:#3a3029;box-shadow:0 5px 0 #0003;margin-bottom:14px}
+.hero .big+.big{background:#3a3029;color:#fff}.hero .txt{position:relative;z-index:1}.hero svg{overflow:visible;display:block;width:100%;max-height:380px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:minmax(0,1fr) 46%;gap:0;padding-right:0}.hero .big{padding-inline:8px;font-size:18px}.hero p{font-size:16px;line-height:1.5}}
+.home{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;padding-block:28px 48px}@media(max-width:800px){.home{grid-template-columns:minmax(0,1fr)}}
+.home h2{font-size:26px;margin-bottom:4px}.sub{color:var(--soft);font-size:16px}
+.path{list-style:none;margin:18px 0 0;padding:0}
+.path button{display:flex;align-items:center;gap:16px;text-align:left;width:100%;padding:9px 0}
+.path li{padding-left:calc(var(--k)*clamp(10px,3.4vw,34px))}
+.nd{flex:none;width:76px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--line);box-shadow:0 6px 0 light-dark(#d5c7b2,#2e2a36)}.nd svg{width:48px;height:48px}
+.done .nd,.next .nd{background:var(--c);box-shadow:0 6px 0 var(--d)}.next .nd{outline:5px solid var(--tint);outline-offset:3px}
+.path b{display:block;font:400 20px/1.3 Jua,sans-serif}.path small{font-family:'Noto Sans KR',sans-serif;font-size:15px;color:var(--soft);line-height:1.4;display:block}
+.stars svg{width:20px;height:20px;vertical-align:-3px}
+.side{display:grid;gap:28px;align-content:start}
+.box{background:var(--tint);border-radius:24px;padding:20px}.box .big{width:100%;margin-top:14px}
+dl{margin:8px 0 0}dt{font:19px Jua,sans-serif;margin-top:12px}dd{margin:0;font-size:16px;line-height:1.55;color:var(--soft)}
+.opt{margin-top:16px;border:0;padding:0}.opt legend{font:19px Jua,sans-serif;padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{flex:1 1 auto;min-height:50px;padding:6px 14px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
+.seg [aria-pressed=true]{border-color:var(--c);background:var(--c);color:var(--on)}.opt p{font-size:16px;color:var(--soft);margin-top:8px}
+/* 레슨·대국 */
+.bar{flex:1;height:16px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .3s}
+.stage{flex:1;display:grid;gap:14px 36px;align-content:start;padding-block:6px 24px}
+.stage h2{font-size:25px;line-height:1.3}.stage p{margin-bottom:10px}
+.tip{background:var(--tint);border-radius:16px;padding:12px 16px;display:flex;gap:10px;align-items:center}.tip svg{flex:none;width:46px;height:50px}.tip p{margin:0}
+.bd{width:100%;max-width:min(100%,56vh);margin-inline:auto;position:relative}.bd svg{display:block;width:100%;border-radius:14px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+@media(min-width:800px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr}.stage>.bd{grid-row:1/3;max-width:min(100%,70vh)}.stage>h2{align-self:end}.stage.solo{grid-template-columns:minmax(0,640px);justify-content:center}}
+.opts{display:grid;gap:10px}.opts button{min-height:58px;padding:10px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card);text-align:left;box-shadow:0 4px 0 var(--line);font:500 18px/1.4 'Noto Sans KR',sans-serif}
+.opts .y{background:var(--ok);border-color:var(--okd)}.opts .n{background:var(--no);border-color:var(--nod)}
+.foot{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding-block:12px 16px;z-index:2}.foot .big{width:100%;max-width:420px;display:block;margin-inline:auto}
+.foot.y{background:var(--ok)}.foot.n{background:var(--no)}.fb{display:flex;gap:12px;align-items:center;margin-bottom:12px}.fb svg{flex:none;width:74px;height:88px}.fb b{font:400 23px Jua,sans-serif;color:var(--okd)}.n .fb b{color:var(--nod)}.fb p{line-height:1.55;max-height:32vh;overflow:auto}
+.talk{display:flex;gap:10px;align-items:end;min-height:112px}.talk>svg{flex:none;width:88px;height:112px}
+.say{flex:1;background:var(--tint);border-radius:18px 18px 18px 4px;padding:12px 16px;min-height:92px;line-height:1.5;margin-bottom:8px;white-space:pre-line}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}.ctl button{flex:1 1 76px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);box-shadow:0 3px 0 var(--line)}.ctl .go{flex-basis:100%;background:var(--c);color:var(--on);border-color:var(--d);box-shadow:0 3px 0 var(--d);font-size:20px}.ctl button:disabled{opacity:.4}
+.turn{display:flex;justify-content:space-between;gap:12px;font:18px Jua,sans-serif;flex-wrap:wrap}
+.end{text-align:center;display:grid;justify-items:center;gap:10px;margin:auto;padding-block:20px;max-width:560px}.end>svg{width:210px;height:280px}.end h2{font-size:36px}.end .big{min-width:260px}.end .stars svg{width:46px;height:46px}
+.pop{position:absolute;inset:0;display:grid;place-items:center;background:#0006;border-radius:14px}.pop div{background:var(--card);border-radius:20px;padding:14px;text-align:center}.pop button{width:64px;height:64px}.pop svg{width:56px}
+@keyframes pop{from{transform:scale(.3)}60%{transform:scale(1.15)}}.new{animation:pop .28s;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-6px)}}.bob{animation:bob 1.6s infinite ease-in-out}
+</style>
+<main id="app"></main>
+<script>{
+/* ===== 규칙과 컴퓨터 상대 ===== 선공 = 1, 후공 = -1 */
+const rnd = n => Math.floor(Math.random() * n);
+
+/* ---------- 체스: 칸 0 = a8, 63 = h1. 기물 1폰 2나이트 3비숍 4룩 5퀸 6킹 ---------- */
+const Chess = (() => {
+  const L = '.PNBRQK', V = [0, 100, 320, 330, 500, 900, 0];
+  const sq = n => (8 - n[1]) * 8 + n.charCodeAt(0) - 97;
+  const nm = i => 'abcdefgh'[i % 8] + (8 - (i >> 3));
+  const DI = [[1, 1], [1, -1], [-1, 1], [-1, -1]], ST = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const KN = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]], ALL = DI.concat(ST);
+  function fen(f) {
+    const [p, t = 'w', c = '-', e = '-'] = f.split(' '), b = [];
+    for (const ch of p.replace(/\//g, '')) +ch ? b.push(...Array(+ch).fill(0)) : b.push(L.indexOf(ch.toUpperCase()) * (ch < 'a' ? 1 : -1));
+    return { b, t: t == 'w' ? 1 : -1, c: c == '-' ? '' : c, e: e == '-' ? -1 : sq(e), h: 0 };
+  }
+  const start = () => fen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -');
+  function attacked(b, s, by) {
+    const r = s >> 3, c = s & 7, at = (y, x) => y < 0 || x < 0 || y > 7 || x > 7 ? 0 : b[y * 8 + x];
+    if (at(r + by, c - 1) == by || at(r + by, c + 1) == by) return true;
+    for (const [y, x] of KN) if (at(r + y, c + x) == 2 * by) return true;
+    for (const [y, x] of ALL) {
+      if (at(r + y, c + x) == 6 * by) return true;
+      for (let i = r + y, j = c + x; i >= 0 && j >= 0 && i < 8 && j < 8; i += y, j += x) {
+        const p = b[i * 8 + j]; if (!p) continue;
+        if (p == 5 * by || p == (x && y ? 3 : 4) * by) return true; break;
+      }
+    }
+    return false;
+  }
+  function gen(s, caps) {
+    const o = [], { b, t } = s;
+    for (let f = 0; f < 64; f++) {
+      if (b[f] * t <= 0) continue;
+      const k = b[f] * t, r = f >> 3, c = f & 7;
+      if (k == 1) {
+        const n = r - t, pr = n == 0 || n == 7, add = (to, x) => pr ? [5, 4, 3, 2].forEach(p => o.push({ f, t: to, p })) : o.push({ f, t: to, ...x });
+        if (n < 0 || n > 7) continue;
+        if (!b[n * 8 + c] && (!caps || pr)) { add(n * 8 + c); if (!caps && r == (t > 0 ? 6 : 1) && !b[(n - t) * 8 + c]) add((n - t) * 8 + c); }
+        for (const x of [c - 1, c + 1]) if (x >= 0 && x < 8) { const q = n * 8 + x; if (b[q] * t < 0) add(q); else if (q == s.e) add(q, { ep: 1 }); }
+        continue;
+      }
+      for (const [y, x] of k == 2 ? KN : k == 3 ? DI : k == 4 ? ST : ALL)
+        for (let i = r + y, j = c + x; i >= 0 && j >= 0 && i < 8 && j < 8; i += y, j += x) {
+          const q = i * 8 + j; if (b[q] * t > 0) break;
+          if (b[q] || !caps) o.push({ f, t: q }); if (b[q] || k == 2 || k == 6) break;
+        }
+      if (k == 6 && !caps && s.c && !attacked(b, f, -t)) {
+        const has = z => s.c.includes(t > 0 ? z : z.toLowerCase());
+        if (has('K') && !b[f + 1] && !b[f + 2] && !attacked(b, f + 1, -t)) o.push({ f, t: f + 2, ca: 1 });
+        if (has('Q') && !b[f - 1] && !b[f - 2] && !b[f - 3] && !attacked(b, f - 1, -t)) o.push({ f, t: f - 2, ca: 1 });
+      }
+    }
+    return o;
+  }
+  const RT = { 56: 'Q', 63: 'K', 0: 'q', 7: 'k', 60: 'KQ', 4: 'kq' };
+  function make(s, m) {
+    const b = s.b.slice(), p = b[m.f], t = s.t; let c = s.c;
+    const h = b[m.t] || p == t ? 0 : s.h + 1;
+    b[m.t] = m.p ? m.p * t : p; b[m.f] = 0;
+    if (m.ep) b[m.t + 8 * t] = 0;
+    if (m.ca) { const k = m.t > m.f; b[k ? m.t + 1 : m.t - 2] = 0; b[k ? m.t - 1 : m.t + 1] = 4 * t; }
+    if (c) for (const q of [m.f, m.t]) if (RT[q]) for (const z of RT[q]) c = c.replace(z, '');
+    return { b, t: -t, c, e: p == t && Math.abs(m.t - m.f) == 16 ? (m.t + m.f) / 2 : -1, h };
+  }
+  const inCheck = (s, t = s.t) => s.b.includes(6 * t) && attacked(s.b, s.b.indexOf(6 * t), -t);
+  const legal = (s, caps) => gen(s, caps).filter(m => !inCheck(make(s, m), s.t));
+  function status(s, keys) {
+    if (!legal(s).length) return inCheck(s) ? 'mate' : 'stale';
+    const r = s.b.filter(Boolean).map(Math.abs).sort();
+    if (r.length == 2 || (r.length == 3 && (r[0] == 2 || r[0] == 3))) return 'few';
+    if (s.h >= 100) return 'fifty';
+    if (keys && keys.filter(k => k == key(s)).length >= 3) return 'rep';
+    return '';
+  }
+  const key = s => s.b.join() + s.t + s.c + s.e;
+  function evalu(s) {
+    let v = 0, n = 0; for (const p of s.b) if (p && Math.abs(p) > 1) n += V[Math.abs(p)];
+    for (let i = 0; i < 64; i++) {
+      const p = s.b[i]; if (!p) continue;
+      const t = p > 0 ? 1 : -1, k = p * t, r = t > 0 ? 7 - (i >> 3) : i >> 3, c = i & 7;
+      const cen = 3.5 - Math.max(Math.abs(3.5 - c), Math.abs(3.5 - r));
+      let x = V[k];
+      if (k == 1) x += r * (n < 2600 ? 12 : 4) + (c > 2 - 0 && c < 5 && r >= 3 ? 18 : 0);
+      else if (k == 2) x += cen * 14 - (r == 0 ? 12 : 0);
+      else if (k == 3) x += cen * 7 - (r == 0 ? 12 : 0);
+      else if (k == 4) x += r == 6 ? 15 : 0;
+      else if (k == 5) x += cen * 2;
+      else x += n < 2600 ? cen * 12 : (r == 0 ? (c == 6 || c == 2 ? 35 : 0) : -25 * r);
+      v += x * t;
+    }
+    return v * s.t;
+  }
+  let stop = 0;
+  const ord = (s, ms) => ms.map(m => [m, (s.b[m.t] ? 10 * V[Math.abs(s.b[m.t])] - V[Math.abs(s.b[m.f])] + 1000 : 0) + (m.p == 5 ? 900 : 0)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  function quie(s, a, z, d) {
+    const e = evalu(s); if (e >= z || d == 0) return e; if (e > a) a = e;
+    for (const m of ord(s, gen(s, true))) {
+      const n = make(s, m); if (inCheck(n, s.t)) continue;
+      const v = -quie(n, -z, -a, d - 1); if (v >= z) return v; if (v > a) a = v;
+    }
+    return a;
+  }
+  function nega(s, d, a, z, ply) {
+    if (Date.now() > stop) throw 0;
+    const ch = inCheck(s); if (d <= 0 && !ch) return quie(s, a, z, 5);
+    if (ply > 8) return evalu(s);
+    let any = false;
+    for (const m of ord(s, gen(s))) {
+      const n = make(s, m); if (inCheck(n, s.t)) continue; any = true;
+      const v = -nega(n, d - 1, -z, -a, ply + 1); if (v >= z) return v; if (v > a) a = v;
+    }
+    return any ? a : ch ? -1e5 + ply : 0;
+  }
+  /* lv 1 순한맛, 2 보통맛, 3 매운맛 */
+  function best(s, lv, keys = []) {
+    let ms = legal(s).map(m => ({ m, v: rnd(lv == 1 ? 130 : 12) }));
+    if (!ms.length) return null;
+    stop = Date.now() + (lv == 3 ? 1400 : 700);
+    if (lv == 1 && Math.random() < .25) return ms[rnd(ms.length)].m;
+    const max = lv == 1 ? 1 : lv == 2 ? 2 : 5;
+    try {
+      for (let d = 1; d <= max; d++) {
+        let a = -1e6; const out = [];
+        for (const x of ms) {
+          const n = make(s, x.m), noise = rnd(lv == 1 ? 130 : lv == 2 ? 25 : 8);
+          let v = keys.filter(k => k == key(n)).length > 1 ? 0 : -nega(n, d - 1, -1e6, -(a - 140), 1);
+          v += noise; out.push({ m: x.m, v }); if (v > a) a = v;
+        }
+        ms = out.sort((p, q) => q.v - p.v); if (ms[0].v > 9e4) break;
+      }
+    } catch (e) { if (e !== 0) throw e; }
+    return ms[0].m;
+  }
+  return { sq, nm, fen, start, gen, legal, make, inCheck, attacked, status, key, best, V };
+})();
+
+/* ---------- 오목: b = 길이 n*n 배열 ---------- */
+const Omok = (() => {
+  const D = [[0, 1], [1, 0], [1, 1], [1, -1]];
+  const get = (b, n, r, c) => r < 0 || c < 0 || r >= n || c >= n ? 9 : b[r * n + c];
+  function run(b, n, p, [y, x]) {
+    const t = b[p], o = [p]; let r = p / n | 0, c = p % n, i, j;
+    for (i = r + y, j = c + x; get(b, n, i, j) === t; i += y, j += x) o.push(i * n + j);
+    const e1 = get(b, n, i, j) === 0 ? i * n + j : -1;
+    for (i = r - y, j = c - x; get(b, n, i, j) === t; i -= y, j -= x) o.unshift(i * n + j);
+    return { o, ends: [get(b, n, i, j) === 0 ? i * n + j : -1, e1].filter(e => e >= 0) };
+  }
+  function win(b, n, p) { for (const d of D) { const r = run(b, n, p, d); if (r.o.length >= 5) return r.o; } return null; }
+  const withS = (b, p, t, f) => { b[p] = t; const r = f(); b[p] = 0; return r; };
+  const line = (n, p, [y, x]) => { const o = []; for (let k = -4; k <= 4; k++) { const r = (p / n | 0) + y * k, c = p % n + x * k; if (k && r >= 0 && c >= 0 && r < n && c < n) o.push(r * n + c); } return o; };
+  /* p에 t를 둔 뒤 그 방향이 4인가(다음 수에 5가 되는 자리 수) */
+  const fours = (b, n, p, d, t) => line(n, p, d).filter(q => b[q] === 0 && withS(b, q, t, () => { const r = run(b, n, q, d).o; return r.length >= 5 && r.includes(p); }));
+  const open4 = (b, n, p, d) => { const r = run(b, n, p, d); return r.o.length == 4 && r.ends.length == 2; };
+  const open3 = (b, n, p, d, t) => !fours(b, n, p, d, t).length && line(n, p, d).some(q => b[q] === 0 && withS(b, q, t, () => open4(b, n, q, d) && run(b, n, q, d).o.includes(p)));
+  function shape(b, n, p, t) {
+    return withS(b, p, t, () => {
+      const s = { five: !!win(b, n, p), o4: 0, f4: 0, o3: 0 };
+      for (const d of D) { if (open4(b, n, p, d)) s.o4++; if (fours(b, n, p, d, t).length) s.f4++; else if (open3(b, n, p, d, t)) s.o3++; }
+      return s;
+    });
+  }
+  const bad33 = (b, n, p, t) => { const s = shape(b, n, p, t); return !s.five && !s.f4 && s.o3 >= 2; };
+  const W = [1, 12, 130, 1500, 2e5], wins = {};
+  function windows(n) {
+    if (wins[n]) return wins[n]; const all = [], by = Array.from({ length: n * n }, () => []);
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) for (const [y, x] of D) {
+      const er = r + 4 * y, ec = c + 4 * x; if (er >= n || ec < 0 || ec >= n) continue;
+      const w = [0, 1, 2, 3, 4].map(k => (r + k * y) * n + c + k * x); all.push(w); w.forEach(p => by[p].push(w));
+    }
+    return wins[n] = { all, by };
+  }
+  function cand(b, n, t, k) {
+    const { by } = windows(n), o = []; let any = false;
+    for (let p = 0; p < n * n; p++) {
+      if (b[p]) { any = true; continue; }
+      let me = 0, op = 0, near = 0;
+      for (const w of by[p]) { let x = 0, y = 0; for (const q of w) b[q] === t ? x++ : b[q] === -t && y++; if (x + y) near = 1; if (!y) me += W[x]; if (!x) op += W[y] * .8; }
+      if (near) o.push([p, me + op]);
+    }
+    if (!any) return [[(n * n - 1) / 2, 1]];
+    return o.sort((x, y) => y[1] - x[1]).slice(0, k);
+  }
+  function evalu(b, n, t) {
+    let v = 0; for (const w of windows(n).all) { let x = 0, y = 0; for (const q of w) b[q] === t ? x++ : b[q] === -t && y++; if (!y) v += [0, 1, 12, 110, 1e4][x] * 1.3; else if (!x) v -= [0, 1, 12, 110, 1200][y]; }
+    return v;
+  }
+  function srch(b, n, t, d, a, z) {
+    if (!d) return evalu(b, n, t);
+    for (const [p] of cand(b, n, t, 7)) {
+      b[p] = t; const v = win(b, n, p) ? 1e7 + d : -srch(b, n, -t, d - 1, -z, -a); b[p] = 0;
+      if (v > a) a = v; if (a >= z) return a;
+    }
+    return a;
+  }
+  function best(b, n, t, lv, no33) {
+    b = b.slice(); let c = cand(b, n, t, 60); if (no33) c = c.filter(x => !bad33(b, n, x[0], t));
+    if (!c.length) return -1;
+    if (lv == 1) { if (shape(b, n, c[0][0], t).five) return c[0][0]; return c[Math.min(c.length - 1, rnd(Math.random() < .35 ? 8 : 3))][0]; }
+    if (lv == 2) return c[0][1] > 1500 ? c[0][0] : c[rnd(Math.min(2, c.length))][0];
+    let bp = c[0][0], a = -1e9;
+    for (const [p] of c.slice(0, 10)) { b[p] = t; const v = win(b, n, p) ? 1e8 : -srch(b, n, -t, 4, -1e9, -a); b[p] = 0; if (v > a) { a = v; bp = p; } }
+    return bp;
+  }
+  return { win, shape, bad33, best };
+})();
+
+/* ---------- 바둑: s = {b, n, t, ko, cap:[흑이 딴 돌, 백이 딴 돌], ps:연속 통과} ---------- */
+const Go = (() => {
+  const NB = {};
+  const nb = n => NB[n] || (NB[n] = Array.from({ length: n * n }, (_, p) => { const r = p / n | 0, c = p % n, o = []; r && o.push(p - n); r < n - 1 && o.push(p + n); c && o.push(p - 1); c < n - 1 && o.push(p + 1); return o; }));
+  const start = n => ({ b: Array(n * n).fill(0), n, t: 1, ko: -1, cap: [0, 0], ps: 0 });
+  const mark = new Int32Array(400); let mk = 0;
+  function group(b, n, p) {
+    const N = nb(n), t = b[p], st = [p]; mk++; mark[p] = mk; let l = 0, lp = -1;
+    for (let i = 0; i < st.length; i++) for (const q of N[st[i]]) if (mark[q] != mk) { if (b[q] === 0) { mark[q] = mk; l++; lp = q; } else if (b[q] === t) { mark[q] = mk; st.push(q); } }
+    return { st, l, lp };
+  }
+  function libs(b, n, p) { const g = group(b, n, p), o = new Set(); g.st.forEach(x => nb(n)[x].forEach(q => b[q] === 0 && o.add(q))); return [...o]; }
+  /* 제자리에서 두기. 둘 수 없으면 -1, 아니면 따낸 돌 수 */
+  function put(s, p) {
+    const { b, n, t } = s; if (b[p] || p === s.ko) return -1;
+    b[p] = t; let k = 0, one = -1;
+    for (const q of nb(n)[p]) if (b[q] === -t) { const g = group(b, n, q); if (!g.l) { k += g.st.length; one = q; for (const x of g.st) b[x] = 0; } }
+    const me = group(b, n, p); if (!me.l) { b[p] = 0; return -1; }
+    s.ko = k == 1 && me.st.length == 1 && me.l == 1 ? one : -1;
+    s.cap[t > 0 ? 0 : 1] += k; s.t = -t; s.ps = 0; return k;
+  }
+  const copy = s => ({ b: s.b.slice(), n: s.n, t: s.t, ko: s.ko, cap: s.cap.slice(), ps: s.ps });
+  function play(s, p) { const x = copy(s); if (p < 0) { x.t = -x.t; x.ko = -1; x.ps++; return x; } const k = put(x, p); if (k < 0) return null; x.took = k; return x; }
+  function eye(b, n, p, t) {
+    for (const q of nb(n)[p]) if (b[q] !== t) return false;
+    const r = p / n | 0, c = p % n; let bad = 0, edge = 0;
+    for (const [y, x] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const i = r + y, j = c + x; if (i < 0 || j < 0 || i >= n || j >= n) edge = 1; else if (b[i * n + j] === -t) bad++; }
+    return bad + edge < 2;
+  }
+  function area(b, n) {
+    const o = b.slice(), seen = {};
+    for (let p = 0; p < n * n; p++) if (!b[p] && !seen[p]) { const st = [p]; seen[p] = 1; let w = 0; for (let i = 0; i < st.length; i++) for (const q of nb(n)[st[i]]) if (b[q]) w |= b[q] > 0 ? 1 : 2; else if (!seen[q]) { seen[q] = 1; st.push(q); } st.forEach(x => o[x] = w == 1 ? 1 : w == 2 ? -1 : 0); }
+    return o;
+  }
+  /* 무작위로 끝까지 두어 보기 → 마지막 판, 또는 따내기 바둑의 승자 */
+  function playout(s, capg, last) {
+    const { b, n } = s, N = nb(n); let ps = 0;
+    for (let i = 0; i < n * n * 2.5 && ps < 2; i++) {
+      let p = -1;
+      if (last >= 0 && b[last]) {
+        const g = group(b, n, last); if (g.l == 1 && g.lp !== s.ko) p = g.lp;
+        else if (Math.random() < .8) for (const q of N[last]) if (b[q] === s.t) { const h = group(b, n, q); if (h.l == 1) { p = h.lp; break; } }
+      }
+      let t = s.t, k = p >= 0 ? put(s, p) : -1;
+      if (k < 0) {
+        const o = rnd(n * n);
+        for (let j = 0; j < n * n; j++) { p = (o + j * 7) % (n * n); if (n % 7 == 0) p = (o + j) % (n * n); if (b[p] || eye(b, n, p, t)) continue; k = put(s, p); if (k >= 0) break; }
+      }
+      if (k < 0) { ps++; s.t = -t; s.ko = -1; last = -1; continue; }
+      if (capg && k) return t; ps = 0; last = p;
+    }
+    return 0;
+  }
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  function moves(s, last) {
+    const { b, n, t } = s, o = [];
+    for (let p = 0; p < n * n; p++) {
+      if (b[p] || eye(b, n, p, t)) continue; const x = copy(s), k = put(x, p); if (k < 0) continue;
+      let w = 5; const g = group(x.b, n, p), r = Math.min(p / n | 0, n - 1 - (p / n | 0)), c = Math.min(p % n, n - 1 - p % n), e = Math.min(r, c);
+      if (k) w += 4 + Math.min(4, k); if (g.l == 1) w -= 4.5; let near = 0;
+      for (const q of nb(n)[p]) { if (b[q] === t && group(b, n, q).l == 1 && g.l > 1) w += 4; if (b[q] === -t && x.b[q] && group(x.b, n, q).l == 1) w += 1.5; if (b[q]) near = 1; }
+      if (!near && e == 0) w -= 3.5; if (!near && e == 1) w -= 1; if (!near && e > 1) w += 1;
+      if (last >= 0) { const d = Math.abs((p / n | 0) - (last / n | 0)) + Math.abs(p % n - last % n); if (d < 3) w += 1; }
+      o.push({ p, v: 12, w: 12 * Math.max(.05, Math.min(.95, w / 11)), s: x, k });
+    }
+    return o;
+  }
+  function best(s, lv, { capg, komi = 6.5, last = -1 } = {}) {
+    const root = { s: copy(s), ch: moves(s, last), v: 1, w: 0 }; if (!root.ch.length) return { p: -1, r: 0 };
+    const end = Date.now() + [0, 250, 700, 1700][lv], max = [0, 90, 900, 1e6][lv];
+    for (let it = 0; it < max && Date.now() < end; it++) {
+      let node = root; const path = [];
+      while (node.ch && node.ch.length && !(capg && node.k)) {
+        const ln = Math.log(node.v + 1); let bs = -1, bx;
+        for (const c of node.ch) { const u = c.w / c.v + .45 * Math.sqrt(ln / c.v); if (u > bs) { bs = u; bx = c; } }
+        node = bx; path.push(node); if (!node.ch) { if (node.v > 15 && !(capg && node.k)) node.ch = moves(node.s, node.p); else break; }
+      }
+      const mover = -node.s.t; let wn;
+      if (capg && node.k) wn = mover;
+      else { const x = copy(node.s); const r = playout(x, capg, node.p); wn = capg ? r || (rnd(2) ? 1 : -1) : sum(area(x.b, x.n)) > komi ? 1 : -1; }
+      root.v++; for (const q of path) { q.v++; if (wn === -q.s.t) q.w++; }
+    }
+    const c = root.ch.sort((a, b) => b.v - a.v);
+    const pick = lv == 1 && Math.random() < .3 ? c[rnd(Math.min(4, c.length))] : c[0];
+    return { p: pick.p, r: pick.w / pick.v, n: root.v };
+  }
+  /* 계가: 죽은 돌을 가려낸 뒤 돌 + 집 */
+  function score(s, komi = 6.5) {
+    const { n } = s, own = Array(n * n).fill(0);
+    for (let i = 0; i < 240; i++) { const x = copy(s); x.ko = -1; x.t = i % 2 ? 1 : -1; playout(x, false, -1); area(x.b, n).forEach((v, p) => own[p] += v); }
+    const b = s.b.slice(), dead = [];
+    for (let p = 0; p < n * n; p++) if (s.b[p]) { const g = group(s.b, n, p); const m = sum(g.st.map(q => own[q])) / g.st.length; if (m * s.b[p] < -60) { b[p] = 0; dead.push(p); } }
+    const a = area(b, n), B = a.filter(x => x > 0).length, Wt = a.filter(x => x < 0).length;
+    return { a, dead, B, W: Wt, d: B - Wt - komi };
+  }
+  return { start, play, copy, libs, group, best, score, area, eye, nb };
+})();
+/* ===== 레슨 =====
+say 설명 / pick 객관식(a = 정답 번호) / tap 한 자리 누르기 / all 모두 찾기 / move 체스 기물 옮기기
+바둑·오목 판: . 빈 곳  X 흑  O 백  x o 강조한 돌  * 정답 자리  + 표시 자리 */
+const E8 = '8/8/8/8/8/8/8/8', ST0 = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -';
+const LESSONS = {
+chess: [
+{ n: '체스판과 여섯 기물', s: '판을 놓는 법, 왕과 여왕의 자리', q: [
+  { t: 'say', h: '64칸 위의 두 왕국', f: ST0, x: '체스판은 가로 8칸, 세로 8칸, 모두 64칸이에요. 흰색과 검은색이 각각 기물 16개로 시작합니다.\n폰 8개, 룩 2개, 나이트 2개, 비숍 2개, 퀸 1개, 킹 1개예요. 목표는 하나, 상대의 킹이 도망칠 곳 없게 만드는 것입니다.', tip: '판을 놓을 때는 내 오른쪽 아래 구석이 밝은 칸이어야 해요.' },
+  { t: 'pick', h: '체스판을 바르게 놓으면 내 오른쪽 아래 구석은?', f: E8, mk: ['h1'], o: ['밝은 칸', '어두운 칸', '어느 쪽이든 괜찮다'], a: 0, w: '오른쪽 아래 구석은 늘 밝은 칸이에요. 판이 옆으로 돌아가 있으면 퀸과 킹의 자리까지 어긋나 버려요.' },
+  { t: 'say', h: '가운데 네 칸이 명당이에요', f: E8, mk: ['d4', 'e4', 'd5', 'e5'], x: '표시된 가운데 네 칸은 판에서 가장 좋은 자리예요.\n가운데에 있는 기물은 사방으로 뻗어 나갈 수 있어서, 구석에 있을 때보다 훨씬 많은 칸을 지킵니다.' },
+  { t: 'tap', h: '가운데 네 칸 가운데 하나를 눌러 보세요', f: E8, c: ['d4', 'e4', 'd5', 'e5'], w: '잘 기억해 두세요. 체스는 이 가운데 네 칸을 누가 차지하느냐를 두고 시작하는 싸움이에요.' },
+  { t: 'tap', h: '흰색 퀸을 찾아 누르세요', f: ST0, c: ['d1'], w: '퀸은 맨 아랫줄 가운데, 킹의 왼쪽에 있어요. “퀸은 자기 색 칸에”라고 외우세요. 흰 퀸은 밝은 칸, 검은 퀸은 어두운 칸에서 시작합니다.' },
+  { t: 'tap', h: '이번에는 흰색 킹을 찾으세요', f: ST0, c: ['e1'], w: '킹은 퀸의 바로 오른쪽에 있어요. 머리에 십자가를 단 기물이 킹이에요.' },
+  { t: 'pick', h: '누가 먼저 둘까요?', o: ['검은색', '흰색', '가위바위보로 정한 쪽'], a: 1, w: '체스는 언제나 흰색이 먼저 둡니다. 그다음부터 한 번씩 번갈아 둬요. 건너뛸 수는 없습니다.' } ] },
+{ n: '룩과 비숍', s: '곧게 가는 탑, 비스듬히 가는 주교', q: [
+  { t: 'say', h: '룩은 십자로 달려요', f: '8/8/8/8/3R4/8/8/8', fr: 'd4', x: '룩은 성의 탑이에요. 가로나 세로로 원하는 만큼 움직입니다.\n다만 길에 다른 기물이 있으면 그 앞에서 멈춰야 해요. 뛰어넘을 수 없습니다.', tip: '장기를 아신다면 차(車)와 똑같이 움직여요.' },
+  { t: 'say', h: '잡을 때는 그 칸을 차지해요', f: '8/8/3p4/8/3R1P2/8/8/8', fr: 'd4', x: '길 끝에 상대 기물이 있으면 그 칸으로 들어가 잡습니다. 잡힌 기물은 판에서 사라져요.\n내 기물이 있는 칸에는 들어갈 수 없어요. 여기서는 위쪽의 검은 폰은 잡을 수 있지만, 오른쪽의 내 폰은 길을 막습니다.' },
+  { t: 'move', h: '룩으로 검은 기물을 잡으세요', f: '8/8/1n6/8/8/8/1R4P1/8', ok: ['b2b6'], w: '룩은 위로 곧장 올라가 나이트를 잡았어요. 중간 칸이 모두 비어 있어서 가능했습니다.' },
+  { t: 'say', h: '비숍은 대각선으로 가요', f: '8/8/8/8/3B4/8/8/8', fr: 'd4', x: '비숍은 대각선으로 원하는 만큼 움직여요. 비숍도 다른 기물을 뛰어넘지 못합니다.\n대각선으로만 가니까 밝은 칸에서 출발한 비숍은 끝날 때까지 밝은 칸에만 있어요.' },
+  { t: 'all', h: '비숍이 갈 수 있는 칸을 모두 누르세요', f: '8/8/8/8/5P2/8/3B4/2P5', fr: 'd2', hide: 1, w: '네 대각선을 하나씩 따라가면 됩니다. 오른쪽 위와 왼쪽 아래에는 내 폰이 있어서 그쪽은 그 앞에서 멈춰요.' },
+  { t: 'pick', h: '밝은 칸 비숍이 어두운 칸의 상대를 잡을 수 있을까요?', o: ['가까우면 잡을 수 있다', '한 번에 한 칸씩이면 된다', '절대 잡을 수 없다'], a: 2, w: '비숍은 평생 같은 색 칸만 다녀요. 그래서 밝은 칸 비숍과 어두운 칸 비숍, 두 마리가 함께 있으면 서로의 빈 곳을 채워 더 강해집니다.' } ] },
+{ n: '퀸과 킹', s: '가장 센 기물, 가장 소중한 기물', q: [
+  { t: 'say', h: '퀸은 룩과 비숍을 합친 기물', f: '8/8/8/8/3Q4/8/8/8', fr: 'd4', x: '퀸은 가로, 세로, 대각선 여덟 방향으로 원하는 만큼 갑니다. 판에서 가장 강해요.\n하지만 그만큼 아깝기도 해요. 너무 일찍 혼자 나가면 상대가 퀸을 쫓으면서 자기 기물을 꺼내 이득을 봅니다.' },
+  { t: 'move', h: '퀸으로 잡을 수 있는 기물을 잡으세요', f: '8/2r5/6n1/8/8/1b1Q4/8/8', ok: ['d3g6', 'd3b3'], w: '퀸은 대각선에 있는 나이트와 가로줄에 있는 비숍을 잡을 수 있어요. 왼쪽 위의 룩은 가로세로도 대각선도 아니어서 닿지 않습니다.' },
+  { t: 'say', h: '킹은 한 칸씩 어디로든', f: '8/8/8/8/3K4/8/8/8', fr: 'd4', x: '킹은 여덟 방향으로 한 칸만 움직여요. 느리지만 킹을 잃으면 게임이 끝나니 가장 소중합니다.\n킹은 상대가 공격하고 있는 칸으로는 절대 들어갈 수 없어요.' },
+  { t: 'all', h: '킹이 갈 수 있는 안전한 칸을 모두 누르세요', f: '8/8/8/8/8/3r4/8/4K3', fr: 'e1', hide: 1, lg: 1, w: '검은 룩이 킹의 왼쪽 세로줄 전체를 지키고 있어서 왼쪽 두 칸은 들어갈 수 없어요. 바로 위와 오른쪽 세 칸은 안전합니다.' },
+  { t: 'pick', h: '두 킹이 바로 옆 칸에 붙어 설 수 있을까요?', o: ['설 수 있다', '설 수 없다'], a: 1, w: '붙어 서면 서로에게 공격받는 칸이 되니 어느 쪽도 그렇게 갈 수 없어요. 두 킹 사이에는 늘 한 칸 이상이 있습니다.' } ] },
+{ n: '나이트', s: '혼자만 뛰어넘는 말', q: [
+  { t: 'say', h: '나이트는 ㄱ자로 뛰어요', f: '8/8/8/8/3N4/8/8/8', fr: 'd4', x: '나이트는 한 방향으로 두 칸, 거기서 옆으로 한 칸 간 자리에 내려앉아요. 한글의 ㄱ자 모양입니다.\n가운데에서는 여덟 곳으로 뛸 수 있어요.', tip: '장기의 마(馬)와 도착하는 자리가 같아요. 다만 체스 나이트는 길이 막혀도 갈 수 있습니다.' },
+  { t: 'all', h: '구석의 나이트가 갈 수 있는 칸을 모두 누르세요', f: '8/8/8/8/8/8/8/N7', fr: 'a1', hide: 1, w: '구석에서는 딱 두 곳뿐이에요. 가운데에서는 여덟 곳이었지요. 그래서 나이트는 판 가운데에 둘수록 힘이 셉니다.' },
+  { t: 'say', h: '울타리를 뛰어넘어요', f: '8/8/8/8/8/2PPP3/2PNP3/2PPP3', fr: 'd2', x: '나이트는 다른 기물을 뛰어넘을 수 있는 유일한 기물이에요. 이렇게 빙 둘러싸여도 괜찮습니다.\n지나간 길의 기물은 그대로 두고, 내려앉은 칸의 상대만 잡아요.' },
+  { t: 'move', h: '나이트로 검은 룩을 잡으세요', f: '8/8/8/3r4/2pp4/2N5/8/8', ok: ['c3d5'], w: '위로 두 칸, 오른쪽으로 한 칸 뛰어 룩을 잡았어요. 앞의 검은 폰들은 그냥 뛰어넘었습니다.' },
+  { t: 'pick', h: '밝은 칸에 있는 나이트가 한 번 뛰면?', o: ['반드시 어두운 칸에 내린다', '반드시 밝은 칸에 내린다', '그때그때 다르다'], a: 0, w: '나이트는 뛸 때마다 칸 색이 바뀌어요. “지금 나이트와 같은 색 칸은 바로 공격받지 않는다”는 뜻이라 피할 곳을 찾을 때 유용합니다.' } ] },
+{ n: '폰', s: '앞으로만 가는 작은 병사', q: [
+  { t: 'say', h: '폰은 앞으로 한 칸', f: '8/8/8/8/8/8/4P3/8', fr: 'e2', x: '폰은 앞으로 한 칸씩 가고, 뒤로는 못 가요. 처음 움직일 때만 두 칸을 갈 수도 있습니다.\n바로 앞에 기물이 있으면 내 것이든 상대 것이든 막혀서 못 갑니다.' },
+  { t: 'say', h: '잡을 때는 비스듬히', f: '8/8/8/3p1p2/4P3/8/8/8', fr: 'e4', x: '폰만의 특별한 점은 가는 방향과 잡는 방향이 다르다는 거예요.\n갈 때는 똑바로, 잡을 때는 비스듬히 앞 한 칸입니다. 여기서 흰 폰은 앞으로 갈 수도, 왼쪽이나 오른쪽 폰을 잡을 수도 있어요.' },
+  { t: 'all', h: '이 폰이 갈 수 있는 칸을 모두 누르세요', f: '8/8/8/3pn3/4P3/8/8/8', fr: 'e4', hide: 1, w: '바로 앞은 나이트가 막고 있어요. 폰은 정면의 기물을 잡지 못합니다. 비스듬히 있는 왼쪽 위의 폰만 잡을 수 있어요.' },
+  { t: 'move', h: '폰으로 더 값진 기물을 잡으세요', f: '8/8/8/8/2p1q3/3P4/8/8', ok: ['d3e4'], w: '폰으로 퀸을 잡았어요! 작은 폰도 비스듬한 앞 두 칸을 늘 지키고 있답니다.' },
+  { t: 'say', h: '끝까지 가면 변신해요', f: '8/4P3/8/8/8/8/8/8', fr: 'e7', x: '폰이 맨 끝 줄에 닿으면 퀸, 룩, 비숍, 나이트 중 하나로 바뀝니다. 이것을 승진(프로모션)이라고 해요.\n거의 언제나 가장 강한 퀸을 고릅니다. 퀸이 이미 있어도 또 만들 수 있어요.' },
+  { t: 'pick', h: '폰이 끝줄에 닿았을 때 될 수 없는 것은?', o: ['퀸', '나이트', '킹'], a: 2, w: '킹은 한 편에 하나뿐이라 새로 만들 수 없어요. 폰 그대로 남아 있을 수도 없습니다.' } ] },
+{ n: '기물의 값', s: '무엇과 바꿔야 이득일까', q: [
+  { t: 'say', h: '기물마다 점수가 있어요', x: '폰 1점, 나이트 3점, 비숍 3점, 룩 5점, 퀸 9점으로 셉니다. 킹은 값을 매길 수 없어요.\n점수로 이기는 게임은 아니지만, 바꿔도 좋을지 판단하는 저울이 됩니다. 3점을 주고 5점을 받으면 이득이에요.', f: '8/8/8/8/8/8/8/PNBRQK2' },
+  { t: 'pick', h: '내 나이트를 주고 상대 룩을 잡았어요. 어떤가요?', o: ['손해', '비슷하다', '이득'], a: 2, w: '3점을 주고 5점을 얻었으니 2점 이득이에요. 이런 교환은 대개 환영입니다.' },
+  { t: 'say', h: '지켜지고 있는지 먼저 보세요', f: '4k3/8/2p5/3p4/8/8/3R4/4K3', fr: 'd2', x: '룩은 위쪽의 폰을 잡을 수 있어요. 하지만 그 뒤에 비스듬히 선 다른 폰이 그 칸을 지키고 있어서 곧바로 룩을 되잡힙니다.\n1점을 얻고 5점을 잃는 셈이지요. 잡기 전에 늘 “저 칸을 누가 지키지?” 하고 물어보세요.' },
+  { t: 'move', h: '공짜로 잡을 수 있는 기물을 잡으세요', f: '4k3/1p6/n5b1/8/8/3Q4/8/4K3', ok: ['d3g6'], w: '오른쪽의 비숍은 아무도 지키지 않아 3점이 공짜예요. 왼쪽의 나이트는 뒤의 폰이 지키고 있어서, 잡으면 9점짜리 퀸을 되잡힙니다.' },
+  { t: 'pick', h: '잡기 전에 가장 먼저 살필 것은?', o: ['기물이 얼마나 예쁜지', '그 칸을 상대가 지키고 있는지', '내 기물이 몇 개 남았는지'], a: 1, w: '되잡히는지부터 보고, 되잡힌다면 점수를 비교하세요. 이 습관 하나로 실수가 크게 줄어듭니다.' } ] },
+{ n: '체크에서 벗어나기', s: '피하기, 막기, 잡기', q: [
+  { t: 'say', h: '체크는 “킹이 위험해요”', f: '4r1k1/8/8/8/8/8/8/4K3', mk: ['e1', 'e8'], x: '다음 수에 킹이 잡힐 상황을 체크라고 해요. 체크를 받으면 다른 일은 모두 제쳐 두고 반드시 벗어나야 합니다.\n방법은 세 가지예요. 킹이 피하거나, 사이를 막거나, 공격한 기물을 잡거나.' },
+  { t: 'all', h: '① 피하기 · 킹이 피할 칸을 모두 누르세요', f: '4r1k1/8/8/8/8/8/8/4K3', fr: 'e1', hide: 1, lg: 1, w: '룩이 킹과 같은 세로줄을 모두 지키니 바로 위는 안 돼요. 왼쪽 두 칸이나 오른쪽 두 칸으로 피하면 됩니다.' },
+  { t: 'move', h: '② 막기 · 룩으로 사이를 막으세요', f: '6k1/8/8/8/8/4R3/5PPP/3r2K1', ok: ['e3e1'], w: '검은 룩과 내 킹 사이에 룩을 넣어 길을 끊었어요. 킹 앞의 폰들 때문에 킹은 달아날 수 없던 자리입니다.' },
+  { t: 'move', h: '③ 잡기 · 체크한 기물을 잡으세요', f: '6k1/8/8/8/8/1B6/5PPP/3r2K1', ok: ['b3d1'], w: '비숍이 대각선으로 내려와 룩을 잡았어요. 공짜로 잡을 수 있다면 세 방법 중 가장 좋습니다.' },
+  { t: 'pick', h: '나이트에게 체크를 받았어요. 쓸 수 없는 방법은?', o: ['킹이 피하기', '사이를 막기', '나이트를 잡기'], a: 1, w: '나이트는 뛰어넘으니 사이를 막을 수 없어요. 피하거나 잡아야 합니다.' } ] },
+{ n: '체크메이트', s: '이기는 마지막 한 수', q: [
+  { t: 'say', h: '벗어날 수 없으면 체크메이트', f: '3R2k1/5ppp/8/8/8/8/5PPP/6K1', mk: ['d8', 'g8'], x: '체크인데 피할 수도, 막을 수도, 잡을 수도 없으면 체크메이트! 그 자리에서 게임이 끝납니다.\n이 모양은 검은 킹이 자기 폰 세 개에 갇혀서 생겼어요. “뒷줄 메이트”라고 부릅니다.', tip: '내 킹도 이렇게 갇힐 수 있어요. 한가할 때 맨 오른쪽 폰을 한 칸 올려 숨구멍을 만들어 두세요.' },
+  { t: 'move', h: '한 수로 체크메이트! (뒷줄)', f: '6k1/5ppp/8/8/8/8/5PPP/3R2K1', mate: 1, w: '룩이 맨 끝줄로 들어가 뒷줄 전체를 공격해요. 검은 킹의 앞길은 자기 폰이 막고 있습니다.' },
+  { t: 'move', h: '룩 두 개로 체크메이트!', f: '7k/R7/8/8/8/8/8/1R4K1', mate: 1, w: '한 룩이 끝에서 둘째 줄을 막고, 다른 룩이 맨 끝줄에서 체크해요. 두 룩이 한 줄씩 번갈아 밀어 올리는 이 방법을 “사다리 메이트”라고 합니다.' },
+  { t: 'move', h: '퀸과 킹이 힘을 합쳐 체크메이트!', f: '7k/8/6K1/8/8/8/8/1Q6', mate: 1, w: '내 킹이 검은 킹의 앞길을 지키고 퀸이 마무리했어요. 퀸 혼자서는 체크메이트를 만들 수 없습니다. 늘 도와줄 친구가 필요해요.' },
+  { t: 'move', h: '나이트로 체크메이트!', f: '6rk/6pp/8/6N1/8/8/8/6K1', mate: 1, w: '검은 킹이 자기 편에게 꽁꽁 둘러싸였어요. 나이트는 뛰어넘어 공격하니 막을 수도 없지요. “질식 메이트”라는 유명한 모양입니다.' },
+  { t: 'say', h: '스테일메이트는 무승부', f: '7k/5Q2/6K1/8/8/8/8/8 b', mk: ['h8'], x: '검은색 차례인데 체크는 아니면서 갈 수 있는 곳이 하나도 없어요. 이것은 승리가 아니라 무승부, 스테일메이트입니다.\n크게 이기고 있을 때 가장 아까운 실수예요. 마지막에는 “상대가 둘 곳이 남았나?”를 꼭 확인하세요.' },
+  { t: 'pick', h: '상대가 체크가 아닌데 둘 수 있는 수가 없어요. 결과는?', o: ['내가 이긴다', '무승부', '상대가 한 번 쉰다'], a: 1, w: '체스에는 쉬기가 없어요. 체크 없이 둘 곳이 없으면 스테일메이트, 무승부입니다.' } ] },
+{ n: '특별한 세 가지 규칙', s: '캐슬링, 앙파상, 승진', q: [
+  { t: 'say', h: '캐슬링: 킹을 성 안으로', f: '4k3/8/8/8/8/8/5PPP/4K2R w K -', fr: 'e1', x: '킹과 룩이 한 수에 함께 움직이는 유일한 규칙이에요. 킹이 룩 쪽으로 두 칸 가고, 룩은 킹을 넘어 바로 옆에 섭니다.\n둘 다 아직 한 번도 움직이지 않았고, 사이가 비어 있어야 해요. 체크를 받는 중이거나, 지나거나 도착하는 칸이 공격받고 있으면 할 수 없습니다.' },
+  { t: 'move', h: '킹을 두 칸 옮겨 캐슬링하세요', f: 'r3k3/8/8/8/8/8/5PPP/4K2R w K -', ok: ['e1g1'], w: '킹은 폰 뒤에 숨고 룩은 가운데로 나왔어요. 안전과 공격 준비를 한 수에 해냈습니다.' },
+  { t: 'say', h: '앙파상: 지나가는 폰 잡기', f: '4k3/8/8/3pP3/8/8/8/4K3 w - d6', mk: ['d6', 'd5'], x: '상대 폰이 처음에 두 칸을 뛰어 내 폰 바로 옆에 섰다면, 한 칸만 온 것처럼 비스듬히 잡을 수 있어요.\n바로 다음 수에만 할 수 있습니다. 프랑스어로 “지나가는 중에”라는 뜻이에요.' },
+  { t: 'move', h: '검은 폰이 방금 두 칸 왔어요. 앙파상으로 잡으세요', f: '4k3/8/8/3pP3/8/8/8/4K3 w - d6', ok: ['e5d6'], w: '내 폰은 빈칸으로 갔는데 그 뒤의 검은 폰이 사라졌지요? 도착한 칸이 아닌 곳의 기물을 잡는 것은 앙파상뿐입니다.' },
+  { t: 'move', h: '폰을 끝까지 보내 퀸으로 만드세요', f: '8/P6k/8/8/8/8/8/K7', ok: ['a7a8'], w: '1점짜리 폰이 9점짜리 퀸이 되었어요. 기물이 적게 남은 끝내기에서는 폰 하나가 승부를 가릅니다.' },
+  { t: 'pick', h: '캐슬링을 할 수 없는 때는?', o: ['폰이 먼저 움직였을 때', '킹이 체크를 받고 있을 때', '퀸이 잡혔을 때'], a: 1, w: '체크를 받는 중에는 캐슬링으로 도망칠 수 없어요. 폰이 움직였는지, 퀸이 있는지는 상관없습니다.' } ] },
+{ n: '포크와 핀', s: '한 수로 두 개를 노리기', q: [
+  { t: 'say', h: '포크: 한 번에 둘을 콕', f: 'q3k3/2N5/8/8/8/8/8/4K3', fr: 'c7', x: '기물 하나가 상대 둘을 동시에 공격하는 것을 포크라고 해요. 상대는 한 번에 하나만 구할 수 있습니다.\n나이트 포크가 특히 무서워요. 여기서는 킹과 퀸을 함께 노리니, 킹이 피하면 퀸을 잡습니다.' },
+  { t: 'move', h: '나이트로 킹과 퀸을 함께 공격하세요', f: 'q3k3/8/8/3N4/8/8/8/4K3', ok: ['d5c7'], w: '나이트가 킹과 퀸을 동시에 공격해요. 체크이니 킹이 먼저 피해야 하고, 다음 수에 퀸을 가져옵니다.' },
+  { t: 'move', h: '폰으로 룩 두 개를 함께 공격하세요', f: '4k3/8/2r1r3/8/3P4/8/8/3K4', ok: ['d4d5'], w: '폰은 양쪽 대각선 앞을 동시에 공격해요. 1점짜리 폰이 5점짜리 룩 둘을 괴롭히는 기분 좋은 포크입니다.' },
+  { t: 'say', h: '핀: 꼼짝 못 하게 묶기', f: '4k3/8/8/4n3/8/8/8/4R1K1', mk: ['e5', 'e8'], x: '검은 나이트 뒤에 킹이 있어요. 나이트가 비키면 킹이 룩에게 잡히니 움직일 수 없습니다. 핀에 걸린 거예요.\n묶인 기물은 달아나지 못하니, 폰 같은 기물로 한 번 더 공격하면 잡을 수 있습니다.' },
+  { t: 'move', h: '꿰뚫기 · 체크하면 뒤의 퀸이 드러나요', f: '8/8/8/8/3k3q/8/8/R5K1', ok: ['a1a4'], w: '룩이 옆에서 체크하면 킹은 비켜야 하고, 같은 줄 뒤에 있던 퀸이 드러나 잡힙니다. 핀과 반대로 값진 기물이 앞에 있는 이 수를 스큐어라고 해요.' },
+  { t: 'pick', h: '포크를 당하지 않으려면?', o: ['큰 기물들을 한데 모아 둔다', '상대 나이트가 다음에 뛸 자리를 살핀다', '나이트는 무시해도 된다'], a: 1, w: '상대가 둔 뒤에는 “저 나이트가 다음에 어디로 뛰지?”를 먼저 보세요. 포크 대부분을 미리 막을 수 있습니다.' } ] },
+{ n: '첫 열 수를 잘 두는 법', s: '가운데, 꺼내기, 캐슬링', q: [
+  { t: 'say', h: '오프닝의 세 가지 약속', f: 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1', x: '첫째, 폰으로 가운데 네 칸을 차지하세요. 둘째, 나이트와 비숍을 꺼내세요. 셋째, 빨리 캐슬링해서 킹을 숨기세요.\n흰색이 세 가지를 모두 해낸 모습입니다. 어떤 오프닝이든 바탕은 같아요.' },
+  { t: 'move', h: '첫 수로 가운데 폰을 두 칸 미세요', f: ST0, ok: ['e2e4', 'd2d4'], w: '가운데를 차지하면서 비숍과 퀸이 나갈 길도 열었어요. 킹 앞의 폰과 퀸 앞의 폰이 가장 많이 두는 첫 수입니다.' },
+  { t: 'move', h: '나이트를 가운데 쪽으로 꺼내세요', f: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -', ok: ['g1f3', 'b1c3'], w: '나이트는 가운데를 바라보는 안쪽 자리가 좋은 집이에요. 가장자리로 나가면 갈 곳이 반으로 줄어듭니다. 특히 오른쪽 나이트는 가운데의 검은 폰까지 공격하니 더 좋아요.' },
+  { t: 'move', h: '“학자의 메이트” · 네 수 만에 끝내는 마지막 수는?', f: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq -', mate: 1, w: '퀸이 폰을 잡고 들어가도 비숍이 뒤를 지켜 주니 킹이 퀸을 잡지 못해요. 이 폰은 처음에 킹 혼자만 지키는 약한 곳입니다. 당하지 않으려면 상대 퀸이 일찍 나왔을 때 내 퀸을 킹 바로 앞에 두어 이 폰을 함께 지키세요.' },
+  { t: 'pick', h: '초반에 피해야 할 것은?', o: ['같은 기물만 여러 번 움직이기', '비숍 꺼내기', '캐슬링하기'], a: 0, w: '한 기물이 돌아다니는 동안 상대는 여러 기물을 꺼내요. 초반에는 수마다 새 기물을 꺼낸다고 생각하세요.' } ] }
+],
+omok: [
+{ n: '다섯 개를 나란히', s: '이기는 규칙', q: [
+  { t: 'say', h: '먼저 다섯 개를 이으면 승리', b: '......... ......... ......... ......... ..xxxxx.. ...OO.... ....OO... ......... .........', x: '흑과 백이 번갈아 돌을 하나씩 놓아요. 가로, 세로, 대각선 어느 쪽이든 다섯 개를 먼저 나란히 이으면 이깁니다.\n돌은 칸 안이 아니라 선과 선이 만나는 점에 놓아요. 한번 놓은 돌은 움직이지 않습니다.', tip: '연습은 9줄 판으로 하고, 진짜 대국은 15줄 판에서 합니다.' },
+  { t: 'tap', g: 'win', h: '흑 차례예요. 한 수로 이기세요', b: '......... ......... ......... ......... .OXXXX*.. ...OO.... ....O.... ......... .........', w: '왼쪽은 백이 막고 있지만 오른쪽이 비어 있어 다섯이 되었어요.' },
+  { t: 'tap', g: 'win', h: '대각선으로 이기는 자리는?', b: '......... .O....... ..X...... ...X..... ....X.O.. ...O.X... ......*.. ..O...... .........', w: '대각선은 눈에 잘 안 띄어요. 수를 두기 전에 가로, 세로, 두 대각선 네 방향을 차례로 훑는 버릇을 들이세요.' },
+  { t: 'tap', g: 'win', h: '가운데가 비어 있을 수도 있어요', b: '......... ......... ......... ....O.... ..XX*XX.. ...O.O... ......... ......... .........', w: '두 개와 두 개 사이를 메우니 다섯! 끝만 보지 말고 사이의 빈칸도 살펴야 합니다.' },
+  { t: 'pick', h: '오목에서 먼저 두는 쪽은?', o: ['흑', '백'], a: 0, w: '흑이 먼저 두고 첫수는 보통 판 한가운데에 놓아요. 먼저 두는 쪽이 꽤 유리해서 삼삼 금지 같은 규칙으로 균형을 맞춥니다.' } ] },
+{ n: '막아야 할 때', s: '상대의 네 개를 놓치지 않기', q: [
+  { t: 'say', h: '네 개가 보이면 바로 막아요', b: '......... ......... ..X...... ...X..... .XOOOO+.. ....X.... ......... ......... .........', x: '상대가 네 개를 이었고 한쪽이 비어 있다면, 다음 수에 집니다. 표시된 자리를 지금 막아야 해요.\n이렇게 한쪽만 열린 4는 한 수로 막을 수 있습니다.' },
+  { t: 'tap', g: 'block', h: '흑으로 막으세요', b: '......... ....X.... ....O.... ....O.... ....O.... ..X.O.... ....*.... ...X..... .........', w: '세로 네 개의 위쪽은 이미 막혀 있으니 아래를 막으면 끝이에요.' },
+  { t: 'tap', g: 'block', h: '숨은 위협을 찾아 막으세요', b: '......... ......... ..O...... ...O..X.. ....*.... ..X..O... ...X..O.. ......... .........', w: '두 개씩 떨어져 있어도 사이를 채우면 다섯이에요. 다섯 칸 안에 상대 돌이 네 개 있으면 언제나 위험합니다.' },
+  { t: 'tap', g: 'win', h: '둘 다 네 개! 흑은 어디에 둘까요?', b: '......... ......... .XOOOO... ......... ......... ..*XXXXO. ......... ....O.... .........', w: '내가 먼저 이길 수 있다면 막을 필요가 없어요. 순서는 늘 ① 내가 이기는 수 ② 상대가 이기는 수 막기입니다.' },
+  { t: 'pick', h: '양쪽이 모두 열린 4를 상대가 만들었어요', o: ['한쪽을 막으면 된다', '막을 수 없다', '가운데에 두면 된다'], a: 1, w: '한쪽을 막으면 반대쪽에 두어 다섯이 됩니다. 그래서 4가 되기 전, 3일 때 막아야 해요. 다음 레슨에서 배웁니다.' } ] },
+{ n: '열린 3', s: '승부가 시작되는 모양', q: [
+  { t: 'say', h: '양쪽이 열린 세 개', b: '......... ......... ......... ......... ..+OOO+.. ......... ......... ......... .........', x: '세 개가 나란하고 양쪽이 모두 비어 있으면 열린 3이에요. 그냥 두면 다음 수에 양쪽 열린 4가 되어 막을 수 없습니다.\n그래서 열린 3을 보면 다른 급한 수가 없는 한 바로 막아야 해요.' },
+  { t: 'tap', g: 'block3', h: '백의 열린 3을 바로 옆에서 막으세요', b: '......... ......... ......... ...X..... ..*OOO*.. ....X.... ......... ......... .........', w: '왼쪽이든 오른쪽이든 바로 붙여 막으면 됩니다. 어느 쪽이 내 돌과 더 잘 이어지는지 보고 고르면 더 좋아요.' },
+  { t: 'tap', g: 'open4', h: '흑의 열린 3을 “막을 수 없는 4”로 만드세요', b: '......... ......... ...O..... ....*.... ....X.... ....X.... ....X.... ..O.*.O.. .........', w: '양쪽이 열린 4가 되었어요. 백이 어느 쪽을 막아도 반대쪽으로 다섯이 됩니다. 사실상 이긴 모양이에요.' },
+  { t: 'pick', h: '한쪽이 이미 막힌 3은?', b: '......... ......... ......... ......... .XOOO.... ......... ......... ......... .........', o: ['당장 막지 않아도 된다', '무조건 바로 막아야 한다', '이미 진 것이다'], a: 0, w: '한쪽이 막힌 3은 4가 되어도 한쪽만 막으면 되니 조금 여유가 있어요. 그 한 수를 내 공격에 쓸 수 있습니다.' } ] },
+{ n: '띈 3', s: '떨어져 있어도 3은 3', q: [
+  { t: 'say', h: '한 칸 떨어진 세 개', b: '......... ......... ......... ......... ..OO+O... ......... ......... ......... .........', x: '두 개와 한 개가 한 칸 떨어져 있어요. 사이를 메우면 곧바로 양쪽 열린 4가 되니, 이것도 열린 3과 똑같이 위험합니다.\n나란하지 않아서 놓치기 쉬워요. 고수들이 즐겨 쓰는 모양입니다.' },
+  { t: 'tap', g: 'block3', h: '띈 3을 막으세요', b: '......... ......... ......... ....X.... .*OO*O*.. .....X... ......... ......... .........', w: '세 자리 모두 막는 수가 되지만, 보통은 가운데 빈칸이 가장 든든해요. 상대 돌을 두 개와 한 개로 갈라놓기 때문입니다.' },
+  { t: 'tap', g: 'open4', h: '흑의 띈 3을 완성하세요', b: '......... ......... ..X...... ...X..... ....*.... .O...X... ...O.O... ......... .........', w: '대각선 사이를 메워 양쪽 열린 4가 되었어요. 백은 한쪽만 막을 수 있습니다.' },
+  { t: 'pick', h: '다음 중 바로 막아야 하는 것은?', o: ['열린 2', '한쪽 막힌 3', '띈 3 (양쪽 열림)'], a: 2, w: '띈 3은 열린 3의 한 종류예요. 열린 2나 한쪽 막힌 3은 아직 한 수의 여유가 있습니다.' } ] },
+{ n: '4·3 공격', s: '막을 수 없는 이중 공격', q: [
+  { t: 'say', h: '한 수로 4와 3을 함께', b: '......... ......... ......... .OXXXx... .....X... .....X... ......... ......... .........', x: '강조된 돌 하나가 가로로는 4, 세로로는 열린 3을 만들었어요.\n상대는 4부터 막아야 하니, 그사이 나는 열린 3을 열린 4로 키웁니다. 오목에서 이기는 가장 대표적인 방법이에요.' },
+  { t: 'tap', g: '43', h: '흑으로 4·3을 만드세요', b: '......... ......... ......... .....X... .....X... .OXXX*... ....O.O.. ..O...... .........', w: '가로 4와 세로 열린 3이 한꺼번에 생겼어요. 두 줄이 만나는 교차점을 찾는 것이 비결입니다.' },
+  { t: 'tap', g: '43', h: '대각선이 섞인 4·3을 찾으세요', b: '......... .O....... ..X...... ...X...O. ....X.... ...XX*... ....OO... ......... .........', w: '대각선으로 4, 가로로 열린 3! 대각선과 가로가 만나는 자리는 상대도 놓치기 쉽습니다.' },
+  { t: 'pick', h: '4·3을 당했을 때 상대가 먼저 막아야 하는 것은?', o: ['3', '4', '아무 데나'], a: 1, w: '4를 막지 않으면 다음 수에 바로 지니 4가 먼저예요. 그래서 3은 막을 틈이 없습니다.' },
+  { t: 'pick', h: '4·3이 생기지 않게 하려면?', o: ['상대의 두 줄이 만나는 자리를 미리 차지한다', '판 구석에 돌을 모은다', '상대 돌에서 멀리 둔다'], a: 0, w: '상대에게 좋은 자리는 나에게도 좋은 자리예요. 교차점을 먼저 차지하면 공격도 막고 내 모양도 생깁니다.' } ] },
+{ n: '삼삼 금지', s: '한 수로 열린 3 두 개는 안 돼요', q: [
+  { t: 'say', h: '삼삼이란?', b: '......... ......... ....X.... ....X.... ..XX+.... ......... ......... ......... .........', x: '표시된 자리에 흑이 두면 가로와 세로로 열린 3이 동시에 생겨요. 이것을 삼삼(3·3)이라고 합니다.\n너무 강해서 우리나라 오목에서는 보통 두지 못하게 해요. 이 게임도 기본은 삼삼 금지이고, 대국 전에 끌 수 있습니다.', tip: '정식 대회 규칙(렌주)에서는 흑에게만 삼삼·사사·여섯 개 이상(장목)이 금지됩니다.' },
+  { t: 'tap', g: '33', h: '흑이 둘 수 없는 삼삼 자리를 찾으세요', b: '......... ......... ......... ......O.. ..XX*.... ...X..... ..X.O.... ......... .........', w: '가로로 열린 3, 대각선으로도 열린 3이 한꺼번에 생기는 자리예요. 반대로 상대가 이 자리를 못 두게 되는 것을 이용해 수비하기도 합니다.' },
+  { t: 'pick', h: '4와 열린 3을 함께 만드는 4·3은?', o: ['금지다', '둘 수 있다'], a: 1, w: '금지는 열린 3이 두 개일 때예요. 4·3은 허용되기 때문에 오목의 핵심 공격이 됩니다.' },
+  { t: 'pick', h: '다섯 개를 완성하는 수가 삼삼 모양도 함께 만든다면?', o: ['금지라서 못 둔다', '다섯이 먼저라 이긴다'], a: 1, w: '다섯이 완성되면 그 순간 게임이 끝나므로 이깁니다.' } ] },
+{ n: '실전 작전', s: '공격하며 막고, 막으며 공격하기', q: [
+  { t: 'tap', g: 'center', h: '빈 판이에요. 흑의 첫수로 가장 좋은 자리는?', b: '......... ......... ......... ......... ....*.... ......... ......... ......... .........', w: '한가운데는 여덟 방향으로 모두 뻗을 수 있어요. 구석의 돌은 쓸 수 있는 방향이 세 개뿐입니다.' },
+  { t: 'say', h: '판단은 이 순서로', x: '내 차례가 오면 이 순서로 살피세요.\n① 내가 다섯을 만들 수 있나? ② 상대의 4를 막아야 하나? ③ 내가 열린 4나 4·3을 만들 수 있나? ④ 상대의 열린 3을 막아야 하나? ⑤ 내 열린 2, 3을 늘리자.', b: '......... ......... ..X...... ...XO.... ...OX.... ..O..O... ......... ......... .........', tip: '대부분의 패배는 ②나 ④를 못 보아서 생겨요.' },
+  { t: 'tap', g: 'open4', h: '서로 열린 3이 있어요. 흑 차례, 최선은?', b: '......... ......... .*XXX*... ......... ......... ...OOO... ......... ......... .........', w: '백의 3을 막는 대신 내 3을 열린 4로 만들면 이깁니다. 백은 아직 3이라 다섯까지 두 수가 더 필요하거든요.' },
+  { t: 'pick', h: '돌은 어떻게 놓는 것이 좋을까요?', o: ['멀리 흩어 놓는다', '대각선을 섞어 서로 이어지게 놓는다', '한 줄로만 길게 놓는다'], a: 1, w: '대각선으로 이어진 돌들은 여러 방향의 줄을 함께 만들어요. 한 줄만 늘리면 상대가 쉽게 막습니다.' },
+  { t: 'pick', h: '상대의 열린 3을 막을 때 더 좋은 자리는?', o: ['내 돌과도 이어지는 쪽', '무조건 왼쪽', '판의 가장자리 쪽'], a: 0, w: '막으면서 내 2나 3이 생기면 다음에는 상대가 막아야 해요. 이렇게 주도권을 가져옵니다.' } ] }
+],
+baduk: [
+{ n: '바둑판과 돌', s: '선이 만나는 점에 놓아요', q: [
+  { t: 'say', h: '더 넓은 집을 짓는 놀이', b: '....XO... ....XO... ...XXO... ...XOO... ...XO.... ...XOO... ...XXO... ....XO... ....XO...', x: '흑과 백이 번갈아 돌을 놓아 울타리를 쳐요. 마지막에 내 돌로 둘러싼 빈 땅, 곧 “집”이 더 넓은 쪽이 이깁니다.\n돌은 선이 만나는 점에 놓고, 한번 놓으면 움직이지 않아요. 흑이 먼저 둡니다.', tip: '정식 바둑판은 19줄이지만 처음에는 9줄 판이 가장 배우기 좋아요.' },
+  { t: 'tap', g: 'center', h: '판의 한가운데 점을 누르세요', b: '......... ......... ......... ......... ....*.... ......... ......... ......... .........', w: '한가운데 점을 천원(天元)이라고 불러요. 하늘의 으뜸이라는 뜻입니다.' },
+  { t: 'say', h: '귀, 변, 중앙', b: '++....... ++....... ......... ......... ......... ......... ......... ......... .........', x: '판의 네 구석을 귀, 가장자리를 변, 가운데를 중앙이라고 해요.\n귀에서는 벽이 두 면을 막아 주니 적은 돌로 집을 지을 수 있습니다. 표시된 네 집은 돌 네 개면 둘러쌀 수 있지만, 중앙에서는 여덟 개가 필요해요.' },
+  { t: 'pick', h: '집을 짓기 가장 쉬운 곳은?', o: ['중앙', '변', '귀'], a: 2, w: '그래서 바둑에서는 보통 귀를 먼저, 다음에 변, 마지막에 중앙으로 나아갑니다.' },
+  { t: 'pick', h: '놓은 돌은 어떻게 되나요?', o: ['한 칸씩 옮길 수 있다', '움직이지 않고, 잡히면 들어낸다', '언제든 다시 집을 수 있다'], a: 1, w: '돌은 제자리에 있다가 상대에게 둘러싸여 잡히면 판에서 들어냅니다. 다음 레슨에서 돌의 숨구멍을 배워요.' } ] },
+{ n: '활로', s: '돌이 숨 쉬는 길', q: [
+  { t: 'say', h: '돌 하나의 활로는 넷', b: '....... ....... ...+... ..+x+.. ...+... ....... .......', x: '돌에서 선을 따라 바로 옆에 있는 빈 점을 활로라고 해요. 돌이 숨 쉬는 구멍입니다.\n가운데 돌의 활로는 네 개예요. 대각선은 선으로 이어지지 않으니 활로가 아닙니다.' },
+  { t: 'all', g: 'libs', h: '변에 있는 흑돌의 활로를 모두 누르세요', b: '..*X*.. ...*... ....... ....... ....... ....... .......', w: '변에서는 한쪽이 벽이라 활로가 세 개예요. 판 바깥으로는 숨을 쉴 수 없습니다.' },
+  { t: 'all', g: 'libs', h: '귀에 있는 흑돌의 활로를 모두 누르세요', b: 'X*..... *...... ....... ....... ....... ....... .......', w: '귀에서는 활로가 두 개뿐이에요. 가운데 넷, 변 셋, 귀 둘. 가장자리로 갈수록 숨이 짧습니다.' },
+  { t: 'say', h: '이어진 돌은 숨을 나눠 써요', b: '....... ....... ..++... .+xx+.. ..++... ....... .......', x: '선을 따라 붙은 같은 색 돌들은 한 몸이 됩니다. 활로도 함께 쓰고, 살 때도 잡힐 때도 함께예요.\n두 개가 이어지니 활로가 여섯 개로 늘었습니다.' },
+  { t: 'all', g: 'libs', h: '백돌이 다가왔어요. 흑의 남은 활로를 모두 누르세요', b: '....... ...O... ..*XO.. ..*XO.. ...*... ....... .......', w: '상대 돌이 놓인 자리는 더는 활로가 아니에요. 흑 두 점에 남은 활로는 세 개입니다.' },
+  { t: 'pick', h: '대각선으로 놓인 두 돌은 한 몸일까요?', b: '....... ....... ..X.... ...X... ....... ....... .......', o: ['한 몸이다', '아직 이어지지 않았다'], a: 1, w: '선으로 붙어야 한 몸이에요. 다만 대각선은 둘 중 한 곳을 두면 이어지니 쉽게 끊기지는 않습니다.' } ] },
+{ n: '돌 따내기', s: '활로를 모두 막으면 잡혀요', q: [
+  { t: 'say', h: '마지막 숨을 막으면 따냅니다', b: '....... ....... ...X... ..XO+.. ...X... ....... .......', x: '백돌의 활로 넷 가운데 셋이 막혔어요. 흑이 표시된 자리까지 막으면 백돌은 숨이 없어 판에서 들어냅니다.\n잡은 돌은 포로(사석)라고 하고, 마지막에 계산할 때 쓰여요.' },
+  { t: 'tap', g: 'cap', h: '흑으로 백돌을 따내세요', b: '....... ....... ...X... ..XO*.. ...X... ....... .......', w: '백돌이 사라지고 그 자리는 다시 빈 점이 되었어요.' },
+  { t: 'tap', g: 'cap', h: '백돌 두 개를 한 번에 따내세요', b: '....... ..XX... .XOOX.. ..X*... ....... ....... .......', w: '한 몸이 된 돌은 한꺼번에 잡혀요. 이어진 돌 전체의 활로를 세어야 합니다.' },
+  { t: 'tap', g: 'cap', h: '변의 백돌을 따내세요', b: '..XO*.. ...X... ....... ....... ....... ....... .......', w: '변의 돌은 처음부터 활로가 세 개뿐이라 더 적은 돌로 잡을 수 있어요.' },
+  { t: 'tap', g: 'cap', h: '귀퉁이의 백 세 점을 따내세요', b: 'OOX.... O*X.... X...... ....... ....... ....... .......', w: '백 세 점의 마지막 활로였어요. 귀의 돌은 숨이 짧아 잡기 쉽습니다.' },
+  { t: 'pick', h: '돌을 따낼 때 필요한 것은?', o: ['대각선까지 모두 둘러싸기', '선으로 이어진 활로를 모두 막기', '돌 위에 내 돌 올리기'], a: 1, w: '대각선은 막지 않아도 돼요. 활로만 모두 막으면 됩니다.' } ] },
+{ n: '단수와 달아나기', s: '숨이 하나 남았을 때', q: [
+  { t: 'say', h: '“단수!” 한 수면 잡혀요', b: '....... ....... ...O... ..OxO.. ...+... ....... .......', x: '활로가 하나만 남은 상태를 단수라고 해요. 체스의 체크와 비슷하지만, 바둑에서는 꼭 피해야 하는 것은 아닙니다.\n이 게임에서는 단수에 몰린 돌이 걱정스러운 얼굴을 해요.' },
+  { t: 'tap', g: 'save', h: '단수에 몰린 흑돌을 늘려서 살리세요', b: '....... ....... ...O... ..OxO.. ...*... ....... .......', w: '한 칸 늘려서 활로가 하나에서 세 개로 늘었어요. 달아날 때는 늘린 뒤 활로가 몇 개인지 꼭 세어 보세요.' },
+  { t: 'tap', g: 'atari', h: '백돌을 단수로 모세요', b: '....... ....... ...X... ..XO*.. ...*... ....... .......', w: '활로가 둘이던 백돌이 하나만 남았어요. 다음 수에 따낼 수 있으니 백은 대답해야 합니다.' },
+  { t: 'tap', g: 'cap', h: '달아나는 대신, 몰고 있는 백돌을 따내세요', b: '....... ....... ...O... ..Ox... ..XO*.. ...X... .......', w: '나를 몰던 돌을 따내면 내 활로도 저절로 생겨요. 단수에 몰리면 ① 상대를 따낼 수 있나 ② 늘릴 수 있나, 이 순서로 보세요.' },
+  { t: 'pick', h: '늘려도 활로가 하나뿐이라면?', o: ['그래도 계속 늘린다', '버리고 다른 큰 곳을 둔다', '같은 자리에 한 번 더 둔다'], a: 1, w: '늘릴수록 더 많이 잡혀요. “작은 것을 버리고 큰 것을 얻는다”는 사소취대(捨小就大)가 바둑의 유명한 가르침입니다.' } ] },
+{ n: '둘 수 없는 곳', s: '착수금지와 그 예외', q: [
+  { t: 'say', h: '숨 없는 자리에는 못 둬요', b: '....... ....... ...O... ..O+O.. ...O... ....... .......', x: '흑이 표시된 자리에 두면 놓자마자 활로가 하나도 없어요. 이런 곳은 둘 수 없는 착수금지 자리입니다.\n백은 둘 수 있어요. 둘레가 모두 자기 돌이라 한 몸이 되니까요.' },
+  { t: 'tap', g: 'illegal', h: '흑이 둘 수 없는 자리를 찾으세요', b: '*O..... O...... ....... ....... ..X.... ...X... .......', w: '귀의 그 점은 두 이웃이 모두 백이라 숨 쉴 곳이 없어요.' },
+  { t: 'say', h: '예외: 따낼 수 있으면 둬도 돼요', b: '+OX.... OX..... X...... ....... ....... ....... .......', x: '여기도 이웃이 모두 백이지만, 흑이 두는 순간 백돌들의 마지막 활로가 막혀요.\n상대를 먼저 들어내므로 내 돌에 숨이 생깁니다. 그래서 둘 수 있어요.' },
+  { t: 'tap', g: 'cap', h: '그 자리에 두어 백돌을 따내세요', b: '*OX.... OX..... X...... ....... ....... ....... .......', w: '백 두 점을 한꺼번에 따냈어요. 둘 수 없어 보이는 자리도 상대의 활로를 세어 보면 길이 보입니다.' },
+  { t: 'pick', h: '활로가 없는 자리인데도 둘 수 있는 때는?', o: ['상대 돌을 따낼 수 있을 때', '내가 지고 있을 때', '첫수일 때'], a: 0, w: '상대를 들어내면 그 자리가 내 활로가 되기 때문이에요.' } ] },
+{ n: '패', s: '끝없이 되풀이되지 않도록', q: [
+  { t: 'tap', g: 'cap', h: '먼저 흑으로 백돌 하나를 따내세요', b: '....... ..XO... .XO*O.. ..XO... ....... ....... .......', w: '따냈어요. 그런데 이제 백도 같은 방법으로 방금 둔 흑돌을 되따낼 수 있는 모양이 되었습니다.' },
+  { t: 'say', h: '바로 되따낼 수는 없어요', b: '....... ..XO... .X+xO.. ..XO... ....... ....... .......', x: '서로 계속 따내면 영원히 끝나지 않지요? 그래서 바로 되따내지 못하게 하는 규칙이 패(覇)예요.\n백은 다른 곳에 한 수를 둔 다음에야 표시된 자리를 되따낼 수 있습니다.' },
+  { t: 'pick', h: '패를 되따내려면 어떻게 해야 하나요?', o: ['그냥 바로 따낸다', '다른 곳에 한 번 두고 나서 따낸다', '그 자리는 영영 못 둔다'], a: 1, w: '이때 상대가 꼭 대답해야 하는 곳에 두면, 상대가 대답하는 사이 패를 되따낼 수 있어요. 그런 수를 팻감이라고 합니다.' },
+  { t: 'pick', h: '상대가 팻감을 썼는데 패가 훨씬 중요하다면?', o: ['팻감을 무시하고 패를 잇는다', '무조건 팻감에 대답한다'], a: 0, w: '흑이 빈 점을 이어 버리면 패가 끝나요. 팻감에서 잃는 것과 패에서 얻는 것을 비교해 고르면 됩니다.' } ] },
+{ n: '잇기와 끊기', s: '뭉치면 강하고 흩어지면 약해요', q: [
+  { t: 'say', h: '끊기면 약해져요', b: '....... ....... ...O... ..X+X.. ...O... ....... .......', x: '흑 두 점이 한 칸을 사이에 두고 있고, 위아래에 백이 있어요. 표시된 곳에 백이 두면 흑은 둘로 갈라집니다.\n갈라진 돌은 따로따로 살아야 하니 훨씬 힘들어져요.' },
+  { t: 'tap', g: 'join', h: '흑 두 점을 이으세요', b: '....... ....... ...O... ..X*X.. ...O... ....... .......', w: '세 점이 한 몸이 되면서 백 두 점을 갈라놓기까지 했어요.' },
+  { t: 'tap', g: 'cut', h: '이번에는 백돌을 끊으세요', b: '....... ....... ...X... ..O*O.. ...X... ....... .......', w: '백이 이을 자리를 흑이 먼저 차지했어요. 내가 잇고 싶은 자리는 상대가 끊고 싶은 자리이기도 합니다.' },
+  { t: 'say', h: '호구: 범의 입', b: '....... ....... ...X... ..X+X.. ....... ....... .......', x: '돌 세 개가 한 점을 감싸면 호구(虎口)예요. 범의 입이라는 뜻입니다.\n백이 표시된 곳에 들어오면 활로가 하나뿐이라 바로 따낼 수 있어요. 직접 잇지 않고도 이어진 셈이니 효율이 좋습니다.' },
+  { t: 'pick', h: '상대의 호구 안에 돌을 넣으면?', o: ['안전하다', '바로 단수가 되어 잡힌다', '상대 돌이 끊어진다'], a: 1, w: '세 방향이 막혀 활로가 하나뿐이에요. 특별한 까닭이 없다면 범의 입에는 들어가지 마세요.' } ] },
+{ n: '두 눈이면 산다', s: '삶과 죽음의 비밀', q: [
+  { t: 'say', h: '눈이 두 개면 절대 안 잡혀요', b: '+X+XO.. XXXXO.. OOOOO.. ....... ....... ....... .......', x: '내 돌로 둘러싼 빈 점을 눈이라고 해요. 흑에게는 표시된 눈이 두 개 있습니다.\n백은 두 곳을 한꺼번에 막을 수 없고, 하나씩 들어가면 착수금지예요. 그래서 눈이 두 개인 돌은 영원히 살아 있습니다.' },
+  { t: 'say', h: '눈이 하나면 잡혀요', b: '+XO.... XXO.... OOO.... ....... ....... ....... .......', x: '흑의 활로는 표시된 눈 하나뿐이에요. 백이 그 자리에 두면 흑 전체가 숨이 막혀 잡힙니다.\n바깥이 모두 막히면 눈 하나로는 살 수 없어요.' },
+  { t: 'tap', g: 'life', h: '흑을 살리세요. 두 눈을 만드는 자리는?', b: '.*.XO.. XXXXO.. OOOOO.. ....... ....... ....... .......', w: '가운데에 두니 양쪽에 눈이 하나씩 생겼어요. 나란한 세 칸에서는 한가운데가 급소입니다.' },
+  { t: 'tap', g: 'kill', h: '이번에는 흑으로 백을 잡으러 갑니다. 급소는?', b: '.*.OX.. OOOOX.. XXXXX.. ....... ....... ....... .......', w: '같은 가운데예요. 백이 두면 살고 흑이 두면 죽습니다. “상대의 급소가 나의 급소”라는 격언 그대로예요.' },
+  { t: 'pick', h: '똑같이 나란한 세 칸이 비어 있는데, 내가 살 차례라면?', o: ['끝에 둔다', '가운데에 둔다', '바깥에 둔다'], a: 1, w: '끝에 두면 남은 두 칸이 한 눈이 되기 쉬워요. 가운데에 두어야 눈이 둘로 나뉩니다.' } ] },
+{ n: '축', s: '끝까지 몰아서 잡기', q: [
+  { t: 'say', h: '계단처럼 몰아가요', b: '......... .XXX..... XOOXX.... .XOOXX... ..XOOX... ...XO.... ......... ......... .........', x: '단수를 치면 달아나고, 달아나면 또 단수. 이렇게 계단 모양으로 몰아 판 끝에서 잡는 것을 축이라고 해요.\n양쪽에서 번갈아 막아 활로가 늘 두 개를 넘지 못하게 하는 것이 비결입니다.' },
+  { t: 'tap', g: 'ladder', h: '백을 축으로 몰려면 어느 쪽에서 단수를 칠까요?', b: '......... ......... ...X..... ..XO*.... ..X...... ......... ......... ......... .........', w: '흑돌이 있는 쪽으로 달아나게 몰아야 해요. 그러면 달아나도 활로가 둘뿐이라 다시 단수가 됩니다. 아래쪽에서 막으면 백은 넓은 오른쪽으로 달아나요.' },
+  { t: 'pick', h: '축으로 몰기 전에 확인할 것은?', o: ['달아나는 길 앞에 상대 돌이 있는지', '내 돌이 몇 개인지', '판의 색깔'], a: 0, w: '길목에 상대 돌이 있으면 달아나던 돌이 그 돌과 이어져 살아 버려요. 그런 돌을 축머리라고 합니다.' },
+  { t: 'pick', h: '축에 걸린 것을 알았다면?', o: ['끝까지 달아나 본다', '일찍 포기하고 다른 곳을 둔다'], a: 1, w: '끝까지 달아나면 잡히는 돌만 늘어나요. “축도 모르고 바둑 두지 마라”는 말이 있을 만큼 중요한 기본기입니다.' } ] },
+{ n: '집 세기', s: '누가 이겼을까', q: [
+  { t: 'say', h: '더 둘 곳이 없으면 끝나요', b: '..XO... ..XO... ..XO... ..XXO.. ...XO.. ...XO.. ...XO..', x: '둘 다 이득이 되는 곳이 없다고 생각하면 차례로 “통과”를 합니다. 두 사람이 연달아 통과하면 끝이에요.\n그다음 살 수 없는 돌을 들어내고 집을 셉니다.' },
+  { t: 'pick', h: '귀에 있는 흑의 집은 몇 집인가요?', b: '...XO.. ...XO.. XXXXO.. OOOOO.. ....... ....... .......', cnt: 1, o: ['4집', '6집', '9집'], a: 1, w: '둘러싼 빈 점만 셉니다. 가로 3, 세로 2라서 6집이에요. 돌이 놓인 점은 집에 넣지 않습니다.' },
+  { t: 'say', h: '두 가지 세는 법', x: '우리나라와 일본은 “빈 집”에서 상대에게 잡힌 돌을 빼서 셉니다. 중국은 “빈 집 + 판 위에 살아 있는 내 돌”을 세고요.\n방식은 달라도 승패는 거의 같습니다. 이 게임은 눈으로 확인하기 쉬운 “집 + 돌” 방식으로 세어 드려요.', b: '..XO... ..XO... ..XO... ..XXO.. ...XO.. ...XO.. ...XO..' },
+  { t: 'pick', h: '백에게 덤 6집 반을 주는 까닭은?', o: ['백돌이 더 비싸서', '흑이 먼저 두어 유리하기 때문에', '백이 늘 지기 때문에'], a: 1, w: '먼저 두는 이득을 갚는 거예요. 반 집은 실제로 없지만, 덕분에 비기는 일이 없습니다.' },
+  { t: 'pick', h: '이미 완성된 내 집 안에 돌을 더 놓으면? (우리나라 방식)', o: ['집이 늘어난다', '집이 한 집 줄어든다', '아무 일도 없다'], a: 1, w: '빈 점 하나를 스스로 메웠으니 한 집 손해예요. 상대가 들어와 살 수 없다면 그냥 두세요.' } ] },
+{ n: '9줄 바둑 작전', s: '첫수부터 마무리까지', q: [
+  { t: 'say', h: '크게 벌리고, 이어 가며', b: '......... ......... ..X...O.. ......... ....X.... ......... ..O...O.. ......... .........', x: '처음부터 상대에게 딱 붙지 말고 넓게 자리를 잡으세요. 9줄 판에서는 한가운데나 귀 쪽 셋째 줄이 좋은 출발점이에요.\n맨 가장자리 첫째 줄은 집이 거의 나지 않으니 초반에는 피합니다.' },
+  { t: 'tap', g: 'hand', h: '흑의 첫수로 좋은 곳을 누르세요', b: '......... ......... ..*****.. ..*****.. ..*****.. ..*****.. ..*****.. ......... .........', w: '셋째 줄이나 한가운데는 땅과 중앙 발전을 함께 볼 수 있는 좋은 자리예요. 이 가운데 어디에 두어도 훌륭한 첫수입니다.' },
+  { t: 'pick', h: '초반에 첫째 줄에 두면 좋지 않은 까닭은?', o: ['금지된 자리라서', '집이 거의 생기지 않아서', '돌이 떨어질까 봐'], a: 1, w: '첫째 줄 아래에는 아무 땅도 없어요. 첫째 줄은 마지막에 경계를 마무리하는 끝내기에서 씁니다.' },
+  { t: 'tap', g: 'cap', h: '둘 곳이 많아 보여도, 가장 급한 수는?', b: '......... ......... ..O.X.O.. ...XOX... ..XOOX... ...X*.... .....O... ......... .........', w: '백 세 점이 단수에 몰려 있었어요. 바로 따내지 않으면 백이 그 자리로 이어 달아납니다. 큰 자리보다 급한 자리가 먼저예요.' },
+  { t: 'pick', h: '내 차례에 가장 먼저 살필 것은?', o: ['단수에 몰린 돌이 있는지', '판이 예쁜지', '상대의 표정'], a: 0, w: '① 내 돌이 단수인가 ② 상대를 따낼 수 있나 ③ 끊기거나 이을 곳이 있나 ④ 그다음 큰 자리. 이 순서면 큰 실수가 없어요. 이제 곰이와 한 판 두어 보세요!' } ] }
+] };
+
+const GLOSS = {
+chess: [['체크', '킹이 다음 수에 잡힐 상황. 반드시 벗어나야 해요.'], ['체크메이트', '체크에서 벗어날 방법이 없는 상태. 그 자리에서 승부가 납니다.'], ['스테일메이트', '체크는 아닌데 둘 수 있는 수가 없는 상태. 무승부예요.'], ['캐슬링', '킹이 룩 쪽으로 두 칸 가고 룩이 킹을 넘어 옆에 서는 수.'], ['앙파상', '두 칸 뛰어 옆에 선 상대 폰을 바로 다음 수에 비스듬히 잡는 수.'], ['승진', '폰이 끝줄에 닿아 퀸, 룩, 비숍, 나이트로 바뀌는 것.'], ['포크', '기물 하나가 둘 이상을 동시에 공격하는 것.'], ['핀', '뒤에 더 소중한 기물이 있어 움직이지 못하는 상태.'], ['무승부', '스테일메이트 말고도 같은 모양이 세 번 나오거나, 50수 동안 잡기와 폰 이동이 없거나, 기물이 모자라면 비깁니다.']],
+omok: [['열린 3', '양쪽이 비어 다음에 막을 수 없는 4가 될 수 있는 세 개.'], ['띈 3', '한 칸 떨어진 세 개. 열린 3과 똑같이 위험해요.'], ['열린 4', '양쪽이 모두 빈 네 개. 막을 수 없습니다.'], ['막힌 4', '한쪽만 빈 네 개. 그 한 곳을 바로 막아야 해요.'], ['4·3', '한 수로 4와 열린 3을 함께 만드는 대표적인 이기는 수.'], ['삼삼', '한 수로 열린 3을 두 개 만드는 것. 보통 금지합니다.'], ['장목', '여섯 개 이상 이어진 것. 이 게임에서는 이긴 것으로 봅니다.'], ['렌주', '흑에게 삼삼·사사·장목을 금지하는 정식 대회 규칙.']],
+baduk: [['활로', '돌에 선으로 붙어 있는 빈 점. 돌의 숨구멍이에요.'], ['단수', '활로가 하나만 남아 다음 수에 잡힐 상태.'], ['착수금지', '놓자마자 활로가 없어 둘 수 없는 자리. 따낼 수 있으면 예외예요.'], ['패', '서로 한 점씩 되풀이해 따낼 수 있는 모양. 바로 되따낼 수 없습니다.'], ['팻감', '패를 되따내기 전에 상대가 꼭 대답하게 만드는 수.'], ['호구', '세 돌이 한 점을 감싼 모양. 들어온 돌은 바로 잡혀요.'], ['눈', '내 돌로 둘러싼 빈 점. 두 개면 완전히 살아 있습니다.'], ['축', '계단 모양으로 계속 단수를 치며 몰아 잡는 것.'], ['덤', '나중에 두는 백에게 주는 점수. 여기서는 6집 반이에요.'], ['계가', '게임이 끝난 뒤 집을 세는 일.']]
+};
+/* ===== 그림 ===== */
+const OUT = '#57504a';
+/* 곰: 줄무늬 옷에 빨간 하트. m = up(만세) idle sad think */
+function bear(m = 'idle', cls = '') {
+  const f = '#cfb596', f2 = '#c0a483', st = `stroke="${OUT}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+  const id = 'b' + Math.random().toString(36).slice(2, 8);
+  const arm = '<path d="M68 142C28 128 6 88 6 46q1-18 18-17 16 1 16 19 2 30 32 58z"/><circle cx="23" cy="47" r="10" fill="#e9a9a0" stroke="none"/>', up = arm + `<g transform="matrix(-1 0 0 1 200 0)">${arm}</g>`;
+  const dn = `<path d="M66 130c-22 6-34 26-35 46 0 13 20 15 23 2 2-12 8-18 18-22z"/><path d="M134 130c22 6 34 26 35 46 0 13-20 15-23 2-2-12-8-18-18-22z"/>`;
+  const th = `<path d="M66 130c-22 6-34 26-35 46 0 13 20 15 23 2 2-12 8-18 18-22z"/>`;
+  const mouth = { up: 'M68 98q0 13 17 12 13-1 15-9 2 8 15 9 17 1 17-12', idle: 'M70 99q2 11 16 10 12-1 14-8 2 7 14 8 14 1 16-10', sad: 'M80 114q20-16 40 0', think: 'M86 110q14 4 26-4' }[m];
+  const brow = { up: 'M70 51q9-8 18-5M112 46q9-3 18 5', idle: 'M71 52q8-7 17-5M112 47q9-2 17 5', sad: 'M69 55q7-8 18-9M131 55q-7-8-18-9', think: 'M70 50q9-4 18 0M112 42q10-5 18 3' }[m];
+  return `<svg class="${cls}" viewBox="0 0 200 270" role="img" aria-label="하트 옷을 입은 곰"><defs><clipPath id="${id}"><rect x="58" y="120" width="84" height="88" rx="20"/></clipPath></defs>
+<g fill="${f}" ${st}>${m == 'up' ? up : m == 'think' ? th : dn}
+<path d="M64 200h34v42H64zM102 200h34v42h-34z"/><path d="M62 196h37v24H62zM101 196h37v24h-37z" fill="#a9d2ef"/><path d="M62 212h37M101 212h37" stroke="#fff" stroke-width="4"/>
+<rect x="58" y="236" width="40" height="27" rx="12" fill="${f2}"/><rect x="102" y="236" width="40" height="27" rx="12" fill="${f2}"/></g>
+<rect x="58" y="120" width="84" height="88" rx="20" fill="#fff"/><g clip-path="url(#${id})" fill="#8fc0e8">${[126, 141, 156, 171, 186, 201].map(y => `<rect x="56" y="${y}" width="90" height="7"/>`).join('')}</g><rect x="58" y="120" width="84" height="88" rx="20" fill="none" ${st}/>
+<path d="M100 180c-22-15-24-26-18-33 6-6 14-4 18 4 4-8 12-10 18-4 6 7 4 18-18 33z" fill="#e5283e" stroke="#7d1526" stroke-width="4" stroke-linejoin="round"/><path d="M88 150l3 13M96 156l2 14M107 152l-2 17M114 150l-3 11" stroke="#ff8b93" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="${f}" ${st}><circle cx="62" cy="31" r="17"/><circle cx="138" cy="31" r="17"/><circle cx="62" cy="32" r="8" fill="${f2}" stroke="none"/><circle cx="138" cy="32" r="8" fill="${f2}" stroke="none"/><path d="M100 18c36 0 54 24 54 54s-20 56-54 56-54-26-54-56 18-54 54-54z"/></g>
+<path d="${brow}" fill="none" stroke="#6b4630" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="66" r="6.5" fill="#231a16"/><circle cx="120" cy="66" r="6.5" fill="#231a16"/><circle cx="82" cy="64" r="2" fill="#fff"/><circle cx="122" cy="64" r="2" fill="#fff"/>
+<path d="M90 79h20q3 0 1 3l-9 11q-2 2-4 0l-9-11q-2-3 1-3z" fill="#5b3524"/><path d="M100 92v9" stroke="#5b3524" stroke-width="3.5"/>${m == 'up' ? '<path d="M93 109q7 9 14 0z" fill="#d9434f"/>' : ''}<path d="${mouth}" fill="none" stroke="#5b3524" stroke-width="4" stroke-linecap="round"/>
+<g fill="#6b4630"><circle cx="62" cy="82" r="2"/><circle cx="68" cy="88" r="2"/><circle cx="61" cy="91" r="2"/><circle cx="138" cy="82" r="2"/><circle cx="132" cy="88" r="2"/><circle cx="139" cy="91" r="2"/></g>
+${m == 'think' ? `<path d="M136 176c20-4 26-26 14-48-3-10-19-8-19 4 0 10-2 18-10 24" fill="${f}" ${st}/>` : ''}${m == 'sad' ? '<path d="M128 76q7 9 0 13-7-4 0-13z" fill="#6fb8ee"/>' : ''}</svg>`;
+}
+const eyes = (y, c, x = 22.5, g = 3.6) => `<g fill="${c}"><circle cx="${x - g}" cy="${y}" r="1.5"/><circle cx="${x + g}" cy="${y}" r="1.5"/></g><path d="M${x - 1.6} ${y + 2.6}q1.6 1.6 3.2 0" fill="none" stroke="${c}" stroke-width="1" stroke-linecap="round"/><g fill="#f58f8f" opacity=".75"><circle cx="${x - g - 2.6}" cy="${y + 2.6}" r="1.5"/><circle cx="${x + g + 2.6}" cy="${y + 2.6}" r="1.5"/></g>`;
+const PC = {
+  1: c => `<path d="M14 35q5-6 4-13h9q-1 7 4 13z"/><circle cx="22.5" cy="16" r="9"/>${eyes(16, c)}`,
+  2: c => `<path d="M13 35q0-8 7-14-5 3-9 2-3-3 0-7 5-4 6-9l5 3q12 2 11 25z"/><path d="M25 12q6 6 5 17" fill="none" stroke="#f0a24a" stroke-width="2.6"/><circle cx="18.5" cy="15" r="1.7" fill="${c}" stroke="none"/><circle cx="17" cy="19" r="1.6" fill="#f58f8f" stroke="none"/><path d="M12.5 19.5q1.5 1 3 0" fill="none" stroke="${c}" stroke-width="1"/>`,
+  3: c => `<path d="M15 35q5-4 4-10h7q-1 6 4 10z"/><path d="M22.5 7q11 9 9 16-2 5-9 5t-9-5q-2-7 9-16z"/><circle cx="22.5" cy="6" r="2.4"/><path d="M26.5 11l-3 5" stroke="#f0a24a" stroke-width="2"/>${eyes(20.5, c)}`,
+  4: c => `<path d="M13 35l1.5-19h16L32 35z"/><path d="M11.5 18V8h5.5v4h3V8h5v4h3V8h5.500v10z"/>${eyes(24, c)}`,
+  5: c => `<path d="M12 35L7.500 14l8 8L18 9.500l4.500 11L27 9.500l2.500 12.500 8-8L33 35z"/><g fill="#f4b73c"><circle cx="7.500" cy="13" r="2.300"/><circle cx="18" cy="8.500" r="2.300"/><circle cx="27" cy="8.500" r="2.300"/><circle cx="37.500" cy="13" r="2.300"/></g>${eyes(27, c)}`,
+  6: c => `<path d="M22.500 4v11M18 8.500h9" stroke="#f4b73c" stroke-width="3.600"/><path d="M13 35q-8-12 0-17.500 6-3 9.500 2.500 3.500-5.500 9.500-2.500Q40 23 32 35z"/>${eyes(26.5, c)}`
+};
+function pc(p, x = 0, y = 0, k = 1, cls = '') {
+  const w = p > 0; return `<g transform="translate(${x} ${y}) scale(${k})"><g class="${cls}" fill="${w ? '#fffaf0' : '#54455f'}" stroke="${w ? '#5d4a3c' : '#241b2b'}" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round">${PC[Math.abs(p)](w ? '#3a2c24' : '#fff').replace(/<g fill="(#3a2c24|#fff|#f58f8f)"/g, '<g stroke="none" fill="$1"')}<path d="M10 40q0-5 4-5h17q4 0 4 5z"/></g></g>`;
+}
+function stone(t, x, y, r, face, o = {}) {
+  const w = t < 0, c = w ? '#3a2c24' : '#fff'; let f = '';
+  if (face) f = face == 'sad' ? `<g fill="${c}"><circle cx="-4" cy="-1" r="1.700"/><circle cx="4" cy="-1" r="1.700"/></g><path d="M-3 5q3-3.500 6 0M-7-5l4 1.500M7-5l-4 1.500" stroke="${c}" stroke-width="1.300" fill="none" stroke-linecap="round"/><path d="M8 1q2.500 3.500 0 5-2.500-1.500 0-5z" fill="#6fb8ee"/>` : `<g fill="${c}"><circle cx="-4" cy="-1" r="1.700"/><circle cx="4" cy="-1" r="1.700"/></g><path d="M-3 2.500q3 4 6 0" stroke="${c}" stroke-width="1.300" fill="none" stroke-linecap="round"/><g fill="#f58f8f" opacity=".8"><circle cx="-7.500" cy="2.500" r="1.700"/><circle cx="7.500" cy="2.500" r="1.700"/></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${r / 13})" opacity="${o.op || 1}"><g class="${o.cls || ''}"><ellipse cx="0" cy="2" rx="13" ry="13" fill="#0003"/><circle r="13" fill="${w ? '#fffaf0' : '#40374a'}" stroke="${w ? '#a3917e' : '#1f1826'}" stroke-width="1.200"/><path d="M-8-6q3-4 7-4.500" stroke="#fff" stroke-width="2" opacity="${w ? .9 : .35}" stroke-linecap="round" fill="none"/>${f}</g></g>`;
+}
+const star = on => `<svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.200 6.700.8-5 4.600 1.400 6.700-6-3.400-6 3.400 1.400-6.700-5-4.600 6.700-.8z" fill="${on ? '#ffc53a' : 'none'}" stroke="${on ? '#b97c08' : 'currentColor'}" stroke-width="1.600" stroke-linejoin="round" opacity="${on ? 1 : .4}"/></svg>`;
+const stars = n => `<span class="stars" role="img" aria-label="별 ${n}개">${[1, 2, 3].map(i => star(i <= n)).join('')}</span>`;
+const IC = {
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+  acorn: '<svg viewBox="0 0 24 24"><path d="M5 11q0 9 7 11 7-2 7-11z" fill="#d68b3c"/><path d="M3 11q0-6 9-6t9 6z" fill="#7a4b26"/><path d="M12 5V2" stroke="#7a4b26" stroke-width="2.500"/></svg>',
+  fire: '<svg viewBox="0 0 24 24"><path d="M12 1q1 5 5 8 4 4 2 9-2 5-7 5t-7-5q-2-5 2-9 1 3 3 3 2-5 2-11z" fill="#f2692a"/><path d="M12 12q4 4 3 7-1 3-3 3t-3-3q-1-3 3-7z" fill="#ffd35c"/></svg>',
+  snd: on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${on ? '<path d="M17 9q2 3 0 6"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`
+};
+const icon = (g, i = 0) => g == 'chess' ? `<svg viewBox="2 2 41 41">${pc([6, 4, 5, 2, 1, 5, 6, -6, 4, 2, 3][i] || 6)}</svg>` : `<svg viewBox="0 0 32 32">${g == 'omok' ? stone(1, 11, 11, 9, 0) + stone(-1, 20, 20, 10, 1) : stone(i % 2 ? -1 : 1, 16, 15, 13, 1)}</svg>`;
+
+/* ===== 판 그리기 ===== */
+function chessBoard(s, o = {}) {
+  const fl = o.flip, P = i => [(fl ? 7 - i % 8 : i % 8) * 50, (fl ? 7 - (i >> 3) : i >> 3) * 50]; let h = '';
+  const has = (a, i) => a && a.includes(i);
+  for (let i = 0; i < 64; i++) {
+    const [x, y] = P(i), dk = ((i >> 3) + i) % 2;
+    h += `<rect x="${x}" y="${y}" width="50" height="50" fill="${dk ? '#8fc0e8' : '#fdf6e6'}"/>`;
+    const col = has(o.good, i) ? '#7ed06d' : o.chk === i ? '#ff6b6b' : has(o.sel, i) ? '#ffd34d' : has(o.bad, i) ? '#ff9a5c' : has(o.mk, i) ? '#ffe07a' : has(o.last, i) ? '#ffe9a3' : '';
+    if (col) h += `<rect x="${x}" y="${y}" width="50" height="50" fill="${col}"/>`;
+  }
+  s.b.forEach((p, i) => { if (p) { const [x, y] = P(i); h += pc(p, x + 1, y + 1, 1.066, o.pop === i ? 'new' : ''); } });
+  for (const i of o.dots || []) { const [x, y] = P(i); h += s.b[i] ? `<circle cx="${x + 25}" cy="${y + 25}" r="21" fill="none" stroke="#e0354b" stroke-width="5" opacity=".8"/>` : `<circle cx="${x + 25}" cy="${y + 25}" r="9" fill="#e0354b" opacity=".75"/>`; }
+  if (o.cur >= 0) { const [x, y] = P(o.cur); h += `<rect x="${x + 2}" y="${y + 2}" width="46" height="46" fill="none" stroke="#111" stroke-width="3"/>`; }
+  return `<svg viewBox="0 0 400 400" tabindex="0" role="application" aria-label="체스판. 화살표 키와 엔터로도 둘 수 있어요">${h}</svg>`;
+}
+function gridBoard(b, n, o = {}) {
+  const z = 30, W = n * z, P = p => [(p % n) * z + 15, (p / n | 0) * z + 15]; let h = `<rect width="${W}" height="${W}" fill="#f6d391"/>`;
+  for (let i = 0; i < n; i++) h += `<path d="M15 ${i * z + 15}H${W - 15}M${i * z + 15} 15V${W - 15}" stroke="#93683a" stroke-width="${i && i < n - 1 ? 1 : 2}"/>`;
+  const S = n == 15 ? [3, 7, 11] : n == 9 ? [2, 4, 6] : [3];
+  for (const r of S) for (const c of S) if (n != 9 || (r == 4) == (c == 4)) h += `<circle cx="${c * z + 15}" cy="${r * z + 15}" r="3" fill="#93683a"/>`;
+  const has = (a, i) => a && a.includes(i);
+  for (let p = 0; p < n * n; p++) {
+    const [x, y] = P(p);
+    if (b[p]) { const f = o.sad && has(o.sad, p) ? 'sad' : o.face === 'all' || has(o.face, p) || o.last === p; h += stone(b[p], x, y, 13.500, f, { cls: o.last === p ? 'new' : '', op: has(o.dead, p) ? .4 : 1 }); if (has(o.hl, p)) h += `<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="#e0354b" stroke-width="3"/>`; else if (o.last === p) h += `<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="#f2692a" stroke-width="2"/>`; }
+    if (o.area && o.area[p] && (!b[p] || has(o.dead, p))) h += `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" rx="2" fill="${o.area[p] > 0 ? '#40374a' : '#fffaf0'}" stroke="#7a5a33"/>`;
+    const c = has(o.good, p) ? '#3ea52f' : has(o.bad, p) ? '#f2692a' : has(o.mk, p) ? '#e0354b' : has(o.sel, p) ? '#2374c6' : '';
+    if (c) h += `<circle cx="${x}" cy="${y}" r="${b[p] ? 14 : 9}" fill="${b[p] ? 'none' : c}" fill-opacity=".45" stroke="${c}" stroke-width="3"/>`;
+  }
+  if (o.ghost >= 0) { const [x, y] = P(o.ghost); h += stone(o.gt, x, y, 13.500, 1, { op: .6 }) + `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#e0354b" stroke-width="2.500" stroke-dasharray="5 3"/>`; }
+  if (o.cur >= 0) { const [x, y] = P(o.cur); h += `<rect x="${x - 14}" y="${y - 14}" width="28" height="28" fill="none" stroke="#111" stroke-width="2"/>`; }
+  return `<svg viewBox="0 0 ${W} ${W}" tabindex="0" role="application" aria-label="${n}줄 판. 화살표 키와 엔터로도 둘 수 있어요">${h}</svg>`;
+}
+
+/* ===== 상태 ===== */
+const NM = { chess: '체스', omok: '오목', baduk: '바둑' }, PN = ['', '폰', '나이트', '비숍', '룩', '퀸', '킹'];
+const KEY = 'gomi-board-1', $ = q => document.querySelector(q), app = $('#app');
+let S = { xp: 0, day: 0, last: '', star: { chess: [], omok: [], baduk: [] }, g: 'chess', snd: true, win: {}, set: { lv: 1, me: 1, cap: true, no33: true }, M: null };
+let V = { v: 'home' }, L = null, M = null, cur = -1, timer = 0;
+try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) S = { ...S, ...d, set: { ...S.set, ...d.set }, star: { ...S.star, ...d.star } }; } catch (e) { }
+const save = () => { S.M = M && !M.over ? M : null; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+const dstr = (d = new Date()) => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+function streak() { const t = dstr(), y = new Date(); y.setDate(y.getDate() - 1); return S.last == t || S.last == dstr(y) ? S.day : 0; }
+function earn(x) { S.xp += x; const t = dstr(); if (S.last != t) { S.day = streak() + 1; S.last = t; } save(); }
+let AC; function beep(k) {
+  if (!S.snd) return; try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume();
+    const N = { put: [[520, 0, .07]], ok: [[660, 0, .1], [880, .1, .18]], no: [[300, 0, .12], [240, .12, .18]], win: [[523, 0, .12], [659, .12, .12], [784, .24, .12], [1047, .36, .3]] }[k];
+    for (const [f, t, d] of N) { const o = AC.createOscillator(), g = AC.createGain(), T = AC.currentTime + t; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.18, T); g.gain.exponentialRampToValueAtTime(.001, T + d); o.connect(g).connect(AC.destination); o.start(T); o.stop(T + d); }
+  } catch (e) { }
+}
+const jo = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return w + ((c - 44032) % 28 > 0 ? a : b); };
+const paras = t => t.split('\n').map(x => `<p>${x}</p>`).join('');
+function go(v) { clearTimeout(timer); V = { v }; cur = -1; render(); scrollTo(0, 0); }
+
+/* ===== 첫 화면 ===== */
+function home() {
+  const g = S.g, c = LESSONS[g], st = S.star[g]; let nx = c.findIndex((_, i) => !st[i]); const all = nx < 0; if (all) nx = 0;
+  const prop = g == 'chess' ? pc(5, 18, 206, 1.5) + pc(-2, 116, 206, 1.5) + pc(1, 78, 222, 1.100) : g == 'omok' ? [0, 1, 2, 3, 4].map(i => stone(i == 4 ? -1 : 1, 36 + i * 32, 252, 15, 1)).join('') : stone(1, 48, 246, 21, 1) + stone(-1, 98, 250, 21, 1) + stone(1, 150, 246, 21, 1);
+  const bodyB = bear('up').replace(/<svg[^>]*>/, '<g transform="translate(0 4)">').replace('</svg>', '</g>');
+  const res = S.M && !S.M.over ? S.M : null;
+  app.innerHTML = `<div class="wrap"><header class="top"><h1>곰이네 보드 교실</h1><span class="stat" title="연속으로 배운 날">${IC.fire}${streak()}일</span><span class="stat" title="모은 도토리">${IC.acorn}${S.xp}</span><button class="ic" data-a="snd" aria-label="소리 ${S.snd ? '끄기' : '켜기'}">${IC.snd(S.snd)}</button></header>
+<div class="tabs" role="tablist">${Object.keys(NM).map(k => `<button role="tab" aria-selected="${k == g}" data-a="tab" data-k="${k}">${icon(k)}${NM[k]}</button>`).join('')}</div></div>
+<section class="hero"><div class="wrap"><div class="txt"><h2>${{ chess: '왕을 지키고 왕을 잡아라', omok: '다섯 개를 먼저 나란히', baduk: '더 넓은 집을 지어라' }[g]}</h2><p>${all ? '모든 레슨을 마쳤어요. 이제 곰이와 겨뤄 봐요.' : `다음 레슨: ${c[nx].n}`}</p>
+<button class="big" data-a="les" data-i="${nx}">${all ? '다시 배우기' : st.some(Boolean) ? '이어서 배우기' : '배우기 시작'}</button><button class="big" data-a="setup">곰이와 시합</button></div>
+<svg viewBox="0 0 200 300">${bodyB}<path d="M-1500 268h3000v40h-3000z" fill="#8a5a34"/><path d="M-1500 264h3000v12h-3000z" fill="#b57b49"/><g>${prop}</g></svg></div></section>
+<div class="wrap home"><section><h2>${NM[g]} 레슨</h2><p class="sub">위에서부터 차례로 하면 가장 쉬워요. 아는 것은 건너뛰어도 됩니다.</p>
+<ol class="path">${c.map((l, i) => `<li style="--k:${[0, 1, 2, 3, 2, 1][i % 6]}"><button class="${st[i] ? 'done' : !all && i == nx ? 'next' : ''}" data-a="les" data-i="${i}"><span class="nd">${icon(g, i)}</span><span><b>${i + 1}. ${l.n}</b><small>${l.s}</small>${st[i] ? stars(st[i]) : ''}</span></button></li>`).join('')}</ol></section>
+<div class="side">${res ? `<section class="box"><h2>두던 판이 있어요</h2><p>${NM[res.g]} · ${LV[res.lv]}</p><button class="big" data-a="resume">이어서 두기</button></section>` : ''}
+<section class="box"><h2>곰이와 시합</h2><p>순한맛, 보통맛, 매운맛 가운데 고르세요. 기기 하나로 가족과 둘이서 둘 수도 있어요.</p><p class="sub">지금까지 ${NM[g]}에서 ${S.win[g] || 0}번 이겼어요.</p><button class="big" data-a="setup">${NM[g]} 시합 준비</button></section>
+<section><h2>${NM[g]} 낱말 풀이</h2><dl>${GLOSS[g].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></section></div></div>`;
+}
+
+/* ===== 레슨 ===== */
+const grid = q => { const R = q.b.split(' '), n = R.length, ch = R.join('').split(''), f = k => ch.flatMap((c, p) => k.includes(c) ? [p] : []); return { n, b: ch.map(c => 'Xx'.includes(c) ? 1 : 'Oo'.includes(c) ? -1 : 0), ans: f('*'), mk: f('+'), hl: f('xo') }; };
+function lesson(i) { L = { g: S.g, i, q: LESSONS[S.g][i].q.map((_, k) => k), at: 0, miss: 0, n: LESSONS[S.g][i].q.length, re: {} }; step(); go('lesson'); }
+function step() { L.r = null; L.sel = []; L.pos = null; L.from = -1; cur = -1; }
+const Q = () => LESSONS[L.g][L.i].q[L.q[L.at]];
+function answers(q) { if (q.f) { const s = Chess.fen(q.f); return q.t == 'all' ? (q.lg ? Chess.legal(s) : Chess.gen(s)).filter(m => m.f == Chess.sq(q.fr)).map(m => m.t) : (q.c || []).map(Chess.sq); } return grid(q).ans; }
+function qBoard(q) {
+  const r = L.r;
+  if (q.f) {
+    const s = L.pos || Chess.fen(q.f), o = { cur, mk: (q.mk || []).map(Chess.sq), sel: q.t == 'pick' ? [] : [...L.sel] };
+    if (q.fr && !q.hide) o.dots = Chess.gen(s).filter(m => m.f == Chess.sq(q.fr)).map(m => m.t);
+    if (q.fr) o.mk = [Chess.sq(q.fr)];
+    if (L.from >= 0) { o.sel = [L.from]; o.dots = Chess.legal(s).filter(m => m.f == L.from).map(m => m.t); }
+    if (r) { o.sel = []; o.dots = []; if (q.t == 'move') { o.good = r.show; o.bad = r.ok ? [] : r.mine; } else if (q.t != 'pick') { o.good = answers(q); o.bad = L.sel.filter(x => !o.good.includes(x)); } }
+    return chessBoard(s, o);
+  }
+  const d = grid(q); let b = d.b; const o = { cur, hl: d.hl, mk: d.mk, sel: q.t == 'pick' ? [] : L.sel, face: 'all' };
+  if (L.g == 'baduk') o.sad = b.flatMap((v, p) => v && Go.group(b, d.n, p).l == 1 ? [p] : []);
+  if (r && q.t != 'pick') { o.sel = []; o.good = d.ans; o.bad = L.sel.filter(x => !d.ans.includes(x)); if (q.t == 'tap' && r.ok && q.g != 'illegal') { const s = { b, n: d.n, t: 1, ko: -1, cap: [0, 0], ps: 0 }, x = L.g == 'baduk' ? Go.play(s, L.sel[0]) : null; b = x ? x.b : b.slice(); b[L.sel[0]] = 1; o.good = []; o.last = L.sel[0]; o.sad = L.g == 'baduk' ? b.flatMap((v, p) => v && Go.group(b, d.n, p).l == 1 ? [p] : []) : null; } }
+  return gridBoard(b, d.n, o);
+}
+function vLesson() {
+  const q = Q(), r = L.r, hb = q.f || q.b;
+  const body = q.t == 'say' ? paras(q.x) + (q.tip ? `<div class="tip">${bear('idle')}<p>${q.tip}</p></div>` : '')
+    : q.t == 'pick' ? `<div class="opts">${q.o.map((o, i) => `<button data-a="pick" data-i="${i}" ${r ? 'disabled' : ''} class="${r ? i == q.a ? 'y' : L.sel[0] == i ? 'n' : '' : ''}">${o}</button>`).join('')}</div>`
+      : r ? '' : `<p class="sub">${q.t == 'all' ? `해당하는 곳을 모두 누른 다음 확인을 누르세요. 고른 곳: ${L.sel.length}개` : q.t == 'move' ? '옮길 흰색 기물을 누르고, 갈 칸을 누르세요.' : '판에서 정답 자리를 누르세요.'}</p>`;
+  const foot = r ? `<div class="fb">${bear(r.ok ? 'up' : 'sad')}<div><b>${r.ok ? ['맞았어요!', '훌륭해요!', '바로 그거예요!'][L.at % 3] : q.t == 'pick' ? '정답은 “' + q.o[q.a] + '”' : '아쉬워요, 여기예요'}</b><p>${q.w}</p></div></div><button class="big" data-a="next">${r.ok ? '계속' : '알겠어요'}</button>`
+    : q.t == 'say' ? `<button class="big" data-a="next">${L.at ? '다음' : '좋아요, 시작!'}</button>` : q.t == 'all' ? `<button class="big" data-a="chk" ${L.sel.length ? '' : 'disabled'}>확인</button>` : '';
+  app.innerHTML = `<div class="wrap top"><button class="ic" data-a="home" aria-label="레슨 나가기">${IC.x}</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${L.at / L.q.length * 100 | 0}"><i style="width:${(L.at + (r ? 1 : 0)) / L.q.length * 100}%"></i></div></div>
+<div class="wrap stage ${hb ? '' : 'solo'}"><h2>${L.re[L.at] ? '다시 한번 · ' : ''}${q.h}</h2>${hb ? `<div class="bd">${qBoard(q)}</div>` : ''}<div>${body}</div></div>${foot ? `<div class="foot ${r ? r.ok ? 'y' : 'n' : ''}" aria-live="polite"><div class="wrap">${foot}</div></div>` : ''}`;
+}
+function judge(ok, x = {}) { L.r = { ok, ...x }; beep(ok ? 'ok' : 'no'); if (!ok) { L.miss++; L.q.push(L.q[L.at]); L.re[L.q.length - 1] = 1; } render(); }
+function tapLesson(p) {
+  const q = Q(); if (L.r) return;
+  if (q.t == 'tap') { const d = q.b && grid(q); if (d && d.b[p]) return; L.sel = [p]; return judge(answers(q).includes(p)); }
+  if (q.t == 'all') { if (q.b && grid(q).b[p]) return; L.sel = L.sel.includes(p) ? L.sel.filter(x => x != p) : [...L.sel, p]; return render(); }
+  if (q.t == 'move') {
+    const s = Chess.fen(q.f); if (s.b[p] > 0) { L.from = p; return render(); } if (L.from < 0) return;
+    const m = Chess.legal(s).find(m => m.f == L.from && m.t == p); if (!m) return;
+    const nm = m => Chess.nm(m.f) + Chess.nm(m.t), good = m => q.mate ? Chess.status(Chess.make(s, m)) == 'mate' : q.ok.includes(nm(m));
+    const ok = good(m), g = Chess.legal(s).find(good); if (ok) L.pos = Chess.make(s, m); L.from = -1; judge(ok, { show: ok ? [m.f, m.t] : [g.f, g.t], mine: [m.t] });
+  }
+}
+function next() {
+  if (++L.at < L.q.length) { step(); render(); return scrollTo(0, 0); }
+  const n = L.miss == 0 ? 3 : L.miss < 3 ? 2 : 1, xp = 10 + n * 5; S.star[L.g][L.i] = Math.max(S.star[L.g][L.i] || 0, n); L.end = { n, xp }; earn(xp); beep('win'); go('done');
+}
+function vDone() {
+  const c = LESSONS[L.g], nx = L.i + 1;
+  app.innerHTML = `<div class="wrap end">${bear('up', 'bob')}<h2>레슨 완료!</h2>${stars(L.end.n)}<p>“${c[L.i].n}”을 마쳤어요. ${L.miss ? `헷갈린 문제 ${L.miss}번도 다시 풀어 냈네요.` : '한 번도 틀리지 않았어요!'}</p><p class="stat">${IC.acorn} 도토리 ${L.end.xp}개를 모았어요</p>${c[nx] ? `<button class="big" data-a="les" data-i="${nx}">다음: ${c[nx].n}</button>` : `<button class="big" data-a="setup">곰이와 시합하기</button>`}<button class="big alt" data-a="home">처음 화면</button></div>`;
+}
+
+/* ===== 시합 ===== */
+const LV = ['둘이서 두기', '순한맛 곰이', '보통맛 곰이', '매운맛 곰이'];
+function vSetup() {
+  const g = S.g, o = S.set, seg = (k, a) => `<div class="seg">${a.map(([v, t]) => `<button data-a="set" data-k="${k}" data-v='${JSON.stringify(v)}' aria-pressed="${o[k] === v}">${t}</button>`).join('')}</div>`;
+  app.innerHTML = `<div class="wrap top"><button class="ic" data-a="home" aria-label="처음 화면으로">${IC.x}</button><h1>${NM[g]} 시합 준비</h1></div>
+<div class="wrap stage"><div class="bd" style="max-width:min(60%,28vh)">${bear(['idle', 'up', 'idle', 'think'][o.lv]).replace('viewBox', 'style="border-radius:0" viewBox')}</div><div>
+<fieldset class="opt"><legend>상대</legend>${seg('lv', [[1, '순한맛'], [2, '보통맛'], [3, '매운맛'], [0, '둘이서']])}<p>${['기기 하나로 두 사람이 번갈아 둡니다.', '곰이가 가끔 딴생각을 해요. 처음 두는 분께 좋아요.', '기본기를 갖춘 곰이예요. 레슨을 마쳤다면 도전해 보세요.', '곰이가 여러 수 앞을 내다봐요. 1~2초쯤 생각합니다.'][o.lv]}</p></fieldset>
+${o.lv ? `<fieldset class="opt"><legend>순서</legend>${seg('me', g == 'chess' ? [[1, '내가 흰색 (먼저)'], [-1, '내가 검은색']] : [[1, '내가 흑 (먼저)'], [-1, '내가 백']])}</fieldset>` : ''}
+${g == 'baduk' ? `<fieldset class="opt"><legend>방식</legend>${seg('cap', [[true, '따내기 바둑'], [false, '집 바둑']])}<p>${o.cap ? '먼저 돌을 하나라도 따내면 이겨요. 5분이면 끝나는 입문용 놀이입니다.' : '9줄 판에서 집을 겨루는 진짜 바둑이에요. 백에게 덤 6집 반을 줍니다.'}</p></fieldset>` : ''}
+${g == 'omok' ? `<fieldset class="opt"><legend>삼삼(3·3)</legend>${seg('no33', [[true, '금지'], [false, '허용']])}<p>${o.no33 ? '한 수로 열린 3을 두 개 만드는 자리에는 흑도 백도 둘 수 없어요.' : '제한 없이 자유롭게 둡니다.'}</p></fieldset>` : ''}</div></div>
+<div class="foot"><div class="wrap"><button class="big" data-a="start">시합 시작</button></div></div>`;
+}
+const C = () => M.h[M.h.length - 1];
+function begin() {
+  const o = S.set, g = S.g; M = { id: Date.now(), g, lv: o.lv, me: o.lv ? o.me : 1, cap: g == 'baduk' && o.cap, no33: g == 'omok' && o.no33, over: null, h: [{ s: g == 'chess' ? Chess.start() : g == 'omok' ? { b: Array(225).fill(0), t: 1 } : Go.start(9), last: -1 }] };
+  M.say = !o.lv ? (g == 'chess' ? '흰색부터 시작하세요.' : '흑부터 시작하세요.') : o.me > 0 ? { chess: '잘 부탁해요! 흰색이 먼저예요. 기물을 누르면 갈 수 있는 칸이 보여요.', omok: '잘 부탁해요! 흑이 먼저예요. 가운데에서 시작하면 좋아요.', baduk: M.cap ? '먼저 돌을 따내는 쪽이 이겨요. 얼굴이 시무룩한 돌은 단수예요!' : '잘 부탁해요! 귀나 가운데부터 넓게 시작해 보세요.' }[g] : '제가 먼저 둘게요!';
+  M.mood = 'idle'; M.gh = -1; M.sel = -1; M.hint = null; save(); go('match'); turn();
+}
+const busy = () => M.lv && !M.over && C().s.t != M.me;
+const side = t => M.g == 'chess' ? (t > 0 ? '흰색' : '검은색') : t > 0 ? '흑' : '백';
+function mBoard() {
+  const c = C(), s = c.s;
+  if (M.g == 'chess') { const o = { cur, flip: M.me < 0, last: c.mv, pop: c.last, sel: M.sel >= 0 ? [M.sel] : [], good: M.hint, bad: M.warn >= 0 && M.warn !== null ? [M.warn] : [] }; if (M.sel >= 0) o.dots = Chess.legal(s).filter(m => m.f == M.sel).map(m => m.t); if (Chess.inCheck(s)) o.chk = s.b.indexOf(6 * s.t); return chessBoard(s, o); }
+  const o = { cur, last: c.last, ghost: M.gh, gt: s.t }; if (M.over && M.over.line) o.face = o.hl = M.over.line;
+  if (M.g == 'omok') return gridBoard(s.b, 15, o);
+  o.face = 'all'; o.sad = s.b.flatMap((v, p) => v && Go.group(s.b, s.n, p).l == 1 ? [p] : []); if (M.over && M.over.area) { o.area = M.over.area; o.dead = M.over.dead; }
+  return gridBoard(s.b, 9, o);
+}
+function vMatch() {
+  const s = C().s, b = busy(), e = M.over;
+  const info = M.g == 'baduk' ? `<span>따낸 돌 · 흑 ${s.cap[0]} 백 ${s.cap[1]}</span>` : `<span>${M.h.length - 1}수째</span>`;
+  app.innerHTML = `<div class="wrap top"><button class="ic" data-a="home" aria-label="시합 나가기">${IC.x}</button><h1>${NM[M.g]} · ${LV[M.lv]}</h1><button class="ic" data-a="snd" aria-label="소리 ${S.snd ? '끄기' : '켜기'}">${IC.snd(S.snd)}</button></div>
+<div class="wrap stage"><div class="talk">${bear(b ? 'think' : M.mood, b ? 'bob' : '')}<div class="say" aria-live="polite">${e ? `<b class="j" style="font-size:24px">${e.h}</b>\n${e.x}` : b ? '음… 어디에 둘까?' : M.say}</div></div>
+<div class="bd">${mBoard()}${M.pro ? `<div class="pop"><div><p class="j">무엇으로 바꿀까요?</p>${[5, 4, 3, 2].map(p => `<button data-a="pro" data-i="${p}" aria-label="${PN[p]}"><svg viewBox="0 0 45 45">${pc(p * s.t)}</svg></button>`).join('')}</div></div>` : ''}</div>
+<div><div class="turn"><span>${e ? '시합 끝' : M.lv ? b ? '곰이 차례' : `내 차례 (${side(M.me)})` : side(s.t) + ' 차례'}</span>${info}</div>
+<div class="ctl" style="margin-top:10px">${e ? '<button class="go" data-a="start2">한 판 더</button><button data-a="setup">설정 바꾸기</button><button data-a="undo">무르고 다시</button>' : `${M.g != 'chess' ? `<button class="go" data-a="put" ${M.gh < 0 || b ? 'disabled' : ''}>${M.gh < 0 ? '둘 자리를 누르세요' : '여기에 두기'}</button>` : ''}<button data-a="undo" ${b || M.h.length < (M.lv && M.me < 0 ? 3 : 2) ? 'disabled' : ''}>무르기</button><button data-a="hint" ${b ? 'disabled' : ''}>힌트</button>${M.g == 'baduk' && !M.cap ? `<button data-a="pass" ${b ? 'disabled' : ''}>통과</button>` : ''}<button data-a="new">새 판</button>`}</div></div></div>`;
+}
+function turn() { render(); if (busy()) { clearTimeout(timer); const id = M.id, n = M.h.length; timer = setTimeout(() => { if (M && V.v == 'match' && M.id == id && M.h.length == n && !M.over) ai(); }, 550); } }
+const keys = () => M.h.map(x => Chess.key(x.s));
+function ai() {
+  const c = C(), s = c.s;
+  if (M.g == 'chess') return doChess(Chess.best(s, M.lv, keys()));
+  if (M.g == 'omok') return doOmok(Omok.best(s.b, 15, s.t, M.lv, M.no33));
+  if (!M.cap && s.ps) { const r = Go.score(s), lead = r.d * s.t > 0; if (lead || M.h.length > 50) return doGo(-1); }
+  const r = Go.best(s, M.lv, { capg: M.cap, last: c.last }); doGo(!M.cap && M.h.length > 40 && r.r < .04 ? -1 : r.p);
+}
+function push(x) { M.h.push(x); M.gh = M.sel = -1; M.hint = M.pro = M.warn = null; beep('put'); }
+function finish(w, h, x, more = {}) {
+  const mine = M.lv ? w == M.me : w; M.over = { w, h, x, ...more }; M.mood = !w ? 'idle' : M.lv ? mine ? 'sad' : 'up' : 'up';
+  if (M.lv && mine && w) { M.mood = 'up'; S.win[M.g] = (S.win[M.g] || 0) + 1; earn(10 + 10 * M.lv); M.over.x += `\n도토리 ${10 + 10 * M.lv}개를 모았어요.`; }
+  beep(!M.lv || mine ? 'win' : 'no'); save(); render();
+}
+const wl = w => !M.lv ? side(w) + ' 승리!' : w == M.me ? '이겼어요! 축하해요' : '곰이가 이겼어요';
+function danger(s, t) { /* t의 기물 중 공짜로 잡힐 것 */
+  let w = null; for (const m of Chess.legal({ ...s, t: -t, e: -1 }, true)) { const v = Math.abs(s.b[m.t]); if (!v || s.b[m.t] * t < 0 || v == 6) continue; const a = Math.abs(s.b[m.f]), g = Chess.attacked(Chess.make({ ...s, t: -t }, m).b, m.t, t), L = Chess.V[v] - (g ? Chess.V[a] : 0); if (L > 60 && (!w || L > w.L)) w = { L, v, t: m.t, g, a }; } return w;
+}
+function doChess(m) {
+  const s = C().s, k = Math.abs(s.b[m.f]), took = m.ep ? 1 : Math.abs(s.b[m.t]), n = Chess.make(s, m), ai = M.lv && s.t != M.me; push({ s: n, last: m.t, mv: [m.f, m.t] });
+  const st = Chess.status(n, keys());
+  if (st == 'mate') return finish(s.t, wl(s.t), `체크메이트! ${side(-s.t)} 킹이 피할 수도, 막을 수도, 공격한 기물을 잡을 수도 없어요.`);
+  if (st) return finish(0, '비겼어요', { stale: '스테일메이트예요. 체크는 아닌데 둘 수 있는 수가 없습니다.', few: '남은 기물로는 체크메이트를 만들 수 없어요.', fifty: '50수 동안 잡기도 폰 이동도 없어 무승부예요.', rep: '같은 모양이 세 번 나와서 무승부예요.' }[st]);
+  let x = m.ca ? '캐슬링! 킹이 안전한 곳으로 숨었어요.' : `${jo(PN[k], '이', '가')} ${took ? `${jo(PN[took], '을', '를')} 잡았어요.` : '노란 칸으로 움직였어요.'}`; if (m.p) x += ` 그리고 ${jo(PN[m.p], '으로', '로')} 승진!`;
+  if (ai || !M.lv) { if (Chess.inCheck(n)) x += '\n체크! 킹이 피하거나, 막거나, 공격한 기물을 잡으세요.'; else { const d = danger(n, n.t); if (d) { M.warn = d.t; x += `\n조심! 주황색 칸의 ${jo(PN[d.v], '이', '가')} 위험해요. ${d.g ? `더 값싼 ${jo(PN[d.a], '이', '가')} 노리고 있어요.` : '지켜 주는 기물이 없어요.'}`; } } }
+  M.say = x; M.mood = ai && took > 2 ? 'up' : 'idle'; save(); turn();
+}
+function doOmok(p) {
+  const s = C().s; if (p < 0) return finish(0, '비겼어요', '더 둘 곳이 없어요.'); const sh = Omok.shape(s.b, 15, p, s.t), b = s.b.slice(); b[p] = s.t; push({ s: { b, t: -s.t }, last: p });
+  const w = Omok.win(b, 15, p); if (w) return finish(s.t, wl(s.t), `${jo(side(s.t), '이', '이')} 다섯 개를 나란히 이었어요.`, { line: w });
+  if (!b.includes(0)) return finish(0, '비겼어요', '판이 가득 찼어요.');
+  const who = M.lv ? s.t == M.me ? '' : '곰이가' : side(s.t) + '이';
+  M.say = who ? sh.o4 ? `${who} 양쪽 열린 4를 만들었어요! 한쪽을 막아도 반대쪽이 남아요. 내가 먼저 다섯을 만들 수 있는지 보세요.` : sh.f4 && sh.o3 ? `${who} 4·3을 만들었어요! 4부터 막아야 해요.` : sh.f4 ? `${who} 4를 만들었어요. 다음 수에 다섯이 되니 빈 곳을 바로 막으세요!` : sh.o3 ? `${who} 열린 3을 만들었어요. 그냥 두면 막을 수 없는 4가 돼요. 내게 더 급한 수가 없다면 막으세요.` : `${who} 표시된 곳에 뒀어요. 아직 급한 위협은 없어요. 내 돌을 이어 2와 3을 늘려 보세요.` : ''; M.mood = sh.f4 || sh.o3 ? 'up' : 'idle'; save(); turn();
+}
+function atari(b, n, t) { const o = new Set(); b.forEach((v, p) => { if (v === t) { const g = Go.group(b, n, p); if (g.l == 1) g.st.forEach(x => o.add(x)); } }); return o.size; }
+function doGo(p) {
+  const s = C().s, n = Go.play(s, p); if (!n) return; push({ s: n, last: p });
+  const who = M.lv ? s.t == M.me ? '내가' : '곰이가' : side(s.t) + '이';
+  if (M.cap && n.took) return finish(s.t, wl(s.t), `${jo(side(s.t), '이', '이')} 먼저 돌 ${n.took}개를 따냈어요.`);
+  if (n.ps > 1) {
+    const r = Go.score(n), w = r.d > 0 ? 1 : -1;
+    return finish(w, wl(w), `흑: 돌과 집을 더해 ${r.B}\n백: 돌과 집 ${r.W} + 덤 6.5 = ${r.W + 6.5}\n${side(w)}이 ${Math.abs(r.d)}집 앞섰어요.${r.dead.length ? ` 흐리게 보이는 돌 ${r.dead.length}개는 살 수 없어 들어냈어요.` : ''}`, { area: r.a, dead: r.dead });
+  }
+  const a = atari(n.b, n.n, n.t), a2 = atari(n.b, n.n, -n.t);
+  let x = p < 0 ? `${who} 통과했어요. 더 둘 곳이 없다면 통과를 눌러 집을 세고, 있다면 계속 두세요.` : n.took ? `${who} 돌 ${n.took}개를 따냈어요.` : `${who} 표시된 곳에 뒀어요.`;
+  if (a) x += `\n단수! ${M.lv ? '내' : side(n.t)} 돌 ${a}개의 활로가 하나뿐이에요. 늘리거나, 잇거나, 상대를 따내세요.`; else if (a2) x += `\n기회! ${M.lv ? '곰이' : side(-n.t)} 돌 ${a2}개가 단수예요. 따낼 수 있는지 보세요.`; if (n.ko >= 0) x += '\n패 모양이라 방금 따인 자리에는 바로 둘 수 없어요.';
+  M.say = x; M.mood = n.took ? 'up' : 'idle'; save(); turn();
+}
+function tapMatch(p) {
+  if (M.over || busy() || M.pro) return; const s = C().s;
+  if (M.g == 'chess') {
+    if (s.b[p] * s.t > 0) { M.sel = M.sel == p ? -1 : p; if (M.sel >= 0 && !Chess.legal(s).some(m => m.f == p)) M.say = Chess.inCheck(s) ? '지금은 체크예요! 이 기물로는 막을 수 없어요.' : `이 ${jo(PN[Math.abs(s.b[p])], '은', '는')} 지금 갈 곳이 없어요.`; return render(); }
+    const ms = Chess.legal(s).filter(m => m.f == M.sel && m.t == p); if (M.sel < 0) return;
+    if (!ms.length) { M.say = '그 칸으로는 갈 수 없어요. 빨간 점이 있는 칸을 눌러 보세요.'; return render(); }
+    if (ms.length > 1) { M.pro = [M.sel, p]; return render(); } return doChess(ms[0]);
+  }
+  if (s.b[p]) return; let no = '';
+  if (M.g == 'omok' && M.no33 && Omok.bad33(s.b, 15, p, s.t)) no = '거기는 삼삼이라 둘 수 없어요. 열린 3이 두 개 한꺼번에 생기거든요.';
+  if (M.g == 'baduk' && !Go.play(s, p)) no = p == s.ko ? '패예요! 바로 되따낼 수 없으니 다른 곳에 먼저 두세요.' : '착수금지예요. 거기에 두면 활로가 하나도 없어요.';
+  if (no) { M.say = no; M.gh = -1; beep('no'); return render(); }
+  if (M.gh == p) return put(); M.gh = p; render();
+}
+const put = () => { if (M.gh >= 0 && !busy()) M.g == 'omok' ? doOmok(M.gh) : doGo(M.gh); };
+function hint() {
+  M.say = '잠깐만요, 같이 생각해 볼게요…'; M.mood = 'think'; M.gh = -1; render(); const id = M.id, n = M.h.length;
+  timer = setTimeout(() => {
+    if (!M || V.v != 'match' || M.id != id || M.h.length != n) return; const s = C().s; let x;
+    if (M.g == 'chess') {
+      const m = Chess.best(s, 3, keys()), q = Chess.make(s, m), k = Math.abs(s.b[m.f]), v = m.ep ? 1 : Math.abs(s.b[m.t]); M.hint = [m.f, m.t];
+      x = `초록색으로 표시한 대로 ${jo(PN[k], '을', '를')} 옮겨 보세요.\n` + (Chess.status(q) == 'mate' ? '바로 체크메이트예요!' : m.ca ? '캐슬링으로 킹을 안전하게 숨겨요.' : v ? `${jo(PN[v], '을', '를')} 잡을 수 있어요.` : Chess.inCheck(s) ? '체크에서 벗어나는 가장 좋은 길이에요.' : Chess.inCheck(q) ? '체크를 걸어 상대를 바쁘게 만들어요.' : danger(s, s.t) && !danger(q, s.t) ? '위험에 빠진 내 기물을 구하는 수예요.' : k == 1 ? '폰으로 자리를 넓히고 다른 기물의 길을 열어요.' : M.h.length < 20 && (k == 2 || k == 3) ? '잠자던 기물을 꺼내 가운데를 노려요.' : '기물을 더 힘센 자리로 옮기는 수예요.');
+    } else if (M.g == 'omok') {
+      const p = Omok.best(s.b, 15, s.t, 3, M.no33), a = Omok.shape(s.b, 15, p, s.t), b = Omok.shape(s.b, 15, p, -s.t); M.hint = [p]; M.gh = p;
+      x = a.five ? '다섯을 완성하는 이기는 수예요!' : b.five ? '상대가 여기에 두면 다섯이 돼요. 꼭 막아야 해요.' : a.o4 ? '양쪽 열린 4가 되어 상대가 막을 수 없어요.' : a.f4 && a.o3 ? '4·3! 4를 막는 사이에 3이 자라요.' : b.o4 || (b.f4 && b.o3) ? '상대의 강한 공격 자리를 미리 차지하는 수예요.' : a.f4 ? '4를 만들어 상대가 꼭 막게 하고 주도권을 쥐어요.' : a.o3 ? '열린 3을 만들어 상대를 바쁘게 해요.' : b.o3 ? '상대의 3이 자라는 것을 막아요.' : '여러 방향으로 이어질 수 있는 자리예요.';
+    } else {
+      const r = Go.best(s, 3, { capg: M.cap, last: C().last }), p = r.p; if (p < 0) x = '더 둘 만한 곳이 없어 보여요. 통과해도 좋아요.'; else {
+        const q = Go.play(s, p); M.hint = [p]; M.gh = p; x = q.took ? `돌 ${q.took}개를 따낼 수 있어요!` : atari(s.b, 9, s.t) > atari(q.b, 9, s.t) ? '단수에 몰린 내 돌을 구하는 수예요.' : atari(q.b, 9, -s.t) > atari(s.b, 9, -s.t) ? '상대를 단수로 몰아요.' : Go.nb(9)[p].some(z => s.b[z] === s.t) ? '내 돌을 튼튼하게 이어 가는 자리예요.' : Go.nb(9)[p].some(z => s.b[z] === -s.t) ? '상대가 뻗어 나가는 길을 막는 자리예요.' : '넓게 터를 잡는 큰 자리예요.';
+      }
+    }
+    M.say = x; M.mood = 'idle'; render();
+  }, 60);
+}
+function undo() { M.over = M.warn = null; M.gh = M.sel = -1; M.hint = null; M.h.pop(); while (M.lv && M.h.length > 1 && C().s.t != M.me) M.h.pop(); M.say = '한 수 물렀어요. 천천히 다시 생각해 보세요.'; M.mood = 'idle'; save(); turn(); }
+
+/* ===== 연결 ===== */
+function render() {
+  const f = document.activeElement && document.activeElement.closest && document.activeElement.closest('.bd'); document.body.dataset.g = V.v == 'match' ? M.g : V.v == 'lesson' || V.v == 'done' ? L.g : S.g;
+  ({ home, lesson: vLesson, done: vDone, setup: vSetup, match: vMatch })[V.v](); if (f) { const b = $('.bd svg[tabindex]'); b && b.focus({ preventScroll: true }); }
+}
+const A = {
+  snd() { S.snd = !S.snd; save(); render(); beep('put'); }, tab(d) { S.g = d.k; save(); render(); }, home() { save(); go('home'); }, les(d) { lesson(+d.i); },
+  pick(d) { L.sel = [+d.i]; judge(+d.i == Q().a); }, chk() { const a = answers(Q()); judge(a.length == L.sel.length && a.every(x => L.sel.includes(x))); }, next,
+  setup() { go('setup'); }, set(d) { S.set[d.k] = JSON.parse(d.v); save(); render(); }, start: begin, start2: begin, resume() { M = S.M; S.g = M.g; M.gh = M.sel = -1; M.pro = M.hint = null; go('match'); turn(); },
+  put, undo, hint, pass() { doGo(-1); }, pro(d) { const [f, t] = M.pro; M.pro = null; doChess(Chess.legal(C().s).find(m => m.f == f && m.t == t && m.p == +d.i)); },
+  new() { begin(); }
+};
+function cell(p) { V.v == 'match' ? tapMatch(p) : V.v == 'lesson' && tapLesson(p); }
+const dim = () => V.v == 'match' ? M.g == 'chess' ? 8 : M.g == 'omok' ? 15 : 9 : Q().f ? 8 : grid(Q()).n;
+const flip = () => V.v == 'match' && M.g == 'chess' && M.me < 0;
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (b) { if (!b.disabled) A[b.dataset.a](b.dataset); return; }
+  const v = e.target.closest('.bd svg[tabindex]'); if (!v) return; const r = v.getBoundingClientRect(), n = dim(); let x = Math.min(n - 1, Math.max(0, (e.clientX - r.left) / r.width * n | 0)), y = Math.min(n - 1, Math.max(0, (e.clientY - r.top) / r.height * n | 0)); if (flip()) { x = 7 - x; y = 7 - y; } cur = -1; cell(y * n + x);
+});
+app.addEventListener('keydown', e => {
+  if (!e.target.closest('.bd svg[tabindex]')) return; const n = dim(), k = flip() ? -1 : 1, d = { ArrowLeft: [-k, 0], ArrowRight: [k, 0], ArrowUp: [0, -k], ArrowDown: [0, k] }[e.key];
+  if (d) { e.preventDefault(); if (cur < 0) cur = (n >> 1) * n + (n >> 1); else { const x = cur % n + d[0], y = (cur / n | 0) + d[1]; if (x >= 0 && y >= 0 && x < n && y < n) cur = y * n + x; } render(); } else if ((e.key == 'Enter' || e.key == ' ') && cur >= 0) { e.preventDefault(); cell(cur); }
+});
+function boot(d) {
+  M = S.M; if (d && d.V) { V = d.V; L = d.L; if (d.M) M = d.M; if (d.M && V.v == 'match') return turn(); } render();
+}
+const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ V, L, M }));
+hot && hot.ready ? hot.ready(boot) : boot((hot && hot.data) || {});
+}</script></body></html>
