@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>모던 아트의 탄생 관람 노트</title>
-<meta name="description" content="국립중앙박물관 특별전 1부 작품 13점을 소개하는 비공식 학습용 안내"><meta name="robots" content="noindex">
+<meta name="description" content="국립중앙박물관 특별전 1부와 2부 작품 22점을 소개하는 비공식 학습용 안내"><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c2226);--ink:light-dark(#14262a,#eef4f3);--soft:light-dark(#4b6064,#a9bfc1);--line:light-dark(#d5dfdf,#28454a);--teal:#0f4c56;--hot:light-dark(#b8430f,#ff9a5c);--wash:light-dark(#eaf2f1,#13333a)}
@@ -21,16 +21,17 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{out
 <style>
 .hero{background:var(--teal);color:#fff}.hero img{display:block;width:100%;height:44vh;max-height:460px;object-fit:cover;object-position:62% 62%}
 .hero .in{padding-block:22px 26px}.hero h1{font-size:clamp(1.9rem,8vw,3rem)}.hero p{margin-top:8px;max-width:36em}
-.find{padding-block:22px 6px}.find label{font-weight:700;display:block;margin-bottom:6px}.find input{width:100%;min-height:52px;padding:0 14px;border:2px solid var(--teal);border-radius:4px;background:var(--bg)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:22px}.doors a{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;min-height:84px;padding:12px 18px;background:#fff;color:#14262a;text-decoration:none;border-radius:6px;line-height:1.35}.doors b{font:700 1.7rem/1 'Gowun Batang',serif;color:#b8430f}.doors strong{display:block;font-size:1.12rem}.doors small{font-size:.88rem;color:#4b6064}.doors a.sub{display:flex;justify-content:center;min-height:56px;background:none;color:#fff;border:1px solid #ffffff90}.find{padding-block:22px 6px}.find label{font-weight:700;display:block;margin-bottom:6px}.find input{width:100%;min-height:52px;padding:0 14px;border:2px solid var(--teal);border-radius:4px;background:var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips button{min-height:44px;padding:4px 14px;border:0;border-radius:22px;background:var(--wash);font-size:.9rem}.chips button[aria-pressed=true]{background:var(--hot);color:var(--bg)}
 #count{margin-top:14px;color:var(--soft);font-size:.9rem}
-.rows{list-style:none;margin:0;padding:0 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
+#more a{display:flex;align-items:center;justify-content:center;min-height:60px;padding:8px 16px;margin:10px 0 36px;background:var(--teal);color:#fff;text-decoration:none;border-radius:6px}#intro h1{font-size:clamp(1.7rem,7vw,2.4rem);margin-top:28px}#intro .vid{display:flex;align-items:center;justify-content:center;min-height:56px;margin:18px 0 6px;border:2px solid var(--teal);border-radius:6px;color:inherit;text-decoration:none;font-weight:700}.ep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 36px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}.ep:last-child{border:0}.ep img{display:block;margin:auto;max-width:100%;height:auto;max-height:74vh;width:auto;border-radius:4px}.ep h2{font-size:1.45rem}.ep h2 small{display:block;font:500 .95rem/1.5 'Noto Sans KR',sans-serif;color:var(--hot);margin-bottom:4px}.ep p{margin-top:10px;line-height:1.85}.ep .to{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;margin-top:14px;background:var(--teal);color:#fff;text-decoration:none;border-radius:6px}.part{margin-top:26px}.part h2{font-size:1.5rem;color:var(--hot)}.part p{color:var(--soft);margin-top:4px}.rows{list-style:none;margin:0;padding:0 0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:32px}
 .rows a{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;height:100%}
 .rows img{width:104px;height:104px;object-fit:cover;display:block}.rows b{font:700 1.12rem/1.35 'Gowun Batang',serif;display:block}.rows small{font-size:.88rem;color:var(--soft);display:block;line-height:1.5;margin-top:4px}
 .no{width:104px;height:104px;display:grid;place-items:center;background:var(--wash);font-style:normal;font-size:.85rem}.rows a:hover b{color:var(--hot)}
 </style>
-<section class="hero"><img src="img/11.jpg" alt="앙커의 그림 속 난로 의자에서 잠든 두 소녀"><div class="in"><h1>모던 아트의 탄생</h1><p>1부, 새 시대의 풍경. 왕과 신화가 물러난 자리에 산과 소, 이웃과 아이들이 들어섰습니다. 작품 13점을 함께 봅니다.</p></div></section>
-<div class="in"><div class="find"><label for="q">작품이나 작가 찾기</label><input id="q" type="search" placeholder="예: 앙커, 빙하, Monet" autocomplete="off"><div class="chips" id="chips"></div><p id="count" role="status"></p></div><ul class="rows" id="rows"></ul></div>
+<section class="hero" id="hero"><img src="img/11.jpg" alt="앙커의 그림 속 난로 의자에서 잠든 두 소녀"><div class="in"><h1>모던 아트의 탄생</h1><p>스위스 쿤스트하우스 취리히 소장품 특별전, 국립중앙박물관</p><nav class="doors" id="doors" aria-label="부 고르기"></nav></div></section>
+<section class="in" id="intro" hidden></section>
+<div class="in" id="body"><div class="find" id="find"><label for="q">작품이나 작가 찾기</label><input id="q" type="search" placeholder="예: 앙커, 빙하, Monet" autocomplete="off"><div class="chips" id="chips"></div><p id="count" role="status"></p></div><div id="rows"></div><nav id="more"></nav></div>
 </main>
 <main id="work" hidden>
 <style>
@@ -41,34 +42,40 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{out
 .from{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--soft)}
 .go{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}.go a{min-height:64px;padding:10px 14px;background:var(--teal);color:#fff;text-decoration:none;border-radius:4px;line-height:1.4;font-size:.92rem}.go a:last-child{text-align:right;grid-column:2}
 </style>
-<div class="pic"><img id="pic" alt=""><p id="nopic" hidden style="padding:40px 0">전시장에서 직접 만나보세요</p></div><article class="in txt" id="txt"></article>
+<div class="pic"><img id="pic" alt=""><p id="nopic" hidden style="padding:40px 0">그림 없이 글로 소개합니다</p></div><article class="in txt" id="txt"></article>
 </main>
 <footer class="in" style="padding-block:20px 36px;border-top:1px solid var(--line);font-size:.85rem;color:var(--soft)">개인이 공부하며 만든 비공식 안내입니다. 국립중앙박물관이나 쿤스트하우스 취리히가 만든 것이 아닙니다. 전시는 국립중앙박물관 특별전시실 1에서 2027년 4월 18일까지 열립니다.</footer>
-<script src="data.js"></script>
+<script src="data.js"></script><script src="intro.js"></script>
 <script>{
 const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');let who='',last=0;
-const names=[...new Set(WORKS.map(w=>w.a))];
+const PARTS={1:['새 시대의 풍경','왕과 신화가 물러난 자리에 산과 소, 이웃과 아이들이 들어섰습니다.'],2:['파리의 빛과 색','순간의 빛을 붙잡자 색이 사물에서 풀려났습니다.']};
+const part=w=>w.p||1,names=[...new Set(WORKS.map(w=>w.a))];let view='cover';
+$('doors').innerHTML=`<a href="#intro"><b>소개</b><span><strong>전시 소개</strong><small>글과 그림 10편</small></span></a><a href="${VIDEO}" target="_blank" rel="noopener"><b>영상</b><span><strong>소개 동영상</strong><small>유튜브에서 보기</small></span></a>`+Object.entries(PARTS).map(([p,[t]])=>`<a href="#part-${p}"><b>${p}부</b><span><strong>${t}</strong><small>작품 ${WORKS.filter(w=>part(w)==p).length}점</small></span></a>`).join('')+'<a class="sub" href="#find">작품·작가 찾기</a>';
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s,·]/g,'').normalize('NFC');
+$('intro').innerHTML=`<h1>전시 소개</h1><a class="vid" href="${VIDEO}" target="_blank" rel="noopener">소개 동영상 보기 (유튜브)</a>`+INTRO.map((e,k)=>`<article class="ep"><img src="img/b${k}.jpg" alt="" width="720" height="1280" loading="lazy"><div><h2><small>${e.h}</small>${e.t}</h2><p>${e.b}</p>${PARTS[e.part]?`<a class="to" href="#part-${e.part}">${e.part}부 작품 보기</a>`:''}</div></article>`).join('');
 function chips(){$('chips').innerHTML=['',...names].map(a=>`<button data-a="${a}" aria-pressed="${a===who}">${a||'전체'}</button>`).join('')}
-function rows(){const q=norm($('q').value),r=WORKS.filter(w=>(!who||w.a===who)&&norm(w.t+w.en+w.a+w.ae).includes(q));
- $('rows').innerHTML=r.map(w=>`<li><a href="#work-${w.n}">${w.noimg?`<i class="no">글로 소개</i>`:`<img src="img/t${p2(w.n)}.jpg" alt="" width="104" height="104">`}<span><b>${w.t}</b><small>${w.a}, ${w.y}</small></span></a></li>`).join('');
+function rows(){const q=norm($('q').value),r=WORKS.filter(w=>view!=='find'?'part-'+part(w)===view:(!who||w.a===who)&&norm(w.t+w.en+w.a+w.ae).includes(q));
+ const li=w=>`<li><a href="#work-${w.n}">${w.noimg?`<i class="no">글로 소개</i>`:`<img src="img/t${p2(w.n)}.jpg" alt="" width="104" height="104">`}<span><b>${w.t}</b><small>${w.a}, ${w.y}</small></span></a></li>`;
+ $('rows').innerHTML=Object.entries(PARTS).map(([p,[t,d]])=>{const g=r.filter(w=>part(w)==p);return g.length?`<section class="part"><h2>${p}부 ${t}</h2><p>${d}</p><ul class="rows">${g.map(li).join('')}</ul></section>`:''}).join('');
  $('count').textContent=r.length?`작품 ${r.length}점`:'찾는 작품이 없습니다. 낱말을 줄이거나 ‘전체’를 눌러 보세요.'}
 const link=(w,l)=>w?`<a href="#work-${w.n}">${l}<br>${w.t}</a>`:'';
 function show(){const n=+(location.hash.match(/^#work-(\d+)$/)||[])[1],i=WORKS.findIndex(w=>w.n===n),w=WORKS[i];
- if(w&&$('work').hidden)last=scrollY;
- $('list').hidden=!!w;$('work').hidden=!w;$('home').hidden=!w;$('note').hidden=!!w;
- if(!w){scrollTo(0,last);return}
+ if(!w){const k=location.hash.slice(1),v=k==='find'||k==='intro'||PARTS[k.slice(5)]&&k.startsWith('part-')?k:'cover',same=v===view&&!$('work').hidden;view=v;$('find').hidden=v!=='find';$('hero').hidden=v!=='cover';$('intro').hidden=v!=='intro';$('body').hidden=v==='cover'||v==='intro';if(!$('body').hidden)rows();
+  const p=+v.slice(5),o=PARTS[p+1]?p+1:PARTS[p-1]?p-1:0;$('more').innerHTML=v.startsWith('part-')&&o?`<a href="#part-${o}">${o}부 ${PARTS[o][0]} 보기</a>`:'';
+  $('list').hidden=false;$('work').hidden=true;$('home').hidden=v==='cover';$('home').textContent='← 표지';$('note').hidden=v!=='cover';scrollTo(0,same?last:0);return}
+ if(!$('list').hidden)last=scrollY;if(view!=='find')view='part-'+part(w);
+ $('list').hidden=true;$('work').hidden=false;$('home').hidden=false;$('home').textContent=view==='find'?'← 찾기':`← ${part(w)}부 목록`;$('note').hidden=true;
  const im=$('pic');im.onload=()=>{im.style.width=Math.min(im.naturalWidth*1.7,1000)+'px'};im.hidden=!!w.noimg;$('nopic').hidden=!w.noimg;if(!w.noimg)im.src=`img/${p2(n)}.jpg`;im.alt=`${w.a}, ${w.t}`;
- $('txt').innerHTML=`<h1 tabindex="-1">${w.t}</h1><p class="en" lang="en">${w.en}</p><p class="who">${w.a} <small>${w.ae}, ${w.life}</small></p><p class="cap">${[w.y,w.m,w.s].filter(Boolean).join(', ')}<br>쿤스트하우스 취리히</p>
+ $('txt').innerHTML=`<h1 tabindex="-1">${w.t}</h1><p class="en" lang="en">${w.en}</p><p class="en">${part(w)}부 ${PARTS[part(w)][0]}</p><p class="who">${w.a} <small>${w.ae}, ${w.life}</small></p><p class="cap">${[w.y,w.m,w.s].filter(Boolean).join(', ')}<br>쿤스트하우스 취리히</p>
  <h2>그림 속으로</h2><p>${w.look}</p><h2>알고 보면</h2><p>${w.know}</p><h2>눈여겨볼 곳</h2><p>${w.see}</p>
  <nav class="go" aria-label="다른 작품">${link(WORKS[i-1],'이전 작품')}${link(WORKS[i+1],'다음 작품')}</nav>
  <p class="from">${w.src?`참고 자료: <a href="${w.src}">쿤스트하우스 취리히 소장품 설명</a>. `:w.ref?`참고 자료: ${w.ref}. `:''}${w.img?`이미지: <a href="${w.img}">위키미디어 공용</a>`:w.imgt?'이미지: '+w.imgt:w.noimg?'이미지: 준비 중':'이미지 출처: 확인 중'}</p>`;
  scrollTo(0,0);$('txt').querySelector('h1').focus({preventScroll:true})}
 function big(b){document.documentElement.classList.toggle('big',b);$('big').setAttribute('aria-pressed',b);$('big').textContent=b?'글자 보통':'글자 크게';try{localStorage.setItem('big',b?1:'')}catch{}}
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){who=b.dataset.a;chips();rows()}};
-$('q').oninput=rows;$('home').onclick=()=>{location.hash='list'};$('big').onclick=()=>big(!document.documentElement.classList.contains('big'));
+$('q').oninput=rows;$('home').onclick=()=>{location.hash=$('work').hidden?'cover':view};$('big').onclick=()=>big(!document.documentElement.classList.contains('big'));
 addEventListener('hashchange',show);
 const h=window.claude?.hot;h?.snapshot?.(()=>({q:$('q').value,who}));
-const start=d=>{if(d?.q)$('q').value=d.q;who=names.includes(d?.who)?d.who:'';let b='';try{b=localStorage.getItem('big')}catch{}big(!!b);chips();rows();show()};
+const start=d=>{if(d?.q)$('q').value=d.q;who=names.includes(d?.who)?d.who:'';let b='';try{b=localStorage.getItem('big')}catch{}big(!!b);chips();show()};
 h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
