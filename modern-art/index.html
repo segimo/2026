@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>모던 아트의 탄생 관람 노트</title>
-<meta name="description" content="국립중앙박물관 특별전 1부와 2부 작품 22점을 소개하는 비공식 학습용 안내"><meta name="robots" content="noindex">
+<meta name="description" content="국립중앙박물관 특별전 1부에서 4부와 6부 작품 56점을 소개하는 비공식 학습용 안내"><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c2226);--ink:light-dark(#14262a,#eef4f3);--soft:light-dark(#4b6064,#a9bfc1);--line:light-dark(#d5dfdf,#28454a);--teal:#0f4c56;--hot:light-dark(#b8430f,#ff9a5c);--wash:light-dark(#eaf2f1,#13333a)}
@@ -48,7 +48,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{out
 <script src="data.js"></script><script src="intro.js"></script>
 <script>{
 const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');let who='',last=0;
-const PARTS={1:['새 시대의 풍경','왕과 신화가 물러난 자리에 산과 소, 이웃과 아이들이 들어섰습니다.'],2:['파리의 빛과 색','순간의 빛을 붙잡자 색이 사물에서 풀려났습니다.']};
+const PARTS={1:['새 시대의 풍경','왕과 신화가 물러난 자리에 산과 소, 이웃과 아이들이 들어섰습니다.'],2:['파리의 빛과 색','순간의 빛을 붙잡자 색이 사물에서 풀려났습니다.'],3:['내면을 향한 시선','보이는 세계보다 마음속 풍경을 그렸습니다.'],4:['보이는 세계 너머','사물을 쪼개고 다시 짜 맞추자 추상이 태어났습니다.'],6:['자코메티 패밀리','한 집안에서 여러 예술가가 나왔습니다.']};
 const part=w=>w.p||1,names=[...new Set(WORKS.map(w=>w.a))];let view='cover';
 $('doors').innerHTML=`<a href="#intro"><b>소개</b><span><strong>전시 소개</strong><small>글과 그림 10편</small></span></a><a href="${VIDEO}" target="_blank" rel="noopener"><b>영상</b><span><strong>소개 동영상</strong><small>유튜브에서 보기</small></span></a>`+Object.entries(PARTS).map(([p,[t]])=>`<a href="#part-${p}"><b>${p}부</b><span><strong>${t}</strong><small>작품 ${WORKS.filter(w=>part(w)==p).length}점</small></span></a>`).join('')+'<a class="sub" href="#find">작품·작가 찾기</a>';
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s,·]/g,'').normalize('NFC');
@@ -61,7 +61,7 @@ function rows(){const q=norm($('q').value),r=WORKS.filter(w=>view!=='find'?'part
 const link=(w,l)=>w?`<a href="#work-${w.n}">${l}<br>${w.t}</a>`:'';
 function show(){const n=+(location.hash.match(/^#work-(\d+)$/)||[])[1],i=WORKS.findIndex(w=>w.n===n),w=WORKS[i];
  if(!w){const k=location.hash.slice(1),v=k==='find'||k==='intro'||PARTS[k.slice(5)]&&k.startsWith('part-')?k:'cover',same=v===view&&!$('work').hidden;view=v;$('find').hidden=v!=='find';$('hero').hidden=v!=='cover';$('intro').hidden=v!=='intro';$('body').hidden=v==='cover'||v==='intro';if(!$('body').hidden)rows();
-  const p=+v.slice(5),o=PARTS[p+1]?p+1:PARTS[p-1]?p-1:0;$('more').innerHTML=v.startsWith('part-')&&o?`<a href="#part-${o}">${o}부 ${PARTS[o][0]} 보기</a>`:'';
+  const p=+v.slice(5),ks=Object.keys(PARTS).map(Number),j=ks.indexOf(p),o=ks[j+1]||ks[j-1]||0;$('more').innerHTML=v.startsWith('part-')&&o?`<a href="#part-${o}">${o}부 ${PARTS[o][0]} 보기</a>`:'';
   $('list').hidden=false;$('work').hidden=true;$('home').hidden=v==='cover';$('home').textContent='← 표지';$('note').hidden=v!=='cover';scrollTo(0,same?last:0);return}
  if(!$('list').hidden)last=scrollY;if(view!=='find')view='part-'+part(w);
  $('list').hidden=true;$('work').hidden=false;$('home').hidden=false;$('home').textContent=view==='find'?'← 찾기':`← ${part(w)}부 목록`;$('note').hidden=true;
