@@ -3,6 +3,20 @@
 <title>곰이네 보드 교실</title>
 <meta name="claude:search" content="체스, 오목, 바둑을 짧은 레슨으로 배우는 한국어 학습 게임. 줄무늬 옷에 빨간 하트를 단 곰이 설명하고, 판을 눌러 문제를 푼 뒤 세 단계 세기의 곰과 시합하거나 한 기기에서 둘이 둘 수 있다. Learn chess, omok (gomoku, five in a row) and baduk (Go) with bite-sized lessons, like a language-learning app, then play against a cute bear.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="귀여운 곰이와 체스, 오목, 바둑을 짧은 레슨으로 배우고 시합도 해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="segimo">
+<meta property="og:title" content="곰이네 보드 교실">
+<meta property="og:description" content="귀여운 곰이와 체스, 오목, 바둑을 짧은 레슨으로 배우고 시합도 해 보세요.">
+<meta property="og:url" content="https://segimo.github.io/2026/board-class/">
+<meta property="og:image" content="https://segimo.github.io/2026/board-class/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="두 팔을 번쩍 든 곰과 체스 기물, 바둑돌 그림">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e0354b">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fffdf8,#1d1a22);--ink:light-dark(#3a3029,#f6eee2);--soft:light-dark(#6d6056,#c9bcae);--card:light-dark(#fff,#2a2631);--line:light-dark(#eadfce,#45404e);--c:#e0354b;--d:#a81f33;--on:#fff;--tint:light-dark(#ffe9e6,#3b2530);--ok:light-dark(#dff5d8,#22402a);--okd:light-dark(#2d7a2a,#9be08f);--no:light-dark(#ffe6d2,#4a3022);--nod:light-dark(#a8480c,#ffb683)}
@@ -25,6 +39,8 @@ h1,h2,h3,p{margin:0}button{font-size:18px;color:inherit;cursor:pointer;border:0;
 #app{min-height:100%;display:flex;flex-direction:column}
 .wrap{width:100%;max-width:1080px;margin-inline:auto;padding-inline:16px}
 .top{display:flex;align-items:center;gap:14px;padding-block:10px}.top h1{font-size:22px;flex:1}
+.top .logo{display:flex;align-items:center;gap:10px;font-size:25px;line-height:1.1}.logo svg{flex:none;width:60px;height:60px}.logo b{font-weight:400;color:light-dark(#c9233a,#ff8a95);white-space:nowrap}
+@media(max-width:560px){.logo b{display:block;font-size:20px}}
 .stat{display:flex;align-items:center;gap:4px;font:18px Jua,sans-serif}.stat svg{width:24px;height:24px}
 .ic{width:44px;height:44px;display:grid;place-items:center;border-radius:14px}.ic svg{width:26px;height:26px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -622,6 +638,10 @@ const IC = {
 };
 const icon = (g, i = 0) => g == 'chess' ? `<svg viewBox="2 2 41 41">${pc([6, 4, 5, 2, 1, 5, 6, -6, 4, 2, 3][i] || 6)}</svg>` : `<svg viewBox="0 0 32 32">${g == 'omok' ? stone(1, 11, 11, 9, 0) + stone(-1, 20, 20, 10, 1) : stone(i % 2 ? -1 : 1, 16, 15, 13, 1)}</svg>`;
 
+/* 로고: 만세 곰이 */
+const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="a-c"><circle cx="150" cy="150" r="140"></circle></clipPath><clipPath id="a-s"><rect x="106" y="178" width="88" height="110" rx="22"></rect></clipPath></defs><circle cx="150" cy="150" r="146" fill="#fffaf0"></circle><circle cx="150" cy="150" r="138" fill="#e0354b"></circle><g clip-path="url(#a-c)"><path d="M0 246h300v54H0z" fill="#fdf6e6"></path><path d="M12 246h46v27H12zM104 246h46v27h-46zM196 246h46v27h-46zM58 273h46v27H58zM150 273h46v27h-46zM242 273h46v27h-46z" fill="#8fc0e8"></path><g fill="#cfb596" stroke="#4a3a30" stroke-width="7" stroke-linejoin="round"><path d="M114 204C72 188 48 146 48 100q1-20 20-19 18 1 18 21 2 34 36 64z"></path><path d="M186 204c42-16 66-58 66-104q-1-20-20-19-18 1-18 21-2 34-36 64z"></path></g><circle cx="67" cy="102" r="10" fill="#f0aaa2"></circle><circle cx="233" cy="102" r="10" fill="#f0aaa2"></circle><rect x="106" y="178" width="88" height="110" rx="22" fill="#fff"></rect><g clip-path="url(#a-s)" fill="#8fc0e8"><path d="M104 190h92v9h-92zM104 208h92v9h-92zM104 226h92v9h-92zM104 244h92v9h-92zM104 262h92v9h-92z"></path></g><rect x="106" y="178" width="88" height="110" rx="22" fill="none" stroke="#4a3a30" stroke-width="7"></rect><path d="M150 252c-24-16-26-28-19-36 6-6 15-4 19 5 4-9 13-11 19-5 7 8 5 20-19 36z" fill="#e5283e" stroke="#7d1526" stroke-width="4"></path><g fill="#cfb596" stroke="#4a3a30" stroke-width="7"><circle cx="110" cy="72" r="19"></circle><circle cx="190" cy="72" r="19"></circle><path d="M150 58c39 0 60 27 60 62s-22 62-60 62-60-27-60-62 21-62 60-62z"></path></g><circle cx="128" cy="112" r="8" fill="#231a16"></circle><circle cx="172" cy="112" r="8" fill="#231a16"></circle><circle cx="130" cy="109" r="2.500" fill="#fff"></circle><circle cx="174" cy="109" r="2.500" fill="#fff"></circle><path d="M138 127h24q3 0 1 4l-11 12q-2 2-4 0l-11-12q-2-4 1-4z" fill="#5b3524"></path><path d="M141 158q9 13 18 0z" fill="#d9434f"></path><path d="M150 142v10M114 146q0 15 19 14 15-1 17-10 2 9 17 10 19 1 19-14" fill="none" stroke="#5b3524" stroke-width="6" stroke-linecap="round"></path></g></svg>';
+{ const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/svg+xml'; l.href = 'data:image/svg+xml,' + encodeURIComponent(LOGO); document.head.append(l); }
+
 /* ===== 판 그리기 ===== */
 function chessBoard(s, o = {}) {
   const fl = o.flip, P = i => [(fl ? 7 - i % 8 : i % 8) * 50, (fl ? 7 - (i >> 3) : i >> 3) * 50]; let h = '';
@@ -682,7 +702,7 @@ function home() {
   const prop = g == 'chess' ? pc(5, 18, 206, 1.5) + pc(-2, 116, 206, 1.5) + pc(1, 78, 222, 1.100) : g == 'omok' ? [0, 1, 2, 3, 4].map(i => stone(i == 4 ? -1 : 1, 36 + i * 32, 252, 15, 1)).join('') : stone(1, 48, 246, 21, 1) + stone(-1, 98, 250, 21, 1) + stone(1, 150, 246, 21, 1);
   const bodyB = bear('up').replace(/<svg[^>]*>/, '<g transform="translate(0 4)">').replace('</svg>', '</g>');
   const res = S.M && !S.M.over ? S.M : null;
-  app.innerHTML = `<div class="wrap"><header class="top"><h1>곰이네 보드 교실</h1><span class="stat" title="연속으로 배운 날">${IC.fire}${streak()}일</span><span class="stat" title="모은 도토리">${IC.acorn}${S.xp}</span><button class="ic" data-a="snd" aria-label="소리 ${S.snd ? '끄기' : '켜기'}">${IC.snd(S.snd)}</button></header>
+  app.innerHTML = `<div class="wrap"><header class="top"><h1 class="logo">${LOGO}<span>곰이네 <b>보드 교실</b></span></h1><span class="stat" title="연속으로 배운 날">${IC.fire}${streak()}일</span><span class="stat" title="모은 도토리">${IC.acorn}${S.xp}</span><button class="ic" data-a="snd" aria-label="소리 ${S.snd ? '끄기' : '켜기'}">${IC.snd(S.snd)}</button></header>
 <div class="tabs" role="tablist">${Object.keys(NM).map(k => `<button role="tab" aria-selected="${k == g}" data-a="tab" data-k="${k}">${icon(k)}${NM[k]}</button>`).join('')}</div></div>
 <section class="hero"><div class="wrap"><div class="txt"><h2>${{ chess: '왕을 지키고 왕을 잡아라', omok: '다섯 개를 먼저 나란히', baduk: '더 넓은 집을 지어라' }[g]}</h2><p>${all ? '모든 레슨을 마쳤어요. 이제 곰이와 겨뤄 봐요.' : `다음 레슨: ${c[nx].n}`}</p>
 <button class="big" data-a="les" data-i="${nx}">${all ? '다시 배우기' : st.some(Boolean) ? '이어서 배우기' : '배우기 시작'}</button><button class="big" data-a="setup">곰이와 시합</button></div>
